@@ -21,5 +21,6 @@ class DatabaseSeeder extends Seeder
         $this->call(BannerSeeder::class);
         $this->call(CategorySeeder::class);
         $this->call(BlogSeeder::class);
+        $this->call(AboutSeeder::class);
     }
 }

@@ -47,9 +47,6 @@ class User extends Authenticatable implements JWTSubject
         'password',
         'remember_token',
         'email_verified_at',
-        'role',
-        'provider',
-        'provider_id',
         'created_at',
         'updated_at',
         'deleted_at',
@@ -65,7 +62,6 @@ class User extends Authenticatable implements JWTSubject
         return [
             'email_verified_at' => 'datetime',
             'agree_to_terms' => 'boolean',
-            'is_premium' => 'boolean',
             'id' => 'integer',
         ];
     }
