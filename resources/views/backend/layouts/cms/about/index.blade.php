@@ -150,7 +150,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-lg-12 mt-4">
+            <div class="col-lg-6 mt-4">
                 <div class="card-style mb-4">
                     <div class="card">
                         <div class="card-header">
@@ -209,6 +209,64 @@
                     </div>
                 </div>
             </div>
+            <div class="col-lg-6">
+                <div class="card-style mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title"> About The Doctor</h5>
+                        </div>
+                       <div class="card-body">
+                         <form method="POST" action="{{ route('admin.cms.about.doctor.update') }}" enctype="multipart/form-data">
+                            @csrf
+                            <div class="row">
+                                <div class="col-md-12 mt-4">
+                                    <div class="input-style-1">
+                                        <label for="title">Name</label>
+                                        <input type="text" placeholder="Enter Title" id="title"
+                                            class="form-control @error('title') is-invalid @enderror" name="title"
+                                            value="{{ old('title',$about_doctor->title ??  "") }}" />
+                                        @error('title')
+                                            <span class="invalid-feedback" role="alert">
+                                                <strong>{{ $message }}</strong>
+                                            </span>
+                                        @enderror
+                                    </div>
+                                </div>
+                                <div class="col-md-12 mt-4">
+                                    <div class="input-style-1">
+                                        <label for="long_description">Description</label>
+                                        <textarea name="description" class="form-control" id="doctor_description">{{ old('description',$about_doctor->description ?? '') }}</textarea>
+                                        @error('description')
+                                            <span class="text-danger" role="alert">
+                                                <strong>{{ $message }}</strong>
+                                            </span>
+                                        @enderror
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12 mt-4">
+                                    <div class="input-style-1">
+                                        <label for="logo">Image:</label>
+                                        <input type="file" class="dropify @error('image_url') is-invalid @enderror" name="image_url"
+                                            id="image_url"
+                                            data-default-file="@isset($about_doctor){{ asset($about_doctor->image_url) }}@endisset" />
+                                    </div>
+                                    @error('image_url')
+                                        <span class="text-danger" role="alert">
+                                            <strong>{{ $message }}</strong>
+                                        </span>
+                                    @enderror
+                                </div>
+                            </div>
+
+                            <div class="col-12 mt-4">
+                                <button type="submit" class="btn btn-primary">Update</button>
+                            </div>
+                        </form>
+                       </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 @endsection
@@ -227,6 +285,11 @@
             });
         ClassicEditor
             .create(document.querySelector('#beginning_description'))
+            .catch(error => {
+                console.error(error);
+            });
+        ClassicEditor
+            .create(document.querySelector('#doctor_description'))
             .catch(error => {
                 console.error(error);
             });

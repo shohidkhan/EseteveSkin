@@ -6,6 +6,8 @@ use App\Http\Controllers\Web\Backend\Category\CategoryController;
 use App\Http\Controllers\Web\Backend\CMS\BannerController;
 use App\Http\Controllers\Web\Backend\DashboardController;
 use App\Http\Controllers\Web\Backend\FaqController;
+use App\Http\Controllers\Web\Backend\Service\ServiceController;
+use App\Http\Controllers\Web\Backend\SubService\SubServiceController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
@@ -32,6 +34,7 @@ Route::name('admin.cms.')->prefix('/cms')->group(function(){
         Route::post('/how_works', 'updateHowWork')->name('how_works.update');
         Route::post('/beginning', 'updateBeginning')->name('beginning.update');
         Route::post('/vision', 'visionUpdate')->name('vision.update');
+        Route::post('/doctor', 'doctorUpdate')->name('doctor.update');
     });
 });
 
@@ -42,5 +45,29 @@ Route::post('/category/status_change/{id}',[CategoryController::class,'change_st
 //Blog  Routes
 Route::resource('blog',BlogController::class)->names('admin.blog');
 Route::post('/blog/status_change/{id}',[BlogController::class,'change_status'])->name('admin.blog.status_change');
+
+//service Controller
+
+Route::controller(ServiceController::class)->prefix('/service')->name('admin.service.')->group(function () {
+    Route::get('/','index')->name('index');
+    Route::get('/create','create')->name('create');
+    Route::post('/store','store')->name('store');
+    Route::get('/edit/{id}','edit')->name('edit');
+    Route::get('/edit-sub-service/{id}','editSubService')->name('edit-subservice');
+    Route::post('/update-sub-service/{id}','updateSubService')->name('update-subservice');
+    Route::get('/delete-sub-service/{id}','deleteSubService')->name('delete-subservice');
+    Route::post('/update/{id}','update')->name('update');
+    Route::post('/status/{id}','statusChange')->name('status_change');
+    Route::post('/destroy/{id}','destroy')->name('destroy');
+});
+
+
+Route::controller(SubServiceController::class)->prefix('/subservice')->name('admin.subservice.')->group(function () {
+    Route::get('/','index')->name('index');
+    Route::get('/edit/{id}','edit')->name('edit');
+    Route::post('/update/{id}','update')->name('update');
+    Route::get('/subservice-details/{id}','subserviceDetails')->name('subservice-details');
+});
+
 
 

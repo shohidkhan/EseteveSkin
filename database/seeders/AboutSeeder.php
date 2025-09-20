@@ -38,6 +38,14 @@ class AboutSeeder extends Seeder
                 'description' => '<p>Welcome to Estevez Aesthetics, a hidden gem in the heart of Las Vegas, NV, where your beauty and wellness dreams come true. We’re more than just a clinic; we’re your partners in the journey to self-enhancement. Whether you’re exploring Botox injections for a youthful glow, seeking the natural lift of dermal fillers, intrigued by the transformative powers of Morpheus8 and body sculpting, or looking to rejuvenate your skin with custom facials and chemical peels, we offer a bespoke service tailored just for you.<br><br>Step into our world, and you’ll feel it instantly: a vibe of sophistication blended with the warmth of a close-knit team. We don’t just offer treatments; we offer experiences. From our cozy lobby to our private treatment rooms, every corner of Estevez Aesthetics is designed with your comfort and confidentiality.</p>',
                 'image_url' => null
             ],
+            [
+                'page_name' => 'about',
+                'section_name' => 'about_doctor',
+                'title' => 'Meet Dr. Roger Estevez',
+                'sub_title' => null,
+                'description' => '<p>Dr. Roger Estevez, a seasoned medical professional with over 20 years of experience, is a cornerstone of Estevez Aesthetics. An honored graduate of the University of Medical Sciences Carlos J Finlay in Camaguey, Dr. Estevez brings a deep understanding of internal medicine to the world of medical aesthetics. His unique ability to bridge health and beauty ensures that our clients not only look their best but feel their best, too. Under his expert guidance, Estevez Aesthetics provides a holistic approach to aesthetic treatments, tailoring each experience to individual needs and focusing on natural beauty and overall well-being.<br><br>Your journey to beauty and wellness deserves the expertise and personalized attention Estevez Aesthetics offers. We’re here to realize your aesthetic aspirations. Let’s embark on this journey together.</p>',
+                'image_url' => '/frontend/dr.jpg',
+            ],
         ]);
     }
 }
