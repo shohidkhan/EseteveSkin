@@ -54,7 +54,7 @@ class SubServiceController extends Controller
         return view('backend.layouts.subservice.edit', compact('data'));
     }
 
-    public function subserviceDetails($id){
+    public function subserviceConfig($id){
         $data = SubService::find($id);
         return $data;
     }

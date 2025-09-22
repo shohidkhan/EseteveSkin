@@ -17,4 +17,9 @@ class SubService extends Model
     {
         return $this->hasOne(SubServiceDetails::class);
     }
+
+    public function serviceFaqs()
+    {
+        return $this->hasMany(ServiceFaq::class);
+    }
 }

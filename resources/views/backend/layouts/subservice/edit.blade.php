@@ -143,7 +143,7 @@
                 SubServiceForm.attr('action', "{{ route('admin.subservice.update', ':id') }}".replace(':id',id));
 
 
-                let url = "{{ route('admin.subservice.subservice-details', ':id') }}";
+                let url = "{{ route('admin.subservice.subservice-config', ':id') }}";
                 // console.log(url);
                 $.ajax({
                     type: "GET",

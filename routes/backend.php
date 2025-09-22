@@ -8,6 +8,7 @@ use App\Http\Controllers\Web\Backend\DashboardController;
 use App\Http\Controllers\Web\Backend\FaqController;
 use App\Http\Controllers\Web\Backend\Service\ServiceController;
 use App\Http\Controllers\Web\Backend\SubService\SubServiceController;
+use App\Http\Controllers\Web\Backend\SubServiceDetails\SubServiceDetailsController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
@@ -66,7 +67,18 @@ Route::controller(SubServiceController::class)->prefix('/subservice')->name('adm
     Route::get('/','index')->name('index');
     Route::get('/edit/{id}','edit')->name('edit');
     Route::post('/update/{id}','update')->name('update');
+    Route::get('/subservice-config/{id}','subserviceConfig')->name('subservice-config');
+});
+
+
+Route::controller(SubServiceDetailsController::class)->prefix('/subservice-details')->name('admin.subservice-details.')->group(function () {
+    Route::get('/','index')->name('index');
+    Route::get('/edit/{id}','edit')->name('edit');
+    Route::post('/update/{id}','update')->name('update');
     Route::get('/subservice-details/{id}','subserviceDetails')->name('subservice-details');
+    Route::get('/edit-service-faq/{id}','editServiceFaq')->name('edit-service-faq');
+    Route::post('/update-service-faq/{id}','updateServiceFaq')->name('update-service-faq');
+    Route::get('/delete-service-faq/{id}','deleteServiceFaq')->name('delete-service-faq');
 });
 
 

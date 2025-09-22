@@ -89,6 +89,15 @@
                     </a>
                 </div>
                 <div class="menu-item">
+                    <a class="menu-link {{ request()->routeIs('admin.subservice-details.*') ? 'active' : '' }}"
+                        href="{{ route('admin.subservice-details.index') }}">
+                        <span class="menu-icon">
+                            <i class="fa-solid fa-blog" style="font-size: 20px;"></i>
+                        </span>
+                        <span class="menu-title">Sub Service Details</span>
+                    </a>
+                </div>
+                <div class="menu-item">
                     <a class="menu-link {{ request()->routeIs('admin.faqs.*') ? 'active' : '' }}"
                         href="{{ route('admin.faqs.index') }}">
                         <span class="menu-icon">
