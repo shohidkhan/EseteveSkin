@@ -19,6 +19,7 @@ return new class extends Migration
                     ->cascadeOnUpdate();
             $table->string('name');
             $table->string('banner_image')->nullable();
+            $table->string('banner_text')->nullable();
             $table->text('description')->nullable();
             $table->string('title')->nullable();
             $table->text('sub_title')->nullable();
