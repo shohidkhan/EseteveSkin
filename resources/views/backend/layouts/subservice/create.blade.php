@@ -33,7 +33,7 @@
             <div class="row">
                 <div class="col-md-12">
                     <div class="card card-body">
-                        <h1 class="mb-4">Add Service</h1>
+                        <h1 class="mb-4">Update Sub Service configuration</h1>
                         <form action="{{ route('admin.service.store') }}" method="POST" enctype="multipart/form-data">
                             @csrf
                             <div class="row">

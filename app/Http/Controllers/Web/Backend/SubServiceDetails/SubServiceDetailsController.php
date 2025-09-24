@@ -5,8 +5,13 @@ namespace App\Http\Controllers\Web\Backend\SubServiceDetails;
 use App\Http\Controllers\Controller;
 use App\Models\ServiceFaq;
 use App\Models\SubService;
+use App\Models\SubServiceBenefit;
+use App\Models\SubServiceCandidate;
 use App\Models\SubServiceDetails;
+use App\Models\SubServiceProcedure;
+use App\Models\SubServiceResult;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\DataTables;
 
 class SubServiceDetailsController extends Controller
@@ -59,10 +64,10 @@ class SubServiceDetailsController extends Controller
         return view('backend.layouts.subservicedetails.edit', compact('data'));
     }
 
-    // public function subserviceConfig($id){
-    //     $data = SubService::with('service','serviceFaqs')->find($id);
-    //     return $data;
-    // }
+    public function editBenefit($id){
+        $data = SubServiceBenefit::find($id);
+        return view('backend.layouts.subservicedetails.edit_benefit', compact('data'));
+    }
 
     public function update(Request $request,$id){
         // return $request->all();
@@ -92,6 +97,10 @@ class SubServiceDetailsController extends Controller
             'result_sub_title' => 'nullable|string|max:255',
             'result_description' => 'nullable|string',
             'result_image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg',
+            'result_name' => 'nullable|array',
+            'result_name.*' => 'nullable|string|max:255',
+            'result_descriptions' => 'nullable|array',
+            'result_descriptions.*' => 'nullable|string',
             //same for difference
             'difference_title' => 'nullable|string|max:255',
             'difference_sub_title' => 'nullable|string|max:255',
@@ -134,8 +143,9 @@ class SubServiceDetailsController extends Controller
             //same for after_before
             'after_before_title' => 'nullable|string|max:255',
             'after_before_sub_title' => 'nullable|string|max:255',
-            'after_before_description' => 'nullable|string',
-            'after_before_image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg',
+            'after_before_image_1' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg',
+            'after_before_image_2`' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg',
+            'after_before_image_3' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg',
             //same for faq
             'question' => 'nullable|array',
             'answer' => 'nullable|array',
@@ -152,31 +162,103 @@ class SubServiceDetailsController extends Controller
             'versa_image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg',
 
 
+            //same for benefit
+            'benefit_image.*' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg',
+            'benefit_title.*' => 'nullable|string|max:255',
+            'benefit_sub_title.*' => 'nullable|string|max:255',
+            'benefit_description.*' => 'nullable|string',
+
+            //same for candidate
+            'candidate_name' => 'nullable|array',
+            'candidate_name.*' => 'nullable|string|max:255',
+
         ]);
 
-        $subService =  SubService::find($id);
-
-        // $imageName = null;
-
-        // if($request->hasFile('banner_image')){
-        //     if ($subService->banner_image) {
-        //         $previousImagePath = public_path($subService->banner_image);
-        //         if (file_exists($previousImagePath)) {
-        //             unlink($previousImagePath);
-        //         }
-        //         $imageName = uploadImage($request->file('banner_image'), 'subservice');
-        //     }else{
-        //         $imageName = uploadImage($request->file('banner_image'), 'subservice');
-        //     }
-        // }else {
-        //     $imageName = $subService->banner_image; // Keep the old image if no new image is uploaded
-        // }
+        DB::beginTransaction();
+        try{
 
 
-        $subServiceId=SubServiceDetails::updateOrCreate(
+
+
+            $subService =  SubService::find($id);
+            $after_before_image_name_1 = null;
+
+            // after before image 1
+            if($request->hasFile('after_before_image_1')){
+                if(!$subService->SubServiceDetails){
+                    $after_before_image_name_1 = uploadImage($request->file('after_before_image_1'), 'subservice');
+                }else{
+                     if ($subService->SubServiceDetails->after_before_image_1) {
+                        // return "exists";
+                        $previousImagePath = public_path($subService->SubServiceDetails->after_before_image_1);
+                        if (file_exists($previousImagePath)) {
+                            unlink($previousImagePath);
+                        }
+                        $after_before_image_name_1 = uploadImage($request->file('after_before_image_1'), 'subservice');
+                    }else{
+                        // return "not exists";
+                        $after_before_image_name_1 = uploadImage($request->file('after_before_image_1'), 'subservice');
+                    }
+                }
+            }else {
+                if($subService->SubServiceDetails){
+                    $after_before_image_name_1 = $subService->SubServiceDetails->after_before_image_1;
+                }else{
+                    $after_before_image_name_1 = null;
+                }
+            }
+
+            // after before image 2
+            $after_before_image_name_2 = null;
+            if($request->hasFile('after_before_image_2')){
+               if(!$subService->SubServiceDetails){
+                     $after_before_image_name_2 = uploadImage($request->file('after_before_image_2'), 'subservice');
+               }else{
+                     if ($subService->SubServiceDetails->after_before_image_2) {
+                        $previousImagePath = public_path($subService->SubServiceDetails->after_before_image_2);
+                        if (file_exists($previousImagePath)) {
+                            unlink($previousImagePath);
+                        }
+                        $after_before_image_name_2 = uploadImage($request->file('after_before_image_2'), 'subservice');
+                    }else{
+                        $after_before_image_name_2 = uploadImage($request->file('after_before_image_2'), 'subservice');
+                    }
+               }
+            }else {
+                if($subService->SubServiceDetails){
+                    $after_before_image_name_2 = $subService->SubServiceDetails->after_before_image_2;
+                }else{
+                    $after_before_image_name_2 = null;
+                }
+            }
+
+            // after before image 3
+            $after_before_image_name_3 = null;
+            if($request->hasFile('after_before_image_3')){
+                if(!$subService->SubServiceDetails){
+
+                }else{
+                    if ($subService->SubServiceDetails->after_before_image_3) {
+                        $previousImagePath = public_path($subService->SubServiceDetails->after_before_image_3);
+                        if (file_exists($previousImagePath)) {
+                            unlink($previousImagePath);
+                        }
+                        $after_before_image_name_3 = uploadImage($request->file('after_before_image_3'), 'subservice');
+                    }else{
+                        $after_before_image_name_3 = uploadImage($request->file('after_before_image_3'), 'subservice');
+                    }
+                }
+            }else {
+                if($subService->SubServiceDetails){
+                    $after_before_image_name_3 = $subService->SubServiceDetails->after_before_image_3;
+                }else{
+                    $after_before_image_name_3 = null;
+                }
+            }
+
+            $subServiceId=SubServiceDetails::updateOrCreate(
             ['sub_service_id' => $id],
             [
-
                 'definition_title' => $request->definition_title ?? null,
                 'definition_sub_title' => $request->definition_sub_title ?? null,
                 'definition_description' => $request->definition_description ?? null,
@@ -212,10 +294,10 @@ class SubServiceDetailsController extends Controller
                 'consultation_description' => $request->consultation_description ?? null,
                 'consultation_image' => $request->hasFile('consultation_image') ? uploadImage($request->file('consultation_image'), 'subservice') : (SubServiceDetails::where('sub_service_id', $id)->first()->consultation_image ?? null),
 
-                // 'how_works_title' => $request->how_works_title ?? null,
-                // 'how_works_sub_title' => $request->how_works_sub_title ?? null,
-                // 'how_works_description' => $request->how_works_description ?? null,
-                // 'how_works_image' => $request->hasFile('how_works_image') ? uploadImage($request->file('how_works_image'), 'subservice') : (SubServiceDetails::where('sub_service_id', $id)->first()->how_works_image ?? null),
+                'how_works_title' => $request->how_works_title ?? null,
+                'how_works_sub_title' => $request->how_works_sub_title ?? null,
+                'how_works_description' => $request->how_works_description ?? null,
+                'how_works_image' => $request->hasFile('how_works_image') ? uploadImage($request->file('how_works_image'), 'subservice') : (SubServiceDetails::where('sub_service_id', $id)->first()->how_works_image ?? null),
 
                 'recovery_title' => $request->recovery_title ?? null,
                 'recovery_sub_title' => $request->recovery_sub_title ?? null,
@@ -244,48 +326,163 @@ class SubServiceDetailsController extends Controller
 
                 'after_before_title' => $request->after_before_title ?? null,
                 'after_before_sub_title' => $request->after_before_sub_title ?? null,
-                'after_before_description' => $request->after_before_description ?? null,
-                'after_before_image' => $request->hasFile('after_before_image') ? uploadImage($request->file('after_before_image'), 'subservice') : (SubServiceDetails::where('sub_service_id', $id)->first()->after_before_image ?? null),
+                'after_before_image_1' => $after_before_image_name_1 ,
+                'after_before_image_2' => $after_before_image_name_2 ,
+                'after_before_image_3' => $after_before_image_name_3 ,
 
-                // 'process_title' => $request->process_title ?? null,
-                // 'process_sub_title' => $request->process_sub_title ?? null,
-                // 'process_description' => $request->process_description ?? null,
-                // 'process_image' => $request->hasFile('process_image') ? uploadImage($request->file('process_image'), 'subservice') : (SubServiceDetails::where('sub_service_id', $id)->first()->process_image ?? null),
+                'process_title' => $request->process_title ?? null,
+                'process_sub_title' => $request->process_sub_title ?? null,
+                'process_description' => $request->process_description ?? null,
+                'process_image' => $request->hasFile('process_image') ? uploadImage($request->file('process_image'), 'subservice') : (SubServiceDetails::where('sub_service_id', $id)->first()->process_image ?? null),
 
                 'versa_title' => $request->versa_title ?? null,
                 'versa_sub_title' => $request->versa_sub_title ?? null,
                 'versa_description' => $request->versa_description ?? null,
                 'versa_image' => $request->hasFile('versa_image') ? uploadImage($request->file('versa_image'), 'subservice') : (SubServiceDetails::where('sub_service_id', $id)->first()->versa_image ?? null),
-            ]
-        );
-        $questions = collect($request->question);
-        $answers   = $request->answer;
+            ]);
 
-        if ($questions->isNotEmpty()) {
-            foreach ($questions as $index => $question) {
-                // Skip if question or answer is empty
-                if (empty($question) && empty($answers[$index])) {
-                    continue;
+            // FAQ Section
+            $questions = collect($request->question);
+            $answers   = $request->answer;
+
+            if ($questions->isNotEmpty()) {
+                foreach ($questions as $index => $question) {
+                    // Skip if question or answer is empty
+                    if (empty($question) && empty($answers[$index])) {
+                        continue;
+                    }
+
+                    ServiceFaq::create([
+                        'sub_service_id' => $id,
+                        'question'       => $question,
+                        'answer'         => $answers[$index] ?? null,
+                    ]);
                 }
-
-                ServiceFaq::create([
-                    'sub_service_id' => $id,
-                    'question'       => $question,
-                    'answer'         => $answers[$index] ?? null,
-                ]);
             }
+
+            // Benefit Section
+            $benefit_titles        = collect($request->benefit_title);
+            $benefit_sub_titles    = collect($request->benefit_sub_title);
+            $benefit_descriptions  = collect($request->benefit_description);
+            $benefit_images        = $request->file('benefit_image', []); // safe array
+
+            if ($benefit_descriptions->isNotEmpty()) {
+                foreach ($benefit_descriptions as $index => $benefit) {
+                    // Skip if everything is empty
+                    if (
+                        empty($benefit_titles[$index]) &&
+                        empty($benefit_sub_titles[$index]) &&
+                        empty($benefit) &&
+                        !isset($benefit_images[$index])
+                    ) {
+                        continue;
+                    }
+
+                    $imageName = null;
+                    if (isset($benefit_images[$index]) && $benefit_images[$index]->isValid()) {
+                        $imageName = uploadImage($benefit_images[$index], 'subservice');
+                    }
+                    // dd($imageName);
+                    SubServiceBenefit::create([
+                        'sub_service_id'      => $subServiceId->id,
+                        'benefit_title'       => $benefit_titles[$index] ?? null,
+                        'benefit_sub_title'   => $benefit_sub_titles[$index] ?? null,
+                        'benefit_description' => $benefit ?? null,
+                        'benefit_icon'        => $imageName,
+                    ]);
+                }
+            }
+
+            // Candidate Section
+            $candidate_names = collect($request->candidate_name);
+            if($candidate_names->isNotEmpty()){
+                foreach ($candidate_names as $index => $candidate_name) {
+                    SubServiceCandidate::create([
+                        'sub_service_id' => $id,
+                        'candidate_name' => $candidate_name,
+                    ]);
+                }
+            }
+
+            // Procedure Section
+            $procedure_names = collect($request->procedure_name);
+            if($procedure_names->isNotEmpty()){
+                foreach ($procedure_names as $index => $procedure_name) {
+                    SubServiceProcedure::create([
+                        'sub_service_id' => $id,
+                        'procedure_name' => $procedure_name,
+                    ]);
+                }
+            }
+
+            // Result Section
+            $result_names        = collect($request->result_name);
+            $result_descriptions = collect($request->result_descriptions);
+            if($result_names->isNotEmpty()){
+                foreach ($result_names as $index => $result_name) {
+                    // dd($result_descriptions[$index]);
+                    SubServiceResult::create([
+                        'sub_service_id'        => $subServiceId->id,
+                        'result_name'           => $result_name,
+                        'result_description'   => $result_descriptions[$index] ?? null,
+                    ]);
+                }
+            }
+
+            DB::commit();
+
+            return redirect()->back()->with('t-success', 'Sub Service  updated successfully.');
+
+        }catch(\Exception $e){
+            DB::rollBack();
+            return redirect()->back()->with('t-error', $e->getMessage());
         }
-
-
-        return redirect()->back()->with('t-success', 'Sub Service  updated successfully.');
     }
 
     public function editServiceFaq($id){
-        // echo "hello";
-
         $data = ServiceFaq::find($id);
-        // dd( $data);
         return view('backend.layouts.subservicedetails.editServiceFaq', compact('data'));
+    }
+    public function editResult($id){
+        $data = SubServiceResult::find($id);
+        return view('backend.layouts.subservicedetails.edit_result', compact('data'));
+    }
+
+    public function editCandidate($id){
+        $data = SubServiceCandidate::find($id);
+        return view('backend.layouts.subservicedetails.edit_candidate', compact('data'));
+    }
+    public function editProcedure($id){
+        $data = SubServiceProcedure::find($id);
+        return view('backend.layouts.subservicedetails.edit_procedure', compact('data'));
+    }
+    public function updateCandidate(Request $request, $id){
+        // return $request->all();
+        $request->validate([
+            'candidate_name' => 'nullable|string|max:255',
+        ]);
+
+        $candidate = SubServiceCandidate::find($id);
+
+        $candidate->update([
+            'candidate_name' => $request->candidate_name,
+        ]);
+
+        return redirect()->route('admin.subservice-details.edit', $candidate->sub_service_id)->with('t-success', 'Service candidate updated successfully.');
+    }
+    public function updateProcedure(Request $request, $id){
+        // return $request->all();
+        $request->validate([
+            'procedure_name' => 'nullable|string|max:255',
+        ]);
+
+        $procedure = SubServiceProcedure::find($id);
+
+        $procedure->update([
+            'procedure_name' => $request->procedure_name,
+        ]);
+
+        return redirect()->route('admin.subservice-details.edit', $procedure->sub_service_id)->with('t-success', 'Service procedure updated successfully.');
     }
 
     public function updateServiceFaq(Request $request, $id){
@@ -297,7 +494,6 @@ class SubServiceDetailsController extends Controller
 
         $serviceFaq = ServiceFaq::find($id);
 
-
         $serviceFaq->update([
             'question' => $request->question,
             'answer' => $request->answer,
@@ -305,7 +501,80 @@ class SubServiceDetailsController extends Controller
 
         return redirect()->route('admin.subservice-details.edit', $serviceFaq->sub_service_id)->with('t-success', 'Service FAQ updated successfully.');
     }
+    public function updateResult(Request $request, $id){
+        // return $request->all();
+        $request->validate([
+            'result_name' => 'nullable|string|max:255',
+            'result_description' => 'nullable|string',
+        ]);
 
+        $result = SubServiceResult::find($id);
+
+        $result->update([
+            'result_name' => $request->result_name,
+            'result_description' => $request->result_description,
+        ]);
+
+        return redirect()->route('admin.subservice-details.edit', $result->sub_service_id)->with('t-success', 'Service FAQ updated successfully.');
+    }
+
+    public function updateBenefit(Request $request, $id){
+        // return $request->all();
+        $request->validate([
+            'benefit_title' => 'nullable|string|max:255',
+            'benefit_sub_title' => 'nullable|string|max:255',
+            'benefit_description' => 'nullable|string',
+            'benefit_image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg',
+        ]);
+
+        $benefit = SubServiceBenefit::find($id);
+
+        $imageName = null;
+
+        if($request->hasFile('benefit_image')){
+            if ($benefit->benefit_image) {
+                $previousImagePath = public_path($benefit->benefit_image);
+                if (file_exists($previousImagePath)) {
+                    unlink($previousImagePath);
+                }
+                $imageName = uploadImage($request->file('benefit_image'), 'subservice');
+            }else{
+                $imageName = uploadImage($request->file('benefit_image'), 'subservice');
+            }
+        }else {
+            $imageName = $benefit->benefit_icon;
+        }
+
+        $benefit->update([
+            'benefit_title' => $request->benefit_title,
+            'benefit_sub_title' => $request->benefit_sub_title,
+            'benefit_description' => $request->benefit_description,
+            'benefit_icon' => $imageName,
+        ]);
+
+        return redirect()->route('admin.subservice-details.edit', $benefit->sub_service_id)->with('t-success', 'Benefit updated successfully.');
+    }
+
+    public function deleteBenefit($id){
+        $benefit = SubServiceBenefit::find($id);
+
+        if (!$benefit) {
+            return redirect()->back()->with('t-error', 'Service Benefit not found.');
+        }
+
+        $subServiceId = $benefit->sub_service_id; // Store sub_service_id before deletion
+
+        // delete benefit_icon if has
+        if ($benefit->benefit_icon) {
+            $previousImagePath = public_path($benefit->benefit_icon);
+            if (file_exists($previousImagePath)) {
+                unlink($previousImagePath);
+            }
+        }
+        $benefit->delete();
+
+        return redirect()->route('admin.subservice-details.edit', $subServiceId)->with('t-success', 'Service Benefit deleted successfully.');
+    }
     public function deleteServiceFaq($id){
         $serviceFaq = ServiceFaq::find($id);
 
@@ -317,5 +586,41 @@ class SubServiceDetailsController extends Controller
         $serviceFaq->delete();
 
         return redirect()->route('admin.subservice-details.edit', $subServiceId)->with('t-success', 'Service FAQ deleted successfully.');
+    }
+    public function deleteCandidate($id){
+        $candidate = SubServiceCandidate::find($id);
+
+        if (!$candidate) {
+            return redirect()->back()->with('t-error', 'Service  not found.');
+        }
+
+        $subServiceId = $candidate->sub_service_id;
+        $candidate->delete();
+
+        return redirect()->route('admin.subservice-details.edit', $subServiceId)->with('t-success', 'Service candidate deleted successfully.');
+    }
+    public function deleteProcedure($id){
+        $procedure = SubServiceProcedure::find($id);
+
+        if (!$procedure) {
+            return redirect()->back()->with('t-error', 'Service not found.');
+        }
+
+        $subServiceId = $procedure->sub_service_id;
+        $procedure->delete();
+
+        return redirect()->route('admin.subservice-details.edit', $subServiceId)->with('t-success', 'Service candidate deleted successfully.');
+    }
+    public function deleteResult($id){
+        $result = SubServiceResult::find($id);
+
+        if (!$result) {
+            return redirect()->back()->with('t-error', 'Service not found.');
+        }
+
+        $subServiceId = $result->sub_service_id;
+        $result->delete();
+
+        return redirect()->route('admin.subservice-details.edit', $subServiceId)->with('t-success', 'Service candidate deleted successfully.');
     }
 }

@@ -79,6 +79,19 @@ Route::controller(SubServiceDetailsController::class)->prefix('/subservice-detai
     Route::get('/edit-service-faq/{id}','editServiceFaq')->name('edit-service-faq');
     Route::post('/update-service-faq/{id}','updateServiceFaq')->name('update-service-faq');
     Route::get('/delete-service-faq/{id}','deleteServiceFaq')->name('delete-service-faq');
+    Route::get("/edit-benefit/{id}",'editBenefit')->name('edit-benefit');
+    Route::post("/update-benefit/{id}",'updateBenefit')->name('update-benefit');
+    Route::get("/delete-benefit/{id}",'deleteBenefit')->name('delete-benefit');
+    Route::get("/edit-candidate/{id}",'editCandidate')->name('edit-candidate');
+    Route::post("/update-candidate/{id}",'updateCandidate')->name('update-candidate');
+    Route::get("/delete-candidate/{id}",'deleteCandidate')->name('delete-candidate');
+    Route::get("/edit-procedure/{id}",'editProcedure')->name('edit-procedure');
+    Route::post("/update-procedure/{id}",'updateProcedure')->name('update-procedure');
+    Route::get("/delete-procedure/{id}",'deleteProcedure')->name('delete-procedure');
+    Route::get("/edit-result/{id}",'editResult')->name('edit-result');
+    Route::post("/update-result/{id}",'updateResult')->name('update-result');
+    Route::get("/delete-result/{id}",'deleteResult')->name('delete-result');
+
 });
 
 

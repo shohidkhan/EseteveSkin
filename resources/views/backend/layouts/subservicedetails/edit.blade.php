@@ -93,9 +93,9 @@
 
                                 @if($data->is_benefits)
                                 <div class="col-lg-12 card shadow-sm py-5 mt-5">
-                                    <h5 class="card-title">Benefits of {{ $data->name }}</h5>
-                                    <div class="card-body p-2">
-                                        <div class="row">
+                                    <h5 class="card-title d-flex justify-content-between"><span>Benefits of {{ $data->name }}</span> <span class="btn btn-primary btn-sm" id="addBenefits">Add +</span> </h5>
+                                    <div class="card-body p-2" id="benefitsSection">
+                                        <div class="row" >
                                             <div class="col-lg-6 mt-4">
                                                 <label for="benefits_title" class="form-label">Title</label>
                                                 <input name="benefits_title" id="title" class="form-control @error('benefits_title') is-invalid @enderror"
@@ -142,36 +142,157 @@
                                         </div>
                                     </div>
                                 </div>
+
+                                    @if ($data->subServiceBenefits->isNotEmpty())
+                                            <div class="row border-1 p-4 rounded mt-4">
+                                                        <div class="col-lg-12">
+                                                            @foreach($data->subServiceBenefits as $benefit)
+                                                                <div class="card-body border singel-service-feature mt-3">
+
+                                                                    <a href="{{ route('admin.subservice-details.delete-benefit',$benefit->id) }}" class="border-0 bg-transparent btn-sm float-end">
+
+                                                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dc3545" stroke-width="2" stroke-linecap="round"
+                                                                        stroke-linejoin="round" >
+                                                                        <path d="M4 7l16 0" /> <path d="M10 11l0 6" />
+                                                                        <path d="M14 11l0 6" /> <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" />
+                                                                        <path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" />
+                                                                        </svg>
+                                                                    </a>
+                                                                    <a href="{{ route('admin.subservice-details.edit-benefit', $benefit->id) }}" class="border-0 bg-transparent btn-sm float-end">
+
+                                                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dc3545" stroke-width="2.25"
+                                                                        stroke-linecap="round" stroke-linejoin="round" >
+                                                                        <path d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1" />
+                                                                        <path d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z" />
+                                                                        <path d="M16 5l3 3" />
+                                                                        </svg>
+                                                                    </a>
+                                                                    <div class="mt-4">
+
+                                                                        <div class="row">
+                                                                            <div class="col-lg-4">
+                                                                                <strong class="d-block mb-2">Benefit Title:</strong>
+                                                                                <span for="feature_title" class="form-label mb-3">{{ $benefit->benefit_title ?? 'N/A' }}</span>
+                                                                            </div>
+                                                                            <div class="col-lg-4">
+                                                                                <strong class="d-block mb-2">Benefit sub Title:</strong>
+                                                                                <span for="feature_title" class="form-label mb-3">{{ $benefit->benefit_sub_title ?? 'N/A' }}</span>
+                                                                            </div>
+                                                                        <div class="col-lg-4">
+                                                                                <strong class="d-block mb-2">Benefit image:</strong>
+                                                                                @if($benefit->benefit_icon)
+                                                                                <img src="{{ asset($benefit->benefit_icon) }}" style="width: 200px;" alt="">
+                                                                                @else
+                                                                                N/A
+                                                                                @endif
+                                                                        </div>
+                                                                        <div class="col-lg-12 mt-4">
+                                                                            <strong class="d-block mb-2">Benefit Description:</strong> <span for="feature_title" class="form-label mb-3">{{ $benefit->benefit_description ?? 'N/A' }}</span>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                    @endforeach
+                                                </div>
+                                            </div>
+                                    @endif
                                 @endif
-                                @if($data->is_candidate)
+
+                                @if($data->is_faq)
+                                    <div class="col-lg-12 card shadow-sm py-5 mt-5">
+                                        <h5 class="card-title d-flex justify-content-between"> <span> FAQ of {{ $data->name }} </span> <span class="btn btn-primary btn-sm" id="addFaq">Add +</span> </h5>
+                                        <div class="card-body p-2" id="faqSection">
+                                            <div class="row border p-4 rounded faqs" >
+                                                <div class="col-lg-12 mt-4">
+                                                    <label for="question" class="form-label">Question</label>
+                                                    <input name="question[]" id="question" class="form-control @error('question') is-invalid @enderror"
+                                                        placeholder="Enter Question" value="{{ old('question') }}">
+                                                    @error('question')
+                                                        <span class="invalid-feedback" role="alert">
+                                                            <strong>{{ $message }}</strong>
+                                                        </span>
+                                                    @enderror
+                                                </div>
+                                                <div class="col-lg-12 mt-4">
+                                                    <label for="answer" class="form-label">Answer</label>
+                                                    <textarea name="answer[]" id="answer" class="form-control @error('answer') is-invalid @enderror" placeholder="Enter {{ $data->name }} description" rows="2" > {{ old('answer') }}</textarea>
+                                                    @error('answer')
+                                                        <span class="invalid-feedback" role="alert">
+                                                            <strong>{{ $message }}</strong>
+                                                        </span>
+                                                    @enderror
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        @if ($data->serviceFaqs->isNotEmpty())
+                                            <div class="row border-1 p-4 rounded mt-4">
+                                                    <div class="col-lg-12">
+                                                        @foreach($data->serviceFaqs as $faq)
+                                                            <div class="card-body border singel-service-feature mt-3">
+
+                                                                <a href="{{ route('admin.subservice-details.delete-service-faq',$faq->id) }}" class="border-0 bg-transparent btn-sm float-end">
+
+                                                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dc3545" stroke-width="2" stroke-linecap="round"
+                                                                    stroke-linejoin="round" >
+                                                                    <path d="M4 7l16 0" /> <path d="M10 11l0 6" />
+                                                                    <path d="M14 11l0 6" /> <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" />
+                                                                    <path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" />
+                                                                    </svg>
+                                                                </a>
+                                                                <a href="{{ route('admin.subservice-details.edit-service-faq', $faq->id) }}" class="border-0 bg-transparent btn-sm float-end">
+
+                                                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dc3545" stroke-width="2.25"
+                                                                    stroke-linecap="round" stroke-linejoin="round" >
+                                                                    <path d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1" />
+                                                                    <path d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z" />
+                                                                    <path d="M16 5l3 3" />
+                                                                    </svg>
+                                                                </a>
+                                                                <div class="mt-4">
+                                                                    <h4>Question:</h4>
+                                                                    <h6 for="feature_title" class="form-label mb-3">{{ $faq->question }}</h6>
+
+                                                                    <h4>Answer: </h4>
+                                                                    <p>{{ $faq->answer }}</p>
+                                                                </div>
+
+                                                            </div>
+                                                        @endforeach
+                                                    </div>
+                                            </div>
+                                        @endif
+                                    </div>
+                                @endif
+                                @if($data->is_process)
                                 <div class="col-lg-12 card shadow-sm py-5 mt-5">
-                                    <h5 class="card-title"> {{ $data->name }} Candidates</h5>
+                                    <h5 class="card-title">Process of {{ $data->name }}</h5>
                                     <div class="card-body p-2">
                                         <div class="row">
                                             <div class="col-lg-6 mt-4">
-                                                <label for="candidate_title" class="form-label">Title</label>
-                                                <input name="candidate_title" id="title" class="form-control @error('candidate_title') is-invalid @enderror"
-                                                    placeholder="Enter {{ $data->name }} candidate title" value="{{ old('candidate_title',$data->SubServiceDetails->candidate_title ?? '') }}">
-                                                @error('candidate_title')
+                                                <label for="process_title" class="form-label">Title</label>
+                                                <input name="process_title" id="title" class="form-control @error('process_title') is-invalid @enderror"
+                                                    placeholder="Enter {{ $data->name }} process title" value="{{ old('process_title',$data->SubServiceDetails->process_title ?? '') }}">
+                                                @error('process_title')
                                                     <span class="invalid-feedback" role="alert">
                                                         <strong>{{ $message }}</strong>
                                                     </span>
                                                 @enderror
                                             </div>
                                             <div class="col-lg-6 mt-4">
-                                                <label for="candidate_sub_title" class="form-label">Sub Title</label>
-                                                <input name="candidate_sub_title" id="candidate_sub_title" class="form-control @error('candidate_sub_title') is-invalid @enderror"
-                                                    placeholder="Enter  sub title" value="{{ old('candidate_sub_title',$data->SubServiceDetails->candidate_sub_title ?? '') }}">
-                                                @error('candidate_sub_title')
+                                                <label for="process_sub_title" class="form-label">Sub Title</label>
+                                                <input name="process_sub_title" id="process_sub_title" class="form-control @error('process_sub_title') is-invalid @enderror"
+                                                    placeholder="Enter  sub title" value="{{ old('process_sub_title',$data->SubServiceDetails->process_sub_title ?? '') }}">
+                                                @error('process_sub_title')
                                                     <span class="invalid-feedback" role="alert">
                                                         <strong>{{ $message }}</strong>
                                                     </span>
                                                 @enderror
                                             </div>
                                             <div class="col-lg-6 mt-4">
-                                                <label for="candidate_description" class="form-label">Description</label>
-                                                <textarea name="candidate_description" id="candidate_description" class="form-control @error('candidate_description') is-invalid @enderror" placeholder="Enter {{ $data->name }} description" rows="8" > {{ old('candidate_description',$data->SubServiceDetails->candidate_description ?? '') }}</textarea>
-                                                @error('candidate_description')
+                                                <label for="process_description" class="form-label">Description</label>
+                                                <textarea name="process_description" id="process_description" class="form-control @error('process_description') is-invalid @enderror" placeholder="Enter {{ $data->name }} description" rows="8" > {{ old('process_description',$data->SubServiceDetails->process_description ?? '') }}</textarea>
+                                                @error('process_description')
                                                     <span class="invalid-feedback" role="alert">
                                                         <strong>{{ $message }}</strong>
                                                     </span>
@@ -180,12 +301,12 @@
 
                                             <div class="col-lg-6 mt-4">
                                                 <div class="input-style-1">
-                                                    <label for="candidate_image">Image</label>
-                                                    <input type="file" class="dropify @error('candidate_image') is-invalid @enderror" name="candidate_image"
-                                                        id="candidate_image"
-                                                        data-default-file="@isset($data->SubServiceDetails->candidate_image){{ asset($data->SubServiceDetails->candidate_image) }}@endisset" />
+                                                    <label for="process_image">Image</label>
+                                                    <input type="file" class="dropify @error('process_image') is-invalid @enderror" name="process_image"
+                                                        id="process_image"
+                                                        data-default-file="@isset($data->SubServiceDetails->process_image){{ asset($data->SubServiceDetails->process_image) }}@endisset" />
                                                 </div>
-                                                @error('candidate_image')
+                                                @error('process_image')
                                                     <span class="text-danger" role="alert">
                                                         <strong>{{ $message }}</strong>
                                                     </span>
@@ -195,10 +316,132 @@
                                     </div>
                                 </div>
                                 @endif
+                                @if($data->is_how_works)
+                                <div class="col-lg-12 card shadow-sm py-5 mt-5">
+                                    <h5 class="card-title">How works of {{ $data->name }}</h5>
+                                    <div class="card-body p-2">
+                                        <div class="row">
+                                            <div class="col-lg-6 mt-4">
+                                                <label for="how_works_title" class="form-label">Title</label>
+                                                <input name="how_works_title" id="title" class="form-control @error('how_works_title') is-invalid @enderror"
+                                                    placeholder="Enter {{ $data->name }} how_works title" value="{{ old('how_works_title',$data->SubServiceDetails->how_works_title ?? '') }}">
+                                                @error('how_works_title')
+                                                    <span class="invalid-feedback" role="alert">
+                                                        <strong>{{ $message }}</strong>
+                                                    </span>
+                                                @enderror
+                                            </div>
+                                            <div class="col-lg-6 mt-4">
+                                                <label for="how_works_sub_title" class="form-label">Sub Title</label>
+                                                <input name="how_works_sub_title" id="how_works_sub_title" class="form-control @error('how_works_sub_title') is-invalid @enderror"
+                                                    placeholder="Enter  sub title" value="{{ old('how_works_sub_title',$data->SubServiceDetails->how_works_sub_title ?? '') }}">
+                                                @error('how_works_sub_title')
+                                                    <span class="invalid-feedback" role="alert">
+                                                        <strong>{{ $message }}</strong>
+                                                    </span>
+                                                @enderror
+                                            </div>
+                                            <div class="col-lg-6 mt-4">
+                                                <label for="how_works_description" class="form-label">Description</label>
+                                                <textarea name="how_works_description" id="how_works_description" class="form-control @error('how_works_description') is-invalid @enderror" placeholder="Enter {{ $data->name }} description" rows="8" > {{ old('how_works_description',$data->SubServiceDetails->how_works_description ?? '') }}</textarea>
+                                                @error('how_works_description')
+                                                    <span class="invalid-feedback" role="alert">
+                                                        <strong>{{ $message }}</strong>
+                                                    </span>
+                                                @enderror
+                                            </div>
+
+                                            <div class="col-lg-6 mt-4">
+                                                <div class="input-style-1">
+                                                    <label for="how_works_image">Image</label>
+                                                    <input type="file" class="dropify @error('how_works_image') is-invalid @enderror" name="how_works_image"
+                                                        id="how_works_image"
+                                                        data-default-file="@isset($data->SubServiceDetails->how_works_image){{ asset($data->SubServiceDetails->how_works_image) }}@endisset" />
+                                                </div>
+                                                @error('how_works_image')
+                                                    <span class="text-danger" role="alert">
+                                                        <strong>{{ $message }}</strong>
+                                                    </span>
+                                                @enderror
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                @endif
+                                @if($data->is_candidate)
+                                    <div class="col-lg-12 card shadow-sm py-5 mt-5">
+                                        <h5 class="card-title d-flex justify-content-between"><span>Candidates of {{ $data->name }}</span><span class="btn btn-primary btn-sm" id="addCandidate">Add + </span> </h5>
+                                        <div class="card-body p-2" id="candidatesSection">
+                                            <div class="row">
+                                                <div class="col-lg-6 mt-4">
+                                                    <label for="candidate_title" class="form-label">Title</label>
+                                                    <input name="candidate_title" id="title" class="form-control @error('candidate_title') is-invalid @enderror"
+                                                        placeholder="Enter {{ $data->name }} candidate title" value="{{ old('candidate_title',$data->SubServiceDetails->candidate_title ?? '') }}">
+                                                    @error('candidate_title')
+                                                        <span class="invalid-feedback" role="alert">
+                                                            <strong>{{ $message }}</strong>
+                                                        </span>
+                                                    @enderror
+                                                </div>
+                                                <div class="col-lg-6 mt-4">
+                                                    <label for="candidate_sub_title" class="form-label">Sub Title</label>
+                                                    <input name="candidate_sub_title" id="candidate_sub_title" class="form-control @error('candidate_sub_title') is-invalid @enderror"
+                                                        placeholder="Enter  sub title" value="{{ old('candidate_sub_title',$data->SubServiceDetails->candidate_sub_title ?? '') }}">
+                                                    @error('candidate_sub_title')
+                                                        <span class="invalid-feedback" role="alert">
+                                                            <strong>{{ $message }}</strong>
+                                                        </span>
+                                                    @enderror
+                                                </div>
+                                                <div class="col-lg-6 mt-4">
+                                                    <label for="candidate_description" class="form-label">Description</label>
+                                                    <textarea name="candidate_description" id="candidate_description" class="form-control @error('candidate_description') is-invalid @enderror" placeholder="Enter {{ $data->name }} description" rows="8" > {{ old('candidate_description',$data->SubServiceDetails->candidate_description ?? '') }}</textarea>
+                                                    @error('candidate_description')
+                                                        <span class="invalid-feedback" role="alert">
+                                                            <strong>{{ $message }}</strong>
+                                                        </span>
+                                                    @enderror
+                                                </div>
+
+                                                <div class="col-lg-6 mt-4">
+                                                    <div class="input-style-1">
+                                                        <label for="candidate_image">Image</label>
+                                                        <input type="file" class="dropify @error('candidate_image') is-invalid @enderror" name="candidate_image"
+                                                            id="candidate_image"
+                                                            data-default-file="@isset($data->SubServiceDetails->candidate_image){{ asset($data->SubServiceDetails->candidate_image) }}@endisset" />
+                                                    </div>
+                                                    @error('candidate_image')
+                                                        <span class="text-danger" role="alert">
+                                                            <strong>{{ $message }}</strong>
+                                                        </span>
+                                                    @enderror
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                            @if ($data->subServiceCandidates->isNotEmpty())
+                                                <div class="row border-1 p-4 rounded mt-4">
+                                                    <div class="col-lg-12">
+                                                        @foreach($data->subServiceCandidates as $candidate)
+                                                            <div class="card-body border single-service-feature mt-3">
+                                                                <div class="d-flex justify-content-end gap-2">
+                                                                    <a href="{{ route('admin.subservice-details.delete-candidate',$candidate->id) }}" class="border-0 bg-transparent btn-sm float-end"> <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dc3545" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 7l16 0" /> <path d="M10 11l0 6" /> <path d="M14 11l0 6" /> <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" /> <path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" /> </svg> </a> <a href="{{ route('admin.subservice-details.edit-candidate', $candidate->id) }}" class="border-0 bg-transparent btn-sm float-end"> <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dc3545" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1" /> <path d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z" /> <path d="M16 5l3 3" /> </svg> </a>
+                                                                </div>
+                                                                <div class="">
+                                                                    <strong>Candidate name:</strong>
+                                                                    <span>{{ $candidate->candidate_name ?? 'N/A' }}</span>
+                                                                </div>
+                                                            </div>
+                                                        @endforeach
+                                                    </div>
+                                                </div>
+                                            @endif
+                                    </div>
+                                @endif
                                 @if($data->is_procedure)
                                 <div class="col-lg-12 card shadow-sm py-5 mt-5">
-                                    <h5 class="card-title"> {{ $data->name }} procedure</h5>
-                                    <div class="card-body p-2">
+                                    <h5 class="card-title d-flex justify-content-between"> <span>{{ $data->name }} procedure</span> <span class="btn btn-primary btn-sm" id="addProcedure"> Add +</span> </h5>
+                                    <div class="card-body p-2" id="procedureSection">
                                         <div class="row">
                                             <div class="col-lg-6 mt-4">
                                                 <label for="procedure_title" class="form-label">Title</label>
@@ -245,12 +488,31 @@
                                             </div>
                                         </div>
                                     </div>
+
+                                     @if ($data->subServiceProcedures->isNotEmpty())
+                                                <div class="row border-1 p-4 rounded mt-1">
+                                                    <div class="col-lg-12">
+                                                        @foreach($data->subServiceProcedures as $procedure)
+                                                            <div class="card-body border single-service-feature mt-3">
+                                                                <div class="d-flex justify-content-end gap-2">
+                                                                    <a href="{{ route('admin.subservice-details.edit-procedure', $procedure->id) }}" class="border-0 bg-transparent btn-sm float-end"> <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dc3545" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1" /> <path d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z" /> <path d="M16 5l3 3" /> </svg> </a>
+                                                                     <a href="{{ route('admin.subservice-details.delete-procedure',$procedure->id) }}" class="border-0 bg-transparent btn-sm float-end"> <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dc3545" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 7l16 0" /> <path d="M10 11l0 6" /> <path d="M14 11l0 6" /> <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" /> <path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" /> </svg> </a>
+                                                                </div>
+                                                                <div class="">
+                                                                    <strong>Procedure name:</strong>
+                                                                    <span>{{ $procedure->procedure_name ?? 'N/A' }}</span>
+                                                                </div>
+                                                            </div>
+                                                        @endforeach
+                                                    </div>
+                                                </div>
+                                            @endif
                                 </div>
                                 @endif
                                 @if($data->is_result)
                                     <div class="col-lg-12 card shadow-sm py-5 mt-5">
-                                        <h5 class="card-title"> {{ $data->name }} Result</h5>
-                                        <div class="card-body p-2">
+                                        <h5 class="card-title d-flex justify-content-between"> <span>Result of {{ $data->name }} </span> <span class="btn btn-primary btn-sm" id="addResult">Add +</span></h5>
+                                        <div class="card-body p-2" id="resultSection">
                                             <div class="row">
                                                 <div class="col-lg-6 mt-4">
                                                     <label for="result_title" class="form-label">Title</label>
@@ -297,6 +559,31 @@
                                                 </div>
                                             </div>
                                         </div>
+
+                                        @if ($data->subServiceResults->isNotEmpty())
+                                                <div class="row border-1 p-4 rounded mt-1">
+                                                    <div class="col-lg-12">
+                                                        @foreach($data->subServiceResults as $result)
+                                                            <div class="card-body border single-service-feature mt-3">
+                                                                <div class="d-flex justify-content-end gap-2">
+                                                                    <a href="{{ route('admin.subservice-details.edit-result', $result->id) }}" class="border-0 bg-transparent btn-sm float-end"> <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dc3545" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1" /> <path d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z" /> <path d="M16 5l3 3" /> </svg> </a>
+                                                                     <a href="{{ route('admin.subservice-details.delete-result',$result->id) }}" class="border-0 bg-transparent btn-sm float-end"> <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dc3545" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 7l16 0" /> <path d="M10 11l0 6" /> <path d="M14 11l0 6" /> <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" /> <path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" /> </svg> </a>
+                                                                </div>
+                                                                <div class="row">
+                                                                    <div class="col-lg-12">
+                                                                        <strong>Result name:</strong>
+                                                                        <span>{{ $result->result_name ?? 'N/A' }}</span>
+                                                                    </div>
+                                                                    <div class="col-lg-12">
+                                                                        <strong>Result description:</strong>
+                                                                        <span>{{ $result->result_description ?? 'N/A' }}</span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        @endforeach
+                                                    </div>
+                                                </div>
+                                            @endif
                                     </div>
                                 @endif
                                 @if($data->is_consultation)
@@ -405,24 +692,41 @@
                                                         </span>
                                                     @enderror
                                                 </div>
+
                                                 <div class="col-lg-6 mt-4">
-                                                    <label for="after_before_description" class="form-label">Description</label>
-                                                    <textarea name="after_before_description" id="after_before_description" class="form-control @error('after_before_description') is-invalid @enderror" placeholder="Enter {{ $data->name }} description" rows="8" > {{ old('after_before_description',$data->SubServiceDetails->after_before_description ?? '') }}</textarea>
-                                                    @error('after_before_description')
-                                                        <span class="invalid-feedback" role="alert">
+                                                    <div class="input-style-1">
+                                                        <label for="after_before_image_1">After Before Image one</label>
+                                                        <input type="file" class="dropify @error('after_before_image_1') is-invalid @enderror" name="after_before_image_1"
+                                                            id="after_before_image"
+                                                            data-default-file="@isset($data->SubServiceDetails->after_before_image_1){{ asset($data->SubServiceDetails->after_before_image_1) }}@endisset" />
+                                                    </div>
+                                                    @error('after_before_image_1')
+                                                        <span class="text-danger" role="alert">
                                                             <strong>{{ $message }}</strong>
                                                         </span>
                                                     @enderror
                                                 </div>
-
                                                 <div class="col-lg-6 mt-4">
                                                     <div class="input-style-1">
-                                                        <label for="after_before_image">Image</label>
-                                                        <input type="file" class="dropify @error('after_before_image') is-invalid @enderror" name="after_before_image"
-                                                            id="after_before_image"
-                                                            data-default-file="@isset($data->SubServiceDetails->after_before_image){{ asset($data->SubServiceDetails->after_before_image) }}@endisset" />
+                                                        <label for="after_before_image_2">After Before Image two</label>
+                                                        <input type="file" class="dropify @error('after_before_image_2') is-invalid @enderror" name="after_before_image_2"
+                                                            id="after_before_image_2"
+                                                            data-default-file="@isset($data->SubServiceDetails->after_before_image_2){{ asset($data->SubServiceDetails->after_before_image_2) }}@endisset" />
                                                     </div>
-                                                    @error('after_before_image')
+                                                    @error('after_before_image_2')
+                                                        <span class="text-danger" role="alert">
+                                                            <strong>{{ $message }}</strong>
+                                                        </span>
+                                                    @enderror
+                                                </div>
+                                                <div class="col-lg-12 mt-4">
+                                                    <div class="input-style-1">
+                                                        <label for="after_before_image_3">After Before Image three</label>
+                                                        <input type="file" class="dropify @error('after_before_image_3') is-invalid @enderror" name="after_before_image_3"
+                                                            id="after_before_image_3"
+                                                            data-default-file="@isset($data->SubServiceDetails->after_before_image_3){{ asset($data->SubServiceDetails->after_before_image_3) }}@endisset" />
+                                                    </div>
+                                                    @error('after_before_image_3')
                                                         <span class="text-danger" role="alert">
                                                             <strong>{{ $message }}</strong>
                                                         </span>
@@ -749,72 +1053,7 @@
                                         </div>
                                     </div>
                                 @endif
-                                @if($data->is_faq)
-                                    <div class="col-lg-12 card shadow-sm py-5 mt-5">
-                                        <h5 class="card-title d-flex justify-content-between"> <span>{{ $data->name }} FAQ</span> <span class="btn btn-primary btn-sm" id="addFaq">Add +</span> </h5>
-                                        <div class="card-body p-2" id="faqSection">
-                                            <div class="row border p-4 rounded faqs" >
-                                                <div class="col-lg-12 mt-4">
-                                                    <label for="question" class="form-label">Question</label>
-                                                    <input name="question[]" id="question" class="form-control @error('question') is-invalid @enderror"
-                                                        placeholder="Enter Question" value="{{ old('question') }}">
-                                                    @error('question')
-                                                        <span class="invalid-feedback" role="alert">
-                                                            <strong>{{ $message }}</strong>
-                                                        </span>
-                                                    @enderror
-                                                </div>
-                                                <div class="col-lg-12 mt-4">
-                                                    <label for="answer" class="form-label">Answer</label>
-                                                    <textarea name="answer[]" id="answer" class="form-control @error('answer') is-invalid @enderror" placeholder="Enter {{ $data->name }} description" rows="2" > {{ old('answer') }}</textarea>
-                                                    @error('answer')
-                                                        <span class="invalid-feedback" role="alert">
-                                                            <strong>{{ $message }}</strong>
-                                                        </span>
-                                                    @enderror
-                                                </div>
-                                            </div>
-                                        </div>
 
-                                        @if ($data->serviceFaqs->isNotEmpty())
-                                            <div class="row border-1 p-4 rounded mt-4">
-                                                    <div class="col-lg-12">
-                                                        @foreach($data->serviceFaqs as $faq)
-                                                            <div class="card-body border singel-service-feature mt-3">
-
-                                                                <a href="{{ route('admin.subservice-details.delete-service-faq',$faq->id) }}" class="border-0 bg-transparent btn-sm float-end">
-
-                                                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dc3545" stroke-width="2" stroke-linecap="round"
-                                                                    stroke-linejoin="round" >
-                                                                    <path d="M4 7l16 0" /> <path d="M10 11l0 6" />
-                                                                    <path d="M14 11l0 6" /> <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" />
-                                                                    <path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" />
-                                                                    </svg>
-                                                                </a>
-                                                                <a href="{{ route('admin.subservice-details.edit-service-faq', $faq->id) }}" class="border-0 bg-transparent btn-sm float-end">
-
-                                                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dc3545" stroke-width="2.25"
-                                                                    stroke-linecap="round" stroke-linejoin="round" >
-                                                                    <path d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1" />
-                                                                    <path d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z" />
-                                                                    <path d="M16 5l3 3" />
-                                                                    </svg>
-                                                                </a>
-                                                                <div class="mt-4">
-                                                                    <h4>Question:</h4>
-                                                                    <h6 for="feature_title" class="form-label mb-3">{{ $faq->question }}</h6>
-
-                                                                    <h4>Answer: </h4>
-                                                                    <p>{{ $faq->answer }}</p>
-                                                                </div>
-
-                                                            </div>
-                                                        @endforeach
-                                                    </div>
-                                            </div>
-                                        @endif
-                                    </div>
-                                @endif
                             </div>
 
                             <div class="mt-4">
@@ -831,211 +1070,185 @@
 @push('script')
     <script>
         $(document).ready(function() {
-            $(document).on('change', '#SubserviceId', function() {
 
-                // console.log($(this).val());
-                let id = $(this).val();
-                let SubServiceForm = $('#SubServiceForm');
-                let subserviceConfig = $('#subserviceConfig');
-                let SubServiceSubTitle = $('#SubServiceSubTitle');
-                let SubServiceTitle = $('#SubServiceTitle');
-                let description = $('#description');
-                let banner_image = $('#banner_image');
-                // let newInputGroup = '';
-
-                console.log(subserviceConfig);
-
-                SubServiceForm.attr('action', "{{ route('admin.subservice.update', ':id') }}".replace(':id',id));
-
-
-                let url = "{{ route('admin.subservice.subservice-config', ':id') }}";
-                // console.log(url);
-                $.ajax({
-                    type: "GET",
-                    url: url.replace(':id', id),
-                    success: function(resp) {
-
-                        // Reloade DataTable
-                        $('#data-table').DataTable().ajax.reload();
-                        if (resp) {
-                            if (resp.banner_image) {
-                                var drEvent = $('#banner_image').dropify();
-                                drEvent = drEvent.data('dropify');
-                                drEvent.resetPreview();
-                                drEvent.clearElement();
-
-                                // Build full URL for the image
-                                let imageUrl = "{{ asset('') }}" + resp.banner_image;
-
-                                $('#banner_image').attr('data-default-file', imageUrl);
-                                drEvent.settings.defaultFile = imageUrl;
-                                drEvent.destroy();
-                                drEvent.init();
-                            } else {
-                                // If no image, clear Dropify
-                                var drEvent = $('#banner_image').dropify();
-                                drEvent = drEvent.data('dropify');
-                                drEvent.resetPreview();
-                                drEvent.clearElement();
-                            }
-
-                            SubServiceTitle.val(resp.title);
-                            SubServiceSubTitle.val(resp.sub_title);
-                            description.val(resp.description);
-                             let newInputGroup = `
-                                <div class="col-lg-3 mt-5">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" name="is_definition" ${resp.is_definition == 1 ? 'checked' : ''} value="1" id="is_definition">
-                                                <label class="form-check-label" for="is_definition">
-                                                   Enable Definition
-                                                </label>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-3 mt-5">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" ${resp.is_benefits == 1 ? 'checked' : ''} name="is_benefits" value="1" id="is_benefits">
-                                                <label class="form-check-label" for="is_benefits">
-                                                  Enable  Benefits
-                                                </label>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-3 mt-5">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" ${resp.is_candidate == 1 ? 'checked' : ''} name="is_candidate" value="1" id="is_candidate">
-                                                <label class="form-check-label" for="is_candidate">
-                                                    Enable Candidate
-                                                </label>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-3 mt-5">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" ${resp.is_procedure == 1 ? 'checked' : ''} name="is_procedure" value="1" id="is_procedure">
-                                                <label class="form-check-label" for="is_procedure">
-                                                   Enable Procedure
-                                                </label>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-3 mt-5">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" ${resp.is_result == 1 ? 'checked' : ''} name="is_result" value="1" id="is_result">
-                                                <label class="form-check-label" for="is_result">
-                                                    Enable Result
-                                                </label>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-3 mt-5">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" ${resp.is_faq == 1 ? 'checked' : ''} name="is_faq" value="1" id="is_faq">
-                                                <label class="form-check-label" for="is_faq">
-                                                   Enable FAQ
-                                                </label>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-3 mt-5">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" ${resp.is_difference == 1 ? 'checked' : ''} name="is_difference" value="1" id="is_difference">
-                                                <label class="form-check-label" for="is_difference">
-                                                    Enable Difference
-                                                </label>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-3 mt-5">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" ${resp.is_consultation == 1 ? 'checked' : ''} name="is_consultation" value="1" id="is_consultation">
-                                                <label class="form-check-label" for="is_consultation">
-                                                   Enable Consultation
-                                                </label>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-3 mt-5">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" ${resp.is_option == 1 ? 'checked' : ''} name="is_option" value="1" id="is_option">
-                                                <label class="form-check-label" for="is_option">
-                                                   Enable Options
-                                                </label>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-3 mt-5">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" ${resp.is_recovery == 1 ? 'checked' : ''} name="is_recovery" value="1" id="is_recovery">
-                                                <label class="form-check-label" for="is_recovery">
-                                                    Enable Recovery
-                                                </label>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-3 mt-5 d-flex justify-content-start">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" ${resp.is_after_before == 1 ? 'checked' : ''} name="is_after_before" value="1" id="is_after_before">
-                                                <label class="form-check-label" for="is_after_before">
-                                                   Enable After Before
-                                                </label>
-                                            </div>
-                                        </div>
-
-                                        <div class="col-lg-3 mt-5">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" ${resp.is_choose == 1 ? 'checked' : ''} name="is_choose" value="1" id="is_choose">
-                                                <label class="form-check-label" for="is_choose">
-                                                    Enable Why choose
-                                                </label>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-3 mt-5">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" ${resp.is_how_works == 1 ? 'checked' : ''} name="is_how_works" value="1" id="is_how_works">
-                                                <label class="form-check-label" for="is_how_works">
-                                                    Enable How it works
-                                                </label>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-3 mt-5">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" ${resp.is_treatment == 1 ? 'checked' : ''} name="is_treatment" value="1" id="is_treatment">
-                                                <label class="form-check-label" for="is_treatment">
-                                                    Enable Treatment
-                                                </label>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-3 mt-5">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" ${resp.is_technology == 1 ? 'checked' : ''} name="is_technology" value="1" id="is_technology">
-                                                <label class="form-check-label" for="is_technology">
-                                                   Enable Technology
-                                                </label>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-3 mt-5">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" ${resp.is_process == 1 ? 'checked' : ''} name="is_process" value="1" id="is_process">
-                                                <label class="form-check-label" for="is_process">
-                                                    Enable Process
-                                                </label>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-3 mt-5">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" ${resp.is_versa == 1 ? 'checked' : ''} name="is_versa" value="1" id="is_versa">
-                                                <label class="form-check-label" for="is_versa">
-                                                    Enabled Versa
-                                                </label>
-                                            </div>
-                                        </div>
-                            `;
-
-                            // console.log(newInputGroup);
-                             $('#subserviceConfig').html(newInputGroup);
-                        }
-                    },
-                    error: function(error) {
-                        // location.reload();
-                    }
-                });
-            });
             $(document).on('click','.service-feature-remove',function (){
                 $(this).parent().remove();
             })
 
+            $(document).on('click','#addResult',function (){
+
+                let resultSection = $('#resultSection');
+                let resultNewInput  = `
+                    <div class="row border-2 border p-4 rounded results mt-5">
+                        <div class="col-lg-12">
+                            <h5 class="d-flex justify-content-between">
+                                <span>Result of {{ $data->name }}</span>
+                                <span class="btn btn-danger btn-sm result-remove">Remove</span>
+                            </h5>
+                        </div>
+
+                        <div class="col-lg-12 mt-4">
+                            <label class="form-label">Result name</label>
+                            <input name="result_name[]"
+                                class="form-control @error('result_name') is-invalid @enderror"
+                                placeholder="Enter {{ $data->name }} candidate"
+                                value="{{ old('result_name') }}">
+                            @error('result_name')
+                                <span class="invalid-feedback" role="alert">
+                                    <strong>{{ $message }}</strong>
+                                </span>
+                            @enderror
+                        </div>
+                        <div class="col-lg-12 mt-4">
+                            <label class="form-label">Result Description</label>
+                            <input name="result_descriptions[]"
+                                class="form-control @error('result_description') is-invalid @enderror"
+                                placeholder="Enter {{ $data->name }} candidate"
+                                value="{{ old('result_description') }}">
+                            @error('result_description')
+                                <span class="invalid-feedback" role="alert">
+                                    <strong>{{ $message }}</strong>
+                                </span>
+                            @enderror
+                        </div>
+                    </div>
+
+                `;
+                resultSection.append(resultNewInput);
+            });
+            $(document).on('click','#addCandidate',function (){
+
+                let candidatesSection = $('#candidatesSection');
+                let candidatesNewInput  = `
+                    <div class="row border-2 border p-4 rounded candidates mt-5">
+                        <div class="col-lg-12">
+                            <h5 class="d-flex justify-content-between">
+                                <span>Benefits</span>
+                                <span class="btn btn-danger btn-sm candidate-remove">Remove</span>
+                            </h5>
+                        </div>
+
+                        <div class="col-lg-12 mt-4">
+                            <label class="form-label">Title</label>
+                            <input name="candidate_name[]"
+                                class="form-control @error('candidate_name') is-invalid @enderror"
+                                placeholder="Enter {{ $data->name }} candidate"
+                                value="{{ old('candidate_name') }}">
+                            @error('candidate_name')
+                                <span class="invalid-feedback" role="alert">
+                                    <strong>{{ $message }}</strong>
+                                </span>
+                            @enderror
+                        </div>
+                    </div>
+
+                `;
+                candidatesSection.append(candidatesNewInput);
+            });
+
+            $(document).on('click','#addProcedure',function (){
+
+                let procedureSection = $('#procedureSection');
+                let procedureNewInput  = `
+                    <div class="row border-2 border p-4 rounded procedures mt-5">
+                        <div class="col-lg-12">
+                            <h5 class="d-flex justify-content-between">
+                                <span>Procedure</span>
+                                <span class="btn btn-danger btn-sm procedure-remove">Remove</span>
+                            </h5>
+                        </div>
+
+                        <div class="col-lg-12">
+                            <label class="form-label">Title</label>
+                            <input name="procedure_name[]"
+                                class="form-control @error('procedure_name') is-invalid @enderror"
+                                placeholder="Enter {{ $data->name }} candidate"
+                                value="{{ old('procedure_name') }}">
+                            @error('procedure_name')
+                                <span class="invalid-feedback" role="alert">
+                                    <strong>{{ $message }}</strong>
+                                </span>
+                            @enderror
+                        </div>
+                    </div>
+
+                `;
+                procedureSection.append(procedureNewInput);
+            });
+
+            $(document).on('click','#addBenefits',function (){
+
+                let benefitsSection = $('#benefitsSection');
+                let benefitsNewInput  = `
+                    <div class="row border-2 border p-4 rounded benefits mt-5">
+                        <div class="col-lg-12">
+                            <h5 class="d-flex justify-content-between">
+                                <span>Benefits</span>
+                                <span class="btn btn-danger btn-sm benefit-remove">Remove</span>
+                            </h5>
+                        </div>
+
+                        <div class="col-lg-6 mt-4">
+                            <label class="form-label">Title</label>
+                            <input name="benefit_title[]"
+                                class="form-control @error('benefit_title.*') is-invalid @enderror"
+                                placeholder="Enter {{ $data->name }} benefit title"
+                                value="{{ old('benefit_title.0') }}">
+                            @error('benefit_title.*')
+                                <span class="invalid-feedback" role="alert">
+                                    <strong>{{ $message }}</strong>
+                                </span>
+                            @enderror
+                        </div>
+
+                        <div class="col-lg-6 mt-4">
+                            <label class="form-label">Sub Title</label>
+                            <input name="benefit_sub_title[]"
+                                class="form-control @error('benefit_sub_title.*') is-invalid @enderror"
+                                placeholder="Enter sub title"
+                                value="{{ old('benefit_sub_title.0') }}">
+                            @error('benefit_sub_title.*')
+                                <span class="invalid-feedback" role="alert">
+                                    <strong>{{ $message }}</strong>
+                                </span>
+                            @enderror
+                        </div>
+
+                        <div class="col-lg-6 mt-4">
+                            <label class="form-label">Description</label>
+                            <textarea name="benefit_description[]"
+                                    class="form-control @error('benefit_description.*') is-invalid @enderror"
+                                    placeholder="Enter {{ $data->name }} description"
+                                    rows="8">{{ old('benefit_description.0') }}</textarea>
+                            @error('benefit_description.*')
+                                <span class="invalid-feedback" role="alert">
+                                    <strong>{{ $message }}</strong>
+                                </span>
+                            @enderror
+                        </div>
+
+                        <div class="col-lg-6 mt-4">
+                            <label>Image</label>
+                            <input type="file" class="dropify benefit_image @error('benefit_image.*') is-invalid @enderror"
+                                name="benefit_image[]" />
+                            @error('benefit_image.*')
+                                <span class="text-danger" role="alert">
+                                    <strong>{{ $message }}</strong>
+                                </span>
+                            @enderror
+
+                            <div class="mt-3">
+                                <img src="" alt="Preview Image" class="preview-benefit-img" style="max-width: 200px; display: none;">
+                            </div>
+                        </div>
+                    </div>
+
+                `;
+                benefitsSection.append(benefitsNewInput);
+            });
+
             $(document).on('click','#addFaq',function (){
+
                 let faqSection = $('#faqSection');
                 let faqsNewInput  = `
                     <div class="row border p-4 rounded faqs mt-4" >
@@ -1089,6 +1302,37 @@
             $(document).on('click', '.faqRemove button', function () {
                 $(this).closest('.faqs').remove();
             });
+            $(document).on('click', '.benefit-remove', function () {
+                $(this).closest('.benefits').remove();
+            });
+            $(document).on('click', '.candidate-remove', function () {
+                $(this).closest('.candidates').remove();
+            });
+            $(document).on('click', '.procedure-remove', function () {
+                $(this).closest('.procedures').remove();
+            });
+            $(document).on('click', '.result-remove', function () {
+                $(this).closest('.results').remove();
+            });
+
+
+           $(document).on('change', '.benefit_image', function (e) {
+            let input = this;
+            let preview = $(this).closest('.col-lg-6').find('.preview-benefit-img')[0];
+
+            if (input.files && input.files[0]) {
+                let reader = new FileReader();
+                reader.onload = function (e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                }
+                reader.readAsDataURL(input.files[0]);
+            } else {
+                preview.style.display = 'none';
+                preview.src = '';
+            }
+});
+
         });
     </script>
 @endpush

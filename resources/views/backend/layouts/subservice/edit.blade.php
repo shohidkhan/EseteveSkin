@@ -1,5 +1,5 @@
 @extends('backend.app')
-@section('title', 'edit Service')
+@section('title', 'Edit Sub Service configuration')
 @section('content')
     <!--begin::Toolbar-->
     <div class="toolbar" id="kt_toolbar">
@@ -18,7 +18,7 @@
                         <a href="{{ route('admin.dashboard') }}" class="text-muted text-hover-primary"> Home </a>
                     </li>
 
-                    <li class="breadcrumb-item text-muted"> Edit blog </li>
+                    <li class="breadcrumb-item text-muted"> Edit Sub Service configuration </li>
 
                 </ul>
                 <!--end::Breadcrumb-->
@@ -33,7 +33,7 @@
             <div class="row">
                 <div class="col-md-12">
                     <div class="card card-body">
-                        <h1 class="mb-4">update Service</h1>
+                        <h1 class="mb-4">Edit Sub Service configuration</h1>
                         <form  id="SubServiceForm" method="POST" enctype="multipart/form-data">
                             @csrf
                             <div class="row">
@@ -84,10 +84,10 @@
                                         @enderror
                                     </div>
                                     <div class="col-lg-6 mt-4">
-                                        <label for="description" class="form-label">Sub service description</label>
-                                        <textarea name="description" id="description" class="form-control @error('description') is-invalid @enderror"
-                                            placeholder="Enter subservice sub description" rows="8" >{{ old('description') }}</textarea>
-                                        @error('description')
+                                        <label for="banner_text" class="form-label">Sub service Banner Description</label>
+                                        <textarea name="banner_text" id="banner_text" class="form-control @error('banner_text') is-invalid @enderror"
+                                            placeholder="Enter subservice sub banner description" value="{{ old('banner_text') }}" cols="30" id="text" rows="8" >{{ old('banner_text') }}</textarea>
+                                        @error('banner_text')
                                             <span class="invalid-feedback" role="alert">
                                                 <strong>{{ $message }}</strong>
                                             </span>
@@ -102,6 +102,16 @@
                                         </div>
                                         @error('banner_image')
                                             <span class="text-danger" role="alert">
+                                                <strong>{{ $message }}</strong>
+                                            </span>
+                                        @enderror
+                                    </div>
+                                    <div class="col-lg-12 mt-4">
+                                        <label for="description" class="form-label">Sub service description</label>
+                                        <textarea name="description" id="description" class="form-control @error('description') is-invalid @enderror"
+                                            placeholder="Enter subservice sub description" rows="8" >{{ old('description') }}</textarea>
+                                        @error('description')
+                                            <span class="invalid-feedback" role="alert">
                                                 <strong>{{ $message }}</strong>
                                             </span>
                                         @enderror
@@ -136,6 +146,7 @@
                 let SubServiceTitle = $('#SubServiceTitle');
                 let description = $('#description');
                 let banner_image = $('#banner_image');
+                let banner_text = $('#banner_text');
                 // let newInputGroup = '';
 
                 console.log(subserviceConfig);
@@ -177,6 +188,7 @@
                             SubServiceTitle.val(resp.title);
                             SubServiceSubTitle.val(resp.sub_title);
                             description.val(resp.description);
+                            banner_text.val(resp.banner_text);
                              let newInputGroup = `
                                 <div class="col-lg-3 mt-5">
                                             <div class="form-check">

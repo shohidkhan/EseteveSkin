@@ -22,4 +22,25 @@ class SubService extends Model
     {
         return $this->hasMany(ServiceFaq::class);
     }
+
+    public function subServiceBenefits()
+    {
+        return $this->hasMany(SubServiceBenefit::class);
+    }
+
+    public function subServiceCandidates()
+    {
+        return $this->hasMany(SubServiceCandidate::class);
+    }
+
+
+    public function subServiceProcedures()
+    {
+        return $this->hasMany(SubServiceProcedure::class);
+    }
+
+    public function subServiceResults()
+    {
+        return $this->hasMany(SubServiceResult::class);
+    }
 }
