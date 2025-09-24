@@ -66,11 +66,13 @@ class ServiceController extends Controller
                 'title' => $request->title,
             ]);
 
-            if($request->subServices && is_array($request->subServices)){
+            if($request->subServices && !empty($request->subServices)){
                 foreach($request->subServices as $subService){
-                    $service->subServices()->create([
-                        'name' => $subService['name'],
-                    ]);
+                    if (!empty($subService['name'])) {   // prevent null insert
+                        $service->subServices()->create([
+                            'name' => $subService['name'],
+                        ]);
+                    }
                 }
             }
 
@@ -101,11 +103,13 @@ class ServiceController extends Controller
                 'title' => $request->title,
             ]);
 
-            if($request->subServices && is_array($request->subServices)){
+            if($request->subServices && !empty($request->subServices)){
                 foreach($request->subServices as $subService){
-                    $service->subServices()->create([
-                        'name' => $subService['name'],
-                    ]);
+                     if (!empty($subService['name'])) {   // prevent null insert
+                        $service->subServices()->create([
+                            'name' => $subService['name'],
+                        ]);
+                    }
                 }
             }
 
