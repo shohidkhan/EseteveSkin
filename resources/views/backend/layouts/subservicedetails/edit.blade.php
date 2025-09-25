@@ -92,109 +92,109 @@
                                 @endif
 
                                 @if($data->is_benefits)
-                                <div class="col-lg-12 card shadow-sm py-5 mt-5">
-                                    <h5 class="card-title d-flex justify-content-between"><span>Benefits of {{ $data->name }}</span> <span class="btn btn-primary btn-sm" id="addBenefits">Add +</span> </h5>
-                                    <div class="card-body p-2" id="benefitsSection">
-                                        <div class="row" >
-                                            <div class="col-lg-6 mt-4">
-                                                <label for="benefits_title" class="form-label">Title</label>
-                                                <input name="benefits_title" id="title" class="form-control @error('benefits_title') is-invalid @enderror"
-                                                    placeholder="Enter {{ $data->name }} benefits title" value="{{ old('benefits_title',$data->SubServiceDetails->benefits_title ?? '') }}">
-                                                @error('benefits_title')
-                                                    <span class="invalid-feedback" role="alert">
-                                                        <strong>{{ $message }}</strong>
-                                                    </span>
-                                                @enderror
-                                            </div>
-                                            <div class="col-lg-6 mt-4">
-                                                <label for="benefits_sub_title" class="form-label">Sub Title</label>
-                                                <input name="benefits_sub_title" id="benefits_sub_title" class="form-control @error('benefits_sub_title') is-invalid @enderror"
-                                                    placeholder="Enter  sub title" value="{{ old('benefits_sub_title',$data->SubServiceDetails->benefits_sub_title ?? '') }}">
-                                                @error('benefits_sub_title')
-                                                    <span class="invalid-feedback" role="alert">
-                                                        <strong>{{ $message }}</strong>
-                                                    </span>
-                                                @enderror
-                                            </div>
-                                            <div class="col-lg-6 mt-4">
-                                                <label for="benefits_description" class="form-label">Description</label>
-                                                <textarea name="benefits_description" id="benefits_description" class="form-control @error('benefits_description') is-invalid @enderror" placeholder="Enter {{ $data->name }} description" rows="8" > {{ old('benefits_description',$data->SubServiceDetails->benefits_description ?? '') }}</textarea>
-                                                @error('benefits_description')
-                                                    <span class="invalid-feedback" role="alert">
-                                                        <strong>{{ $message }}</strong>
-                                                    </span>
-                                                @enderror
-                                            </div>
-
-                                            <div class="col-lg-6 mt-4">
-                                                <div class="input-style-1">
-                                                    <label for="benefits_image">Image</label>
-                                                    <input type="file" class="dropify @error('benefits_image') is-invalid @enderror" name="benefits_image"
-                                                        id="benefits_image"
-                                                        data-default-file="@isset($data->SubServiceDetails->benefits_image){{ asset($data->SubServiceDetails->benefits_image) }}@endisset" />
+                                    <div class="col-lg-12 card shadow-sm py-5 mt-5">
+                                        <h5 class="card-title d-flex justify-content-between"><span>Benefits of {{ $data->name }}</span> <span class="btn btn-primary btn-sm" id="addBenefits">Add +</span> </h5>
+                                        <div class="card-body p-2" id="benefitsSection">
+                                            <div class="row" >
+                                                <div class="col-lg-6 mt-4">
+                                                    <label for="benefits_title" class="form-label">Title</label>
+                                                    <input name="benefits_title" id="title" class="form-control @error('benefits_title') is-invalid @enderror"
+                                                        placeholder="Enter {{ $data->name }} benefits title" value="{{ old('benefits_title',$data->SubServiceDetails->benefits_title ?? '') }}">
+                                                    @error('benefits_title')
+                                                        <span class="invalid-feedback" role="alert">
+                                                            <strong>{{ $message }}</strong>
+                                                        </span>
+                                                    @enderror
                                                 </div>
-                                                @error('benefits_image')
-                                                    <span class="text-danger" role="alert">
-                                                        <strong>{{ $message }}</strong>
-                                                    </span>
-                                                @enderror
+                                                <div class="col-lg-6 mt-4">
+                                                    <label for="benefits_sub_title" class="form-label">Sub Title</label>
+                                                    <input name="benefits_sub_title" id="benefits_sub_title" class="form-control @error('benefits_sub_title') is-invalid @enderror"
+                                                        placeholder="Enter  sub title" value="{{ old('benefits_sub_title',$data->SubServiceDetails->benefits_sub_title ?? '') }}">
+                                                    @error('benefits_sub_title')
+                                                        <span class="invalid-feedback" role="alert">
+                                                            <strong>{{ $message }}</strong>
+                                                        </span>
+                                                    @enderror
+                                                </div>
+                                                <div class="col-lg-6 mt-4">
+                                                    <label for="benefits_description" class="form-label">Description</label>
+                                                    <textarea name="benefits_description" id="benefits_description" class="form-control @error('benefits_description') is-invalid @enderror" placeholder="Enter {{ $data->name }} description" rows="8" > {{ old('benefits_description',$data->SubServiceDetails->benefits_description ?? '') }}</textarea>
+                                                    @error('benefits_description')
+                                                        <span class="invalid-feedback" role="alert">
+                                                            <strong>{{ $message }}</strong>
+                                                        </span>
+                                                    @enderror
+                                                </div>
+
+                                                <div class="col-lg-6 mt-4">
+                                                    <div class="input-style-1">
+                                                        <label for="benefits_image">Image</label>
+                                                        <input type="file" class="dropify @error('benefits_image') is-invalid @enderror" name="benefits_image"
+                                                            id="benefits_image"
+                                                            data-default-file="@isset($data->SubServiceDetails->benefits_image){{ asset($data->SubServiceDetails->benefits_image) }}@endisset" />
+                                                    </div>
+                                                    @error('benefits_image')
+                                                        <span class="text-danger" role="alert">
+                                                            <strong>{{ $message }}</strong>
+                                                        </span>
+                                                    @enderror
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
 
                                     @if ($data->subServiceBenefits->isNotEmpty())
-                                            <div class="row border-1 p-4 rounded mt-4">
-                                                        <div class="col-lg-12">
-                                                            @foreach($data->subServiceBenefits as $benefit)
-                                                                <div class="card-body border singel-service-feature mt-3">
+                                                <div class="row border-1 p-4 rounded mt-4">
+                                                            <div class="col-lg-12">
+                                                                @foreach($data->subServiceBenefits as $benefit)
+                                                                    <div class="card-body border singel-service-feature mt-3">
 
-                                                                    <a href="{{ route('admin.subservice-details.delete-benefit',$benefit->id) }}" class="border-0 bg-transparent btn-sm float-end">
+                                                                        <a href="{{ route('admin.subservice-details.delete-benefit',$benefit->id) }}" class="border-0 bg-transparent btn-sm float-end">
 
-                                                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dc3545" stroke-width="2" stroke-linecap="round"
-                                                                        stroke-linejoin="round" >
-                                                                        <path d="M4 7l16 0" /> <path d="M10 11l0 6" />
-                                                                        <path d="M14 11l0 6" /> <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" />
-                                                                        <path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" />
-                                                                        </svg>
-                                                                    </a>
-                                                                    <a href="{{ route('admin.subservice-details.edit-benefit', $benefit->id) }}" class="border-0 bg-transparent btn-sm float-end">
+                                                                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dc3545" stroke-width="2" stroke-linecap="round"
+                                                                            stroke-linejoin="round" >
+                                                                            <path d="M4 7l16 0" /> <path d="M10 11l0 6" />
+                                                                            <path d="M14 11l0 6" /> <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" />
+                                                                            <path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" />
+                                                                            </svg>
+                                                                        </a>
+                                                                        <a href="{{ route('admin.subservice-details.edit-benefit', $benefit->id) }}" class="border-0 bg-transparent btn-sm float-end">
 
-                                                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dc3545" stroke-width="2.25"
-                                                                        stroke-linecap="round" stroke-linejoin="round" >
-                                                                        <path d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1" />
-                                                                        <path d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z" />
-                                                                        <path d="M16 5l3 3" />
-                                                                        </svg>
-                                                                    </a>
-                                                                    <div class="mt-4">
+                                                                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dc3545" stroke-width="2.25"
+                                                                            stroke-linecap="round" stroke-linejoin="round" >
+                                                                            <path d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1" />
+                                                                            <path d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z" />
+                                                                            <path d="M16 5l3 3" />
+                                                                            </svg>
+                                                                        </a>
+                                                                        <div class="mt-4">
 
-                                                                        <div class="row">
+                                                                            <div class="row">
+                                                                                <div class="col-lg-4">
+                                                                                    <strong class="d-block mb-2">Benefit Title:</strong>
+                                                                                    <span for="feature_title" class="form-label mb-3">{{ $benefit->benefit_title ?? 'N/A' }}</span>
+                                                                                </div>
+                                                                                <div class="col-lg-4">
+                                                                                    <strong class="d-block mb-2">Benefit sub Title:</strong>
+                                                                                    <span for="feature_title" class="form-label mb-3">{{ $benefit->benefit_sub_title ?? 'N/A' }}</span>
+                                                                                </div>
                                                                             <div class="col-lg-4">
-                                                                                <strong class="d-block mb-2">Benefit Title:</strong>
-                                                                                <span for="feature_title" class="form-label mb-3">{{ $benefit->benefit_title ?? 'N/A' }}</span>
+                                                                                    <strong class="d-block mb-2">Benefit image:</strong>
+                                                                                    @if($benefit->benefit_icon)
+                                                                                    <img src="{{ asset($benefit->benefit_icon) }}" style="width: 200px;" alt="">
+                                                                                    @else
+                                                                                    N/A
+                                                                                    @endif
                                                                             </div>
-                                                                            <div class="col-lg-4">
-                                                                                <strong class="d-block mb-2">Benefit sub Title:</strong>
-                                                                                <span for="feature_title" class="form-label mb-3">{{ $benefit->benefit_sub_title ?? 'N/A' }}</span>
+                                                                            <div class="col-lg-12 mt-4">
+                                                                                <strong class="d-block mb-2">Benefit Description:</strong> <span for="feature_title" class="form-label mb-3">{{ $benefit->benefit_description ?? 'N/A' }}</span>
                                                                             </div>
-                                                                        <div class="col-lg-4">
-                                                                                <strong class="d-block mb-2">Benefit image:</strong>
-                                                                                @if($benefit->benefit_icon)
-                                                                                <img src="{{ asset($benefit->benefit_icon) }}" style="width: 200px;" alt="">
-                                                                                @else
-                                                                                N/A
-                                                                                @endif
-                                                                        </div>
-                                                                        <div class="col-lg-12 mt-4">
-                                                                            <strong class="d-block mb-2">Benefit Description:</strong> <span for="feature_title" class="form-label mb-3">{{ $benefit->benefit_description ?? 'N/A' }}</span>
                                                                         </div>
                                                                     </div>
                                                                 </div>
-                                                            </div>
-                                                    @endforeach
+                                                        @endforeach
+                                                    </div>
                                                 </div>
-                                            </div>
                                     @endif
                                 @endif
 
@@ -583,7 +583,7 @@
                                                         @endforeach
                                                     </div>
                                                 </div>
-                                            @endif
+                                        @endif
                                     </div>
                                 @endif
                                 @if($data->is_consultation)
@@ -617,8 +617,8 @@
                                 @endif
                                 @if($data->is_option)
                                     <div class="col-lg-12 card shadow-sm py-5 mt-5">
-                                        <h5 class="card-title"> {{ $data->name }} Options</h5>
-                                        <div class="card-body p-2">
+                                        <h5 class="card-title d-flex justify-content-between"><span>Options of {{ $data->name }}</span> <span class="btn btn-primary btn-sm" id="addOption">Add +</span></h5>
+                                        <div class="card-body p-2" id="optionSection">
                                             <div class="row">
                                                 <div class="col-lg-6 mt-4">
                                                     <label for="option_title" class="form-label">Title</label>
@@ -640,7 +640,7 @@
                                                         </span>
                                                     @enderror
                                                 </div>
-                                                <div class="col-lg-6 mt-4">
+                                                <div class="col-lg-12 mt-4">
                                                     <label for="option_description" class="form-label">Description</label>
                                                     <textarea name="option_description" id="option_description" class="form-control @error('option_description') is-invalid @enderror" placeholder="Enter {{ $data->name }} description" rows="8" > {{ old('option_description',$data->SubServiceDetails->option_description ?? '') }}</textarea>
                                                     @error('option_description')
@@ -649,22 +649,33 @@
                                                         </span>
                                                     @enderror
                                                 </div>
-
-                                                <div class="col-lg-6 mt-4">
-                                                    <div class="input-style-1">
-                                                        <label for="option_image">Image</label>
-                                                        <input type="file" class="dropify @error('option_image') is-invalid @enderror" name="option_image"
-                                                            id="option_image"
-                                                            data-default-file="@isset($data->SubServiceDetails->option_image){{ asset($data->SubServiceDetails->option_image) }}@endisset" />
-                                                    </div>
-                                                    @error('option_image')
-                                                        <span class="text-danger" role="alert">
-                                                            <strong>{{ $message }}</strong>
-                                                        </span>
-                                                    @enderror
-                                                </div>
                                             </div>
                                         </div>
+                                        {{-- {{ $data->subServiceOptions }} --}}
+                                        @if ($data->subServiceOptions->isNotEmpty())
+                                                <div class="row border-1 p-4 rounded mt-1">
+                                                    <div class="col-lg-12">
+                                                        @foreach($data->subserviceOptions as $option)
+                                                            <div class="card-body border single-service-feature mt-3">
+                                                                <div class="d-flex justify-content-end gap-2">
+                                                                    <a href="{{ route('admin.subservice-details.edit-option', $option->id) }}" class="border-0 bg-transparent btn-sm float-end"> <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dc3545" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1" /> <path d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z" /> <path d="M16 5l3 3" /> </svg> </a>
+                                                                     <a href="{{ route('admin.subservice-details.delete-option',$option->id) }}" class="border-0 bg-transparent btn-sm float-end"> <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dc3545" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 7l16 0" /> <path d="M10 11l0 6" /> <path d="M14 11l0 6" /> <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" /> <path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" /> </svg> </a>
+                                                                </div>
+                                                                <div class="row">
+                                                                    <div class="col-lg-12">
+                                                                        <strong>Option name:</strong>
+                                                                        <span>{{ $option->option_name ?? 'N/A' }}</span>
+                                                                    </div>
+                                                                    <div class="col-lg-12">
+                                                                        <strong>Option description:</strong>
+                                                                        <span>{{ $option->option_description ?? 'N/A' }}</span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        @endforeach
+                                                    </div>
+                                                </div>
+                                            @endif
                                     </div>
                                 @endif
                                 @if($data->is_after_before)
@@ -762,7 +773,7 @@
                                                         </span>
                                                     @enderror
                                                 </div>
-                                                <div class="col-lg-6 mt-4">
+                                                <div class="col-lg-12 mt-4">
                                                     <label for="recovery_description" class="form-label">Description</label>
                                                     <textarea name="recovery_description" id="recovery_description" class="form-control @error('recovery_description') is-invalid @enderror" placeholder="Enter {{ $data->name }} description" rows="8" > {{ old('recovery_description',$data->SubServiceDetails->recovery_description ?? '') }}</textarea>
                                                     @error('recovery_description')
@@ -772,7 +783,7 @@
                                                     @enderror
                                                 </div>
 
-                                                <div class="col-lg-6 mt-4">
+                                                {{-- <div class="col-lg-6 mt-4">
                                                     <div class="input-style-1">
                                                         <label for="recovery_image">Image</label>
                                                         <input type="file" class="dropify @error('recovery_image') is-invalid @enderror" name="recovery_image"
@@ -784,7 +795,7 @@
                                                             <strong>{{ $message }}</strong>
                                                         </span>
                                                     @enderror
-                                                </div>
+                                                </div> --}}
                                             </div>
                                         </div>
                                     </div>
@@ -843,11 +854,10 @@
                                     </div>
                                 @endif
 
-
                                 @if($data->is_treatment)
                                     <div class="col-lg-12 card shadow-sm py-5 mt-5">
-                                        <h5 class="card-title"> {{ $data->name }} Treatment</h5>
-                                        <div class="card-body p-2">
+                                        <h5 class="card-title d-flex justify-content-between"> <span>{{ $data->name }} Treatment</span> <span class="btn btn-primary btn-sm" id="addTreatment">Add +</span> </h5>
+                                        <div class="card-body p-2" id="treatmentSection">
                                             <div class="row">
                                                 <div class="col-lg-6 mt-4">
                                                     <label for="treatment_title" class="form-label">Title</label>
@@ -894,6 +904,29 @@
                                                 </div>
                                             </div>
                                         </div>
+
+                                        @if ($data->subServiceTreatments->isNotEmpty())
+                                                <div class="row border-1 p-4 rounded mt-1">
+                                                    <div class="col-lg-12">
+                                                        @foreach($data->subServiceTreatments as $treatment)
+                                                            <div class="card-body border single-service-feature mt-3">
+                                                                <div class="d-flex justify-content-end gap-2">
+                                                                    <a href="{{ route('admin.subservice-details.edit-treatment', $treatment->id) }}" class="border-0 bg-transparent btn-sm float-end"> <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dc3545" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1" /> <path d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z" /> <path d="M16 5l3 3" /> </svg> </a>
+                                                                     <a href="{{ route('admin.subservice-details.delete-treatment',$treatment->id) }}" class="border-0 bg-transparent btn-sm float-end"> <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dc3545" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 7l16 0" /> <path d="M10 11l0 6" /> <path d="M14 11l0 6" /> <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" /> <path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" /> </svg> </a>
+                                                                </div>
+                                                                {{-- {{ $treatment }} --}}
+                                                                <div class="row">
+                                                                    <div class="col-lg-12">
+                                                                        <strong>Treatment area name:</strong>
+                                                                        <span>{{ $treatment->treatment_name ?? 'N/A' }}</span>
+                                                                    </div>
+
+                                                                </div>
+                                                            </div>
+                                                        @endforeach
+                                                    </div>
+                                                </div>
+                                        @endif
                                     </div>
                                 @endif
 
@@ -974,25 +1007,11 @@
                                                         </span>
                                                     @enderror
                                                 </div>
-                                                <div class="col-lg-6 mt-4">
+                                                <div class="col-lg-12 mt-4">
                                                     <label for="versa_description" class="form-label">Description</label>
                                                     <textarea name="versa_description" id="versa_description" class="form-control @error('versa_description') is-invalid @enderror" placeholder="Enter {{ $data->name }} description" rows="8" > {{ old('versa_description',$data->SubServiceDetails->versa_description ?? '') }}</textarea>
                                                     @error('versa_description')
                                                         <span class="invalid-feedback" role="alert">
-                                                            <strong>{{ $message }}</strong>
-                                                        </span>
-                                                    @enderror
-                                                </div>
-
-                                                <div class="col-lg-6 mt-4">
-                                                    <div class="input-style-1">
-                                                        <label for="versa_image">Image</label>
-                                                        <input type="file" class="dropify @error('versa_image') is-invalid @enderror" name="versa_image"
-                                                            id="versa_image"
-                                                            data-default-file="@isset($data->SubServiceDetails->versa_image){{ asset($data->SubServiceDetails->versa_image) }}@endisset" />
-                                                    </div>
-                                                    @error('versa_image')
-                                                        <span class="text-danger" role="alert">
                                                             <strong>{{ $message }}</strong>
                                                         </span>
                                                     @enderror
@@ -1003,8 +1022,8 @@
                                 @endif
                                 @if($data->is_technology)
                                     <div class="col-lg-12 card shadow-sm py-5 mt-5">
-                                        <h5 class="card-title"> {{ $data->name }} Technology</h5>
-                                        <div class="card-body p-2">
+                                        <h5 class="card-title d-flex justify-content-between"> <span>Technology of {{ $data->name }}</span> <span class="btn btn-primary btn-sm" id="addTechnology">Add +</span></h5>
+                                        <div class="card-body p-2" id="technologySection">
                                             <div class="row">
                                                 <div class="col-lg-6 mt-4">
                                                     <label for="technology_title" class="form-label">Title</label>
@@ -1051,6 +1070,95 @@
                                                 </div>
                                             </div>
                                         </div>
+                                        @if ($data->subServiceTechnologies->isNotEmpty())
+                                                <div class="row border-1 p-4 rounded mt-1">
+                                                    <div class="col-lg-12">
+                                                        <div class="row">
+                                                             @foreach($data->subServiceTechnologies as $technology)
+                                                            <div class="col-lg-6">
+                                                                <div class="card-body border single-service-feature mt-3">
+                                                                <div class="d-flex justify-content-end gap-2">
+                                                                    <a href="{{ route('admin.subservice-details.edit-technology', $technology->id) }}" class="border-0 bg-transparent btn-sm float-end"> <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dc3545" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1" /> <path d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z" /> <path d="M16 5l3 3" /> </svg> </a>
+                                                                     <a href="{{ route('admin.subservice-details.delete-technology',$technology->id) }}" class="border-0 bg-transparent btn-sm float-end"> <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dc3545" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 7l16 0" /> <path d="M10 11l0 6" /> <path d="M14 11l0 6" /> <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" /> <path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" /> </svg> </a>
+                                                                </div>
+                                                                <div class="row">
+                                                                    <div class="col-lg-12">
+                                                                        <strong class="">Technology name:</strong>
+                                                                        <span>{{ $technology->technology_name ?? 'N/A' }}</span>
+                                                                    </div>
+
+                                                                    <div class="col-lg-12 mt-2">
+                                                                        <strong class="d-block"> Technology Description:</strong>
+                                                                        <span>{{ $technology->technology_description ?? 'N/A' }}</span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            </div>
+                                                            @endforeach
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                        @endif
+                                    </div>
+                                @endif
+                                @if($data->is_testimonial)
+                                    <div class="col-lg-12 card shadow-sm py-5 mt-5">
+                                        <h5 class="card-title d-flex justify-content-between"> <span>Testimonial</span> <span class="btn btn-primary btn-sm" id="addTestimonial">Add +</span></h5>
+                                        <div class="card-body p-2" id="testimonialSection">
+                                            <div class="row">
+                                                <div class="col-lg-6 mt-4">
+                                                    <label for="testimonial_title" class="form-label">Title</label>
+                                                    <input name="testimonial_title" id="testimonial_title" class="form-control @error('testimonial_title') is-invalid @enderror"
+                                                        placeholder="Enter {{ $data->name }}  title" value="{{ old('testimonial_title',$data->SubServiceDetails->testimonial_title ?? '') }}">
+                                                    @error('testimonial_title')
+                                                        <span class="invalid-feedback" role="alert">
+                                                            <strong>{{ $message }}</strong>
+                                                        </span>
+                                                    @enderror
+                                                </div>
+                                                <div class="col-lg-6 mt-4">
+                                                    <label for="testimonial_sub_title" class="form-label">Sub Title</label>
+                                                    <input name="testimonial_sub_title" id="testimonial_sub_title" class="form-control @error('testimonial_sub_title') is-invalid @enderror"
+                                                        placeholder="Enter  sub title" value="{{ old('testimonial_sub_title',$data->SubServiceDetails->testimonial_sub_title ?? '') }}">
+                                                    @error('testimonial_sub_title')
+                                                        <span class="invalid-feedback" role="alert">
+                                                            <strong>{{ $message }}</strong>
+                                                        </span>
+                                                    @enderror
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+                                        @if ($data->subServiceTestimonials->isNotEmpty())
+                                                <div class="row border-1 p-4 rounded mt-1">
+                                                    <div class="col-lg-12">
+                                                        @foreach($data->subServiceTestimonials as $testimonial)
+                                                            <div class="card-body border single-service-feature mt-3">
+                                                                <div class="d-flex justify-content-end gap-2">
+                                                                    <a href="{{ route('admin.subservice-details.edit-testimonial', $testimonial->id) }}" class="border-0 bg-transparent btn-sm float-end"> <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dc3545" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1" /> <path d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z" /> <path d="M16 5l3 3" /> </svg> </a>
+                                                                     <a href="{{ route('admin.subservice-details.delete-testimonial',$testimonial->id) }}" class="border-0 bg-transparent btn-sm float-end"> <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dc3545" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 7l16 0" /> <path d="M10 11l0 6" /> <path d="M14 11l0 6" /> <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" /> <path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" /> </svg> </a>
+                                                                </div>
+                                                                <div class="row">
+                                                                    <div class="col-lg-6">
+                                                                        <strong>Customer name:</strong>
+                                                                        <span>{{ $testimonial->customer_name ?? 'N/A' }}</span>
+                                                                    </div>
+                                                                    <div class="col-lg-6">
+                                                                        <strong>Service Name:</strong>
+                                                                        <span>{{ $testimonial->service_name ?? 'N/A' }}</span>
+                                                                    </div>
+                                                                    <div class="col-lg-12 mt-2">
+                                                                        <strong> Service Testimonial:</strong>
+                                                                        <span>{{ $testimonial->testimonial ?? 'N/A' }}</span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        @endforeach
+                                                    </div>
+                                                </div>
+                                        @endif
                                     </div>
                                 @endif
 
@@ -1074,6 +1182,166 @@
             $(document).on('click','.service-feature-remove',function (){
                 $(this).parent().remove();
             })
+
+            $(document).on('click','#addOption',function (){
+                let optionSection = $('#optionSection');
+                let optionNewInput  = `
+                    <div class="row border-2 border p-4 rounded options mt-5">
+                        <div class="col-lg-12">
+                            <h5 class="d-flex justify-content-between">
+                                <span>Option item</span>
+                                <span class="btn btn-danger btn-sm option-remove">Remove</span>
+                            </h5>
+                        </div>
+
+                        <div class="col-lg-12 mt-4">
+                            <label class="form-label">Option name</label>
+                            <input name="option_names[]"
+                                class="form-control @error('option_names') is-invalid @enderror"
+                                placeholder="Enter {{ $data->names }} candidate"
+                                value="{{ old('option_names') }}">
+                            @error('option_names')
+                                <span class="invalid-feedback" role="alert">
+                                    <strong>{{ $message }}</strong>
+                                </span>
+                            @enderror
+                        </div>
+                        <div class="col-lg-12 mt-4">
+                            <label class="form-label">Option Description</label>
+                            <textarea name="option_descriptions[]"
+                                class="form-control @error('option_descriptions') is-invalid @enderror"
+                                placeholder="Enter {{ $data->name }} candidate" rows="3"
+                                >{{ old('option_descriptions') }}</textarea>
+                            @error('option_descriptions')
+                                <span class="invalid-feedback" role="alert">
+                                    <strong>{{ $message }}</strong>
+                                </span>
+                            @enderror
+                        </div>
+                    </div>
+                `;
+                optionSection.append(optionNewInput);
+            });
+            $(document).on('click','#addTestimonial',function (){
+                let testimonialSection = $('#testimonialSection');
+                let testimonialNewInput  = `
+                    <div class="row border-2 border p-4 rounded testimonials mt-5">
+                        <div class="col-lg-12">
+                            <h5 class="d-flex justify-content-between">
+                                <span>Testimonial item</span>
+                                <span class="btn btn-danger btn-sm testimonial-remove">Remove</span>
+                            </h5>
+                        </div>
+
+                        <div class="col-lg-6 mt-4">
+                            <label class="form-label">Customer name</label>
+                            <input name="customer_names[]"
+                                class="form-control @error('customer_name') is-invalid @enderror"
+                                placeholder="Enter customer name"
+                                value="{{ old('customer_name') }}" required>
+                            @error('customer_name')
+                                <span class="invalid-feedback" role="alert">
+                                    <strong>{{ $message }}</strong>
+                                </span>
+                            @enderror
+                        </div>
+                        <div class="col-lg-6 mt-4">
+                            <label class="form-label">Service name</label>
+                            <input name="service_names[]"
+                                class="form-control @error('service_names') is-invalid @enderror"
+                                placeholder="Enter customer name"
+                                value="{{ old('service_names') }}" required>
+                            @error('service_names')
+                                <span class="invalid-feedback" role="alert">
+                                    <strong>{{ $message }}</strong>
+                                </span>
+                            @enderror
+                        </div>
+                        <div class="col-lg-12 mt-4">
+                            <label class="form-label">Description</label>
+                            <textarea name="testimonials[]"
+                                class="form-control @error('testimonials') is-invalid @enderror"
+                                placeholder="Enter testimonial" required rows="3"
+                                >{{ old('testimonials') }}</textarea>
+                            @error('testimonials')
+                                <span class="invalid-feedback" role="alert">
+                                    <strong>{{ $message }}</strong>
+                                </span>
+                            @enderror
+                        </div>
+                    </div>
+                `;
+                testimonialSection.append(testimonialNewInput);
+            });
+
+            $(document).on('click','#addTechnology',function (){
+                let technologySection = $('#technologySection');
+                let technologyNewInput  = `
+                    <div class="row border-2 border p-4 rounded technologies mt-5">
+                        <div class="col-lg-12">
+                            <h5 class="d-flex justify-content-between">
+                                <span>Technology item</span>
+                                <span class="btn btn-danger btn-sm technology-remove">Remove</span>
+                            </h5>
+                        </div>
+
+                        <div class="col-lg-12">
+                            <label class="form-label">Technology name</label>
+                            <input name="technology_names[]"
+                                class="form-control @error('technology_names') is-invalid @enderror"
+                                placeholder="Enter treatmnet area name"
+                                value="{{ old('technology_names') }}" required>
+                            @error('technology_names')
+                                <span class="invalid-feedback" role="alert">
+                                    <strong>{{ $message }}</strong>
+                                </span>
+                            @enderror
+                        </div>
+                        <div class="col-lg-12 mt-4">
+                            <label class="form-label">Technology description</label>
+                            <textarea name="technology_descriptions[]"
+                                class="form-control @error('technology_descriptions') is-invalid @enderror"
+                                placeholder="Enter technology description" rows="3"
+                                 required>{{ old('technology_descriptions') }}</textarea
+                            @error('technology_descriptions')
+                                <span class="invalid-feedback" role="alert">
+                                    <strong>{{ $message }}</strong>
+                                </span>
+                            @enderror
+                        </div>
+
+                    </div>
+                `;
+                technologySection.append(technologyNewInput);
+            });
+            $(document).on('click','#addTreatment',function (){
+                let treatmentSection = $('#treatmentSection');
+                let treatmentNewInput  = `
+                    <div class="row border-2 border p-4 rounded treatments mt-5">
+                        <div class="col-lg-12">
+                            <h5 class="d-flex justify-content-between">
+                                <span>Treatment item</span>
+                                <span class="btn btn-danger btn-sm treatment-remove">Remove</span>
+                            </h5>
+                        </div>
+
+                        <div class="col-lg-12">
+                            <label class="form-label">Treatment area name</label>
+                            <input name="treatment_names[]"
+                                class="form-control @error('treatment_names') is-invalid @enderror"
+                                placeholder="Enter treatmnet area name"
+                                value="{{ old('treatment_names') }}" required>
+                            @error('treatment_names')
+                                <span class="invalid-feedback" role="alert">
+                                    <strong>{{ $message }}</strong>
+                                </span>
+                            @enderror
+                        </div>
+
+                    </div>
+                `;
+                treatmentSection.append(treatmentNewInput);
+            });
 
             $(document).on('click','#addResult',function (){
 
@@ -1116,6 +1384,8 @@
                 `;
                 resultSection.append(resultNewInput);
             });
+
+
             $(document).on('click','#addCandidate',function (){
 
                 let candidatesSection = $('#candidatesSection');
@@ -1314,24 +1584,36 @@
             $(document).on('click', '.result-remove', function () {
                 $(this).closest('.results').remove();
             });
+            $(document).on('click', '.option-remove', function () {
+                $(this).closest('.options').remove();
+            });
+            $(document).on('click', '.testimonial-remove', function () {
+                $(this).closest('.testimonials').remove();
+            });
+            $(document).on('click', '.treatment-remove', function () {
+                $(this).closest('.treatments').remove();
+            });
+            $(document).on('click', '.technology-remove', function () {
+                $(this).closest('.technologies').remove();
+            });
 
 
            $(document).on('change', '.benefit_image', function (e) {
-            let input = this;
-            let preview = $(this).closest('.col-lg-6').find('.preview-benefit-img')[0];
+                let input = this;
+                let preview = $(this).closest('.col-lg-6').find('.preview-benefit-img')[0];
 
-            if (input.files && input.files[0]) {
-                let reader = new FileReader();
-                reader.onload = function (e) {
-                    preview.src = e.target.result;
-                    preview.style.display = 'block';
+                if (input.files && input.files[0]) {
+                    let reader = new FileReader();
+                    reader.onload = function (e) {
+                        preview.src = e.target.result;
+                        preview.style.display = 'block';
+                    }
+                    reader.readAsDataURL(input.files[0]);
+                } else {
+                    preview.style.display = 'none';
+                    preview.src = '';
                 }
-                reader.readAsDataURL(input.files[0]);
-            } else {
-                preview.style.display = 'none';
-                preview.src = '';
-            }
-});
+            });
 
         });
     </script>

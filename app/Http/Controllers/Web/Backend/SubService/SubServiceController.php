@@ -116,7 +116,7 @@ class SubServiceController extends Controller
             'is_procedure' => $request->is_procedure ?? 0,
             'is_result' => $request->is_result ?? 0,
             'is_difference' => $request->is_difference ?? 0,
-            'is_consultation' => $request->is_consultation ,
+            'is_consultation' => $request->is_consultation ?? 0,
             'is_how_works' => $request->is_how_works ?? 0,
             'is_recovery' => $request->is_recovery ?? 0,
             'is_choose' => $request->is_choose ?? 0,
@@ -127,6 +127,7 @@ class SubServiceController extends Controller
             'is_faq' => $request->is_faq ?? 0,
             'is_process' => $request->is_process ?? 0,
             'is_versa' => $request->is_versa ?? 0,
+            'is_testimonial' => $request->is_testimonial ?? 0,
         ]);
 
         return redirect()->back()->with('t-success', 'Sub Service updated successfully.');

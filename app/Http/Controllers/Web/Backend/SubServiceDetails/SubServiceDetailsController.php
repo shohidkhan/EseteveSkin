@@ -2,17 +2,21 @@
 
 namespace App\Http\Controllers\Web\Backend\SubServiceDetails;
 
-use App\Http\Controllers\Controller;
 use App\Models\ServiceFaq;
 use App\Models\SubService;
-use App\Models\SubServiceBenefit;
-use App\Models\SubServiceCandidate;
-use App\Models\SubServiceDetails;
-use App\Models\SubServiceProcedure;
-use App\Models\SubServiceResult;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
+use App\Models\SubserviceOption;
+use App\Models\SubServiceResult;
 use Yajra\DataTables\DataTables;
+use App\Models\SubServiceBenefit;
+use App\Models\SubServiceDetails;
+use Illuminate\Support\Facades\DB;
+use App\Models\SubServiceCandidate;
+use App\Models\SubServiceProcedure;
+use App\Models\SubServiceTreatment;
+use App\Http\Controllers\Controller;
+use App\Models\SubServiceTechnology;
+use App\Models\SubServiceTestimonial;
 
 class SubServiceDetailsController extends Controller
 {
@@ -59,7 +63,7 @@ class SubServiceDetailsController extends Controller
 
 
     public function edit($id){
-        $data = SubService::with('service')->find($id);
+        $data = SubService::with('service','subServiceOptions')->find($id);
         // return $data;
         return view('backend.layouts.subservicedetails.edit', compact('data'));
     }
@@ -139,7 +143,11 @@ class SubServiceDetailsController extends Controller
             'option_title' => 'nullable|string|max:255',
             'option_sub_title' => 'nullable|string|max:255',
             'option_description' => 'nullable|string',
-            'option_image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg',
+            'option_names' => 'nullable|array',
+            'option_names.*' => 'nullable|string|max:255',
+            'option_descriptions' => 'nullable|array',
+            'option_descriptions.*' => 'nullable|string',
+
             //same for after_before
             'after_before_title' => 'nullable|string|max:255',
             'after_before_sub_title' => 'nullable|string|max:255',
@@ -159,7 +167,6 @@ class SubServiceDetailsController extends Controller
             'versa_title' => 'nullable|string|max:255',
             'versa_sub_title' => 'nullable|string|max:255',
             'versa_description' => 'nullable|string',
-            'versa_image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg',
 
 
             //same for benefit
@@ -172,17 +179,32 @@ class SubServiceDetailsController extends Controller
             'candidate_name' => 'nullable|array',
             'candidate_name.*' => 'nullable|string|max:255',
 
+            'customer_names' => 'nullable|array',
+            'customer_names.*' => 'nullable|string|max:255',
+            'service_names' => 'nullable|array',
+            'service_names.*' => 'nullable|string|max:255',
+            'testimonials' => 'nullable|array',
+            'testimonials.*' => 'nullable|string|max:255',
+
+
+            'treatment_names' => 'nullable|array',
+            'treatment_names.*' => 'nullable|string|max:255',
+            'treatment_name' => 'nullable|string|max:255',
+
+            'technology_names' => 'nullable|array',
+            'technology_names.*' => 'nullable|string|max:255',
+            'technology_descriptions' => 'nullable|array',
+            'technology_descriptions.*' => 'nullable|string|max:255',
+
         ]);
 
         DB::beginTransaction();
         try{
-
-
-
-
             $subService =  SubService::find($id);
+            // return $subService;
+            // $options =  SubServiceOption::where('sub_service_id',$id)->get();
+            // return $options;
             $after_before_image_name_1 = null;
-
             // after before image 1
             if($request->hasFile('after_before_image_1')){
                 if(!$subService->SubServiceDetails){
@@ -319,10 +341,10 @@ class SubServiceDetailsController extends Controller
                 'technology_description' => $request->technology_description ?? null,
                 'technology_image' => $request->hasFile('technology_image') ? uploadImage($request->file('technology_image'), 'subservice') : (SubServiceDetails::where('sub_service_id', $id)->first()->technology_image ?? null),
 
+
                 'option_title' => $request->option_title ?? null,
                 'option_sub_title' => $request->option_sub_title ?? null,
                 'option_description' => $request->option_description ?? null,
-                'option_image' => $request->hasFile('option_image') ? uploadImage($request->file('option_image'), 'subservice') : (SubServiceDetails::where('sub_service_id', $id)->first()->option_image ?? null),
 
                 'after_before_title' => $request->after_before_title ?? null,
                 'after_before_sub_title' => $request->after_before_sub_title ?? null,
@@ -335,10 +357,12 @@ class SubServiceDetailsController extends Controller
                 'process_description' => $request->process_description ?? null,
                 'process_image' => $request->hasFile('process_image') ? uploadImage($request->file('process_image'), 'subservice') : (SubServiceDetails::where('sub_service_id', $id)->first()->process_image ?? null),
 
+                'testimonial_sub_title' => $request->testimonial_sub_title ?? null,
+                'testimonial_title' => $request->testimonial_title ?? null,
+
                 'versa_title' => $request->versa_title ?? null,
                 'versa_sub_title' => $request->versa_sub_title ?? null,
                 'versa_description' => $request->versa_description ?? null,
-                'versa_image' => $request->hasFile('versa_image') ? uploadImage($request->file('versa_image'), 'subservice') : (SubServiceDetails::where('sub_service_id', $id)->first()->versa_image ?? null),
             ]);
 
             // FAQ Section
@@ -384,7 +408,7 @@ class SubServiceDetailsController extends Controller
                     }
                     // dd($imageName);
                     SubServiceBenefit::create([
-                        'sub_service_id'      => $subServiceId->id,
+                        'sub_service_id'      => $id,
                         'benefit_title'       => $benefit_titles[$index] ?? null,
                         'benefit_sub_title'   => $benefit_sub_titles[$index] ?? null,
                         'benefit_description' => $benefit ?? null,
@@ -416,15 +440,70 @@ class SubServiceDetailsController extends Controller
             }
 
             // Result Section
-            $result_names        = collect($request->result_name);
+            $result_names = collect($request->result_name);
             $result_descriptions = collect($request->result_descriptions);
             if($result_names->isNotEmpty()){
                 foreach ($result_names as $index => $result_name) {
                     // dd($result_descriptions[$index]);
                     SubServiceResult::create([
-                        'sub_service_id'        => $subServiceId->id,
+                        'sub_service_id'        => $id,
                         'result_name'           => $result_name,
                         'result_description'   => $result_descriptions[$index] ?? null,
+                    ]);
+                }
+            }
+
+            // Option Section
+            $option_names = collect($request->option_names);
+            $option_descriptions = collect($request->option_descriptions);
+            if($option_names->isNotEmpty()){
+                foreach ($option_names as $index => $option_name) {
+                    SubServiceOption::create([
+                        'sub_service_id'        => $id,
+                        'option_name'           => $option_name,
+                        'option_description'   => $option_descriptions[$index] ?? null,
+                    ]);
+                }
+            }
+
+            // testimonial Section
+            $customer_names = collect($request->customer_names);
+            $service_names = collect($request->service_names);
+            $testimonials = collect($request->testimonials);
+            if($customer_names->isNotEmpty()){
+                foreach ($customer_names as $index => $customer_name) {
+                    SubServiceTestimonial::create([
+                        'sub_service_id'        => $id,
+                        'customer_name'         => $customer_name,
+                        'service_name'          => $service_names[$index] ?? null,
+                        'testimonial'           => $testimonials[$index] ?? null,
+                    ]);
+                }
+            }
+
+
+            //treatment Section
+            $treatment_names = collect($request->treatment_names);
+            // return $treatment_names;
+            if($treatment_names->isNotEmpty()){
+                foreach ($treatment_names as $index => $treatment_name) {
+                    SubServiceTreatment::create([
+                        'sub_service_id' => $id,
+                        'treatment_name' => $treatment_name,
+                    ]);
+                }
+            }
+
+
+            // Technology Section
+            $technology_names = collect($request->technology_names);
+            $technology_descriptions = collect($request->technology_descriptions);
+            if($technology_names->isNotEmpty()){
+                foreach ($technology_names as $index => $technology_name) {
+                    SubServiceTechnology::create([
+                        'sub_service_id'        => $id,
+                        'technology_name'       => $technology_name,
+                        'technology_description'=> $technology_descriptions[$index] ?? null,
                     ]);
                 }
             }
@@ -432,7 +511,6 @@ class SubServiceDetailsController extends Controller
             DB::commit();
 
             return redirect()->back()->with('t-success', 'Sub Service  updated successfully.');
-
         }catch(\Exception $e){
             DB::rollBack();
             return redirect()->back()->with('t-error', $e->getMessage());
@@ -446,6 +524,24 @@ class SubServiceDetailsController extends Controller
     public function editResult($id){
         $data = SubServiceResult::find($id);
         return view('backend.layouts.subservicedetails.edit_result', compact('data'));
+    }
+    public function editTechnology($id){
+        $data = SubServiceTechnology::find($id);
+        return view('backend.layouts.subservicedetails.edit_technology', compact('data'));
+    }
+    public function editTreatment($id){
+        $data = SubServiceTreatment::find($id);
+        return view('backend.layouts.subservicedetails.edit_treatment', compact('data'));
+    }
+    public function editOption($id){
+        $data = SubServiceOption::find($id);
+        // return $data;
+        return view('backend.layouts.subservicedetails.edit_option', compact('data'));
+    }
+    public function editTestimonial($id){
+        $data = SubServiceTestimonial::find($id);
+        // return $data;
+        return view('backend.layouts.subservicedetails.edit_testimonial', compact('data'));
     }
 
     public function editCandidate($id){
@@ -516,6 +612,70 @@ class SubServiceDetailsController extends Controller
         ]);
 
         return redirect()->route('admin.subservice-details.edit', $result->sub_service_id)->with('t-success', 'Service FAQ updated successfully.');
+    }
+    public function updateTechnology(Request $request, $id){
+        // return $request->all();
+        $request->validate([
+            'technology_name' => 'nullable|string|max:255',
+            'technology_description' => 'nullable|string',
+        ]);
+
+        $technology = SubServiceTechnology::find($id);
+
+        $technology->update([
+            'technology_name' => $request->technology_name,
+            'technology_description' => $request->technology_description,
+        ]);
+
+        return redirect()->route('admin.subservice-details.edit', $technology->sub_service_id)->with('t-success', 'Service technology updated successfully.');
+    }
+    public function updateOption(Request $request, $id){
+        // return $request->all();
+        $request->validate([
+            'option_name' => 'nullable|string|max:255',
+            'option_description' => 'nullable|string',
+        ]);
+
+        $result = SubServiceOption::find($id);
+
+        $result->update([
+            'option_name' => $request->option_name,
+            'option_description' => $request->option_description,
+        ]);
+
+        return redirect()->route('admin.subservice-details.edit', $result->sub_service_id)->with('t-success', 'Service Option updated successfully.');
+    }
+    public function updateTreatment(Request $request, $id){
+        // return $request->all();
+        $request->validate([
+            'treatment_name' => 'nullable|string|max:255',
+        ]);
+
+        $treatment = SubServiceTreatment::find($id);
+
+        $treatment->update([
+            'treatment_name' => $request->treatment_name,
+        ]);
+
+        return redirect()->route('admin.subservice-details.edit', $treatment->sub_service_id)->with('t-success', 'Service treatment area updated successfully.');
+    }
+    public function updateTestimonial(Request $request, $id){
+        // return $request->all();
+        $request->validate([
+            'customer_name' => 'nullable|string|max:255',
+            'service_name' => 'nullable|string|max:255',
+            'testimonial' => 'nullable|string',
+        ]);
+
+        $result = SubServiceTestimonial::find($id);
+
+        $result->update([
+            'customer_name' => $request->customer_name,
+            'service_name' => $request->service_name,
+            'testimonial' => $request->testimonial,
+        ]);
+
+        return redirect()->route('admin.subservice-details.edit', $result->sub_service_id)->with('t-success', 'Service testimonial updated successfully.');
     }
 
     public function updateBenefit(Request $request, $id){
@@ -623,5 +783,57 @@ class SubServiceDetailsController extends Controller
         $result->delete();
 
         return redirect()->route('admin.subservice-details.edit', $subServiceId)->with('t-success', 'Service candidate deleted successfully.');
+    }
+    public function deleteTechnology($id){
+        $technology = SubServiceTechnology::find($id);
+
+        if (!$technology) {
+            return redirect()->back()->with('t-error', 'Service not found.');
+        }
+
+
+        $subServiceId = $technology->sub_service_id;
+        $technology->delete();
+
+        return redirect()->route('admin.subservice-details.edit', $subServiceId)->with('t-success', 'Service technology deleted successfully.');
+    }
+    public function deleteOption($id){
+        $option = SubServiceOption::find($id);
+
+        if (!$option) {
+            return redirect()->back()->with('t-error', 'Service not found.');
+        }
+
+
+        $subServiceId = $option->sub_service_id;
+        $option->delete();
+
+        return redirect()->route('admin.subservice-details.edit', $subServiceId)->with('t-success', 'Service option deleted successfully.');
+    }
+    public function deleteTreatment($id){
+        $treatment = SubServiceTreatment::find($id);
+
+        if (!$treatment) {
+            return redirect()->back()->with('t-error', 'Service not found.');
+        }
+
+
+        $subServiceId = $treatment->sub_service_id;
+        $treatment->delete();
+
+        return redirect()->route('admin.subservice-details.edit', $subServiceId)->with('t-success', 'Service treatment deleted successfully.');
+    }
+    public function deleteTestimonial($id){
+        $testimonial = SubServiceTestimonial::find($id);
+
+        if (!$testimonial) {
+            return redirect()->back()->with('t-error', 'Service not found.');
+        }
+
+
+        $subServiceId = $testimonial->sub_service_id;
+        $testimonial->delete();
+
+        return redirect()->route('admin.subservice-details.edit', $subServiceId)->with('t-success', 'Service testimonial deleted successfully.');
     }
 }

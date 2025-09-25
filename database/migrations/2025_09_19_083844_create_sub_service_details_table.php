@@ -58,6 +58,9 @@ return new class extends Migration
             $table->string('after_before_image_2')->nullable();
             $table->string('after_before_image_3')->nullable();
 
+            $table->string('testimonial_title')->nullable();
+            $table->string('testimonial_sub_title')->nullable();
+
             $table->string('recovery_title')->nullable();
             $table->string('recovery_sub_title')->nullable();
             $table->text('recovery_description')->nullable();

@@ -76,21 +76,45 @@ Route::controller(SubServiceDetailsController::class)->prefix('/subservice-detai
     Route::get('/edit/{id}','edit')->name('edit');
     Route::post('/update/{id}','update')->name('update');
     Route::get('/subservice-details/{id}','subserviceDetails')->name('subservice-details');
+
     Route::get('/edit-service-faq/{id}','editServiceFaq')->name('edit-service-faq');
     Route::post('/update-service-faq/{id}','updateServiceFaq')->name('update-service-faq');
     Route::get('/delete-service-faq/{id}','deleteServiceFaq')->name('delete-service-faq');
+
     Route::get("/edit-benefit/{id}",'editBenefit')->name('edit-benefit');
     Route::post("/update-benefit/{id}",'updateBenefit')->name('update-benefit');
     Route::get("/delete-benefit/{id}",'deleteBenefit')->name('delete-benefit');
+
     Route::get("/edit-candidate/{id}",'editCandidate')->name('edit-candidate');
     Route::post("/update-candidate/{id}",'updateCandidate')->name('update-candidate');
     Route::get("/delete-candidate/{id}",'deleteCandidate')->name('delete-candidate');
+
     Route::get("/edit-procedure/{id}",'editProcedure')->name('edit-procedure');
     Route::post("/update-procedure/{id}",'updateProcedure')->name('update-procedure');
     Route::get("/delete-procedure/{id}",'deleteProcedure')->name('delete-procedure');
+
     Route::get("/edit-result/{id}",'editResult')->name('edit-result');
     Route::post("/update-result/{id}",'updateResult')->name('update-result');
     Route::get("/delete-result/{id}",'deleteResult')->name('delete-result');
+
+    Route::get("/edit-option/{id}",'editOption')->name('edit-option');
+    Route::post("/update-option/{id}",'updateOption')->name('update-option');
+    Route::get("/delete-option/{id}",'deleteOption')->name('delete-option');
+
+
+    Route::get("/edit-testimonial/{id}",'editTestimonial')->name('edit-testimonial');
+    Route::post("/update-testimonial/{id}",'updateTestimonial')->name('update-testimonial');
+    Route::get("/delete-testimonial/{id}",'deleteTestimonial')->name('delete-testimonial');
+
+
+    Route::get("/edit-treatment/{id}",'editTreatment')->name('edit-treatment');
+    Route::post("/update-treatment/{id}",'updateTreatment')->name('update-treatment');
+    Route::get("/delete-treatment/{id}",'deleteTreatment')->name('delete-treatment');
+
+
+    Route::get("/edit-technology/{id}",'editTechnology')->name('edit-technology');
+    Route::post("/update-technology/{id}",'updateTechnology')->name('update-technology');
+    Route::get("/delete-technology/{id}",'deleteTechnology')->name('delete-technology');
 
 });
 
