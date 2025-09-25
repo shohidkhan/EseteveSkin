@@ -618,6 +618,7 @@ class SubServiceDetailsController extends Controller
             return redirect()->back()->with('t-error', 'Service not found.');
         }
 
+
         $subServiceId = $result->sub_service_id;
         $result->delete();
 
