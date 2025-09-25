@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Web\Backend\SubServiceDetails;
 use App\Models\ServiceFaq;
 use App\Models\SubService;
 use Illuminate\Http\Request;
-use App\Models\SubserviceOption;
+use App\Models\SubServiceOption;
 use App\Models\SubServiceResult;
 use Yajra\DataTables\DataTables;
 use App\Models\SubServiceBenefit;
@@ -119,6 +119,7 @@ class SubServiceDetailsController extends Controller
             'how_works_sub_title' => 'nullable|string|max:255',
             'how_works_description' => 'nullable|string',
             'how_works_image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg',
+            
             //same for recovery
             'recovery_title' => 'nullable|string|max:255',
             'recovery_sub_title' => 'nullable|string|max:255',
