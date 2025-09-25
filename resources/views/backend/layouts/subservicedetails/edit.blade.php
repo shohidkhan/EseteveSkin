@@ -1229,7 +1229,7 @@
 
                         <div class="col-lg-6 mt-4">
                             <label>Image</label>
-                            <input type="file" class="dropify benefit_image @error('benefit_image.*') is-invalid @enderror"
+                            <input type="file" class="dropify form-control benefit_image @error('benefit_image.*') is-invalid @enderror"
                                 name="benefit_image[]" />
                             @error('benefit_image.*')
                                 <span class="text-danger" role="alert">
