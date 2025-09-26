@@ -6,5 +6,5 @@ use Illuminate\Database\Eloquent\Model;
 
 class SubConditionTreat extends Model
 {
-    //
+    protected $guarded = [];
 }

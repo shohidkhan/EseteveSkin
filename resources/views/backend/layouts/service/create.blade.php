@@ -73,7 +73,7 @@
                             </div>
                             <div class="mt-4">
                                 <input type="submit" class="btn btn-primary btn-lg" value="Submit">
-                                <a href="{{ route('admin.blog.index') }}" class="btn btn-danger btn-lg">Back</a>
+                                <a href="{{ route('admin.service.index') }}" class="btn btn-danger btn-lg">Back</a>
                             </div>
                         </form>
                     </div>

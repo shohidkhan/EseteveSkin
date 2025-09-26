@@ -1,0 +1,92 @@
+<?php
+
+namespace App\Http\Controllers\Web\Backend\ConditionTreat;
+
+use App\Http\Controllers\Controller;
+use App\Models\ConditionTreat;
+use App\Models\SubConditionTreat;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Validator;
+use Yajra\DataTables\DataTables;
+
+class ConditionTreatController extends Controller
+{
+    public function index(Request $request){
+         $data =ConditionTreat::all();
+
+        // return $data;
+        if ($request->ajax()) {
+
+           $data = ConditionTreat::all();
+
+            return DataTables::of($data)
+                ->addIndexColumn()
+                ->addColumn('status', function ($data) {
+                    $status = ' <div class="form-check form-switch">';
+                    $status .= ' <input onclick="showStatusChangeAlert('.$data->id.')" type="checkbox" class="form-check-input" id="customSwitch'.$data->id.'" getAreaid="'.$data->id.'" name="status"';
+                    if ($data->status == 'active') {
+                        $status .= 'checked';
+                    }
+                    $status .= '><label for="customSwitch'.$data->id.'" class="form-check-label" for="customSwitch"></label></div>';
+
+                    return $status;
+                })
+                ->addColumn('action', function ($data) {
+                    return '<div class="text-center"><div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
+                                <a href="'.route('admin.service.edit', ['id' => $data->id]).'" class="text-white btn btn-primary" title="Edit">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <a href="#" onclick="showDeleteConfirm(' . $data->id . ')" type="button" class="text-white btn btn-danger" title="Delete">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </div>';
+                })
+                ->rawColumns(['action', 'status'])
+                ->make(true);
+        }
+
+        return view('backend.layouts.condition_treat.index', compact('data'));
+    }
+
+    public function create(){
+        return view('backend.layouts.condition_treat.create');
+    }
+
+    public function store(Request $request){
+
+
+        // dd($request->all());
+   $request->validate([
+    'condition_treat_name' => 'required|string|max:255',
+]);
+
+        // $request = $validator->validated();
+
+
+        // return $request->all();
+        // dd($request->all());
+
+
+        // DB::beginTransaction();
+        // try {
+        //     $conditionTreat = ConditionTreat::create([
+        //         'condition_treat_name' => $request->condition_treat_name,
+        //         'condition_treat_description' => $request->condition_treat_description,
+        //     ]);
+
+        //     if(!empty($request->names)){
+        //         $conditionTreat->subConditionTreats()->createMany(
+        //             collect($request->names)->map(fn($name) => ['name' => $name])->toArray()
+        //         );
+        //     }
+
+        //     DB::commit();
+        //     return redirect()->route('admin.condition-treat.index')->with('t-success','Condition Treat created successfully');
+        // } catch (\Exception $e) {
+        //     DB::rollBack();
+        //     return redirect()->back()->with('error', $e->getMessage());
+        // }
+    }
+
+}

@@ -4,6 +4,7 @@ use App\Http\Controllers\Web\Backend\About\AboutController;
 use App\Http\Controllers\Web\Backend\Blog\BlogController;
 use App\Http\Controllers\Web\Backend\Category\CategoryController;
 use App\Http\Controllers\Web\Backend\CMS\BannerController;
+use App\Http\Controllers\Web\Backend\ConditionTreat\ConditionTreatController;
 use App\Http\Controllers\Web\Backend\DashboardController;
 use App\Http\Controllers\Web\Backend\FaqController;
 use App\Http\Controllers\Web\Backend\Service\ServiceController;
@@ -101,16 +102,13 @@ Route::controller(SubServiceDetailsController::class)->prefix('/subservice-detai
     Route::post("/update-option/{id}",'updateOption')->name('update-option');
     Route::get("/delete-option/{id}",'deleteOption')->name('delete-option');
 
-
     Route::get("/edit-testimonial/{id}",'editTestimonial')->name('edit-testimonial');
     Route::post("/update-testimonial/{id}",'updateTestimonial')->name('update-testimonial');
     Route::get("/delete-testimonial/{id}",'deleteTestimonial')->name('delete-testimonial');
 
-
     Route::get("/edit-treatment/{id}",'editTreatment')->name('edit-treatment');
     Route::post("/update-treatment/{id}",'updateTreatment')->name('update-treatment');
     Route::get("/delete-treatment/{id}",'deleteTreatment')->name('delete-treatment');
-
 
     Route::get("/edit-technology/{id}",'editTechnology')->name('edit-technology');
     Route::post("/update-technology/{id}",'updateTechnology')->name('update-technology');
@@ -119,4 +117,14 @@ Route::controller(SubServiceDetailsController::class)->prefix('/subservice-detai
 });
 
 
+Route::controller(ConditionTreatController::class)->prefix('/condition-treat')->name('admin.condition-treat.')->group(function () {
+    Route::get('/','index')->name('index');
+    Route::get('/create','create')->name('create');
+    Route::post('/store','store')->name('store');
+    Route::get('/edit/{id}','edit')->name('edit');
+    Route::post('/update/{id}','update')->name('update');
 
+    Route::get('/edit-sub-condition-treat/{id}','editSubConditionTreat')->name('edit-sub-condition-treat');
+    Route::post('/update-sub-condition-treat/{id}','updateSubConditionTreat')->name('update-sub-condition-treat');
+    Route::get('/delete-sub-condition-treat/{id}','deleteSubConditionTreat')->name('delete-sub-condition-treat');
+});

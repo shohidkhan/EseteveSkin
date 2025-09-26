@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('condition_treat_id')->nullable();
             $table->foreign('condition_treat_id')->references('id')->on('condition_treats')->onDelete('cascade');
+            $table->string('name')->nullable();
             $table->string('title')->nullable();
             $table->text('description')->nullable();
             $table->string('banner_image')->nullable();
