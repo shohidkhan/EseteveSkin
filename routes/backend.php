@@ -4,6 +4,7 @@ use App\Http\Controllers\Web\Backend\About\AboutController;
 use App\Http\Controllers\Web\Backend\Blog\BlogController;
 use App\Http\Controllers\Web\Backend\Category\CategoryController;
 use App\Http\Controllers\Web\Backend\CMS\BannerController;
+use App\Http\Controllers\Web\Backend\ConditionTreat\ConditionTreatConfigController;
 use App\Http\Controllers\Web\Backend\ConditionTreat\ConditionTreatController;
 use App\Http\Controllers\Web\Backend\DashboardController;
 use App\Http\Controllers\Web\Backend\FaqController;
@@ -127,4 +128,12 @@ Route::controller(ConditionTreatController::class)->prefix('/condition-treat')->
     Route::get('/edit-sub-condition-treat/{id}','editSubConditionTreat')->name('edit-sub-condition-treat');
     Route::post('/update-sub-condition-treat/{id}','updateSubConditionTreat')->name('update-sub-condition-treat');
     Route::get('/delete-sub-condition-treat/{id}','deleteSubConditionTreat')->name('delete-sub-condition-treat');
+});
+
+Route::controller(ConditionTreatConfigController::class)->prefix('/condition-treat-config')->name('admin.condition-treat-config.')->group(function () {
+    Route::get('/','index')->name('index');
+    Route::get('/create','create')->name('create');
+    Route::post('/store','store')->name('store');
+    Route::get('/edit/{id}','edit')->name('edit');
+    Route::post('/update/{id}','update')->name('update');
 });

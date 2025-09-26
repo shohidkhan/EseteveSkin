@@ -11,7 +11,7 @@ use Yajra\DataTables\DataTables;
 
 class ConditionTreatController extends Controller
 {
-     public function index(Request $request){
+    public function index(Request $request){
          $data =ConditionTreat::all();
 
          if ($request->ajax()) {
