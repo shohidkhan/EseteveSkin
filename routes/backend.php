@@ -6,6 +6,7 @@ use App\Http\Controllers\Web\Backend\Category\CategoryController;
 use App\Http\Controllers\Web\Backend\CMS\BannerController;
 use App\Http\Controllers\Web\Backend\ConditionTreat\ConditionTreatConfigController;
 use App\Http\Controllers\Web\Backend\ConditionTreat\ConditionTreatController;
+use App\Http\Controllers\Web\Backend\ConditionTreat\SubConditionTreatDetailsController;
 use App\Http\Controllers\Web\Backend\DashboardController;
 use App\Http\Controllers\Web\Backend\FaqController;
 use App\Http\Controllers\Web\Backend\Service\ServiceController;
@@ -138,4 +139,11 @@ Route::controller(ConditionTreatConfigController::class)->prefix('/condition-tre
     Route::get('/edit/{id}','edit')->name('edit');
     Route::post('/update/{id}','update')->name('update');
     Route::get('/show/{id}','show')->name('show');
+});
+
+
+Route::controller(SubConditionTreatDetailsController::class)->prefix('/sub-condition-treat-details')->name('admin.sub-condition-treat-details.')->group(function () {
+    Route::get('/','index')->name('index');
+    Route::get('/edit/{id}','edit')->name('edit');
+    Route::post('/update/{id}','update')->name('update');
 });

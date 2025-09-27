@@ -78,6 +78,8 @@ return new class extends Migration
             $table->string('hormone_replacement_therapy_title')->nullable();
             $table->text('hormone_replacement_therapy_description')->nullable();
             $table->string('hormone_replacement_therapy_image')->nullable();
+
+
             $table->timestamps();
         });
     }
