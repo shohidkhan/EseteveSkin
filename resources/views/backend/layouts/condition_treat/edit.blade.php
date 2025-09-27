@@ -79,46 +79,56 @@
                                                     @enderror
                                                 </div>
                                             </div>
-                                            @foreach ($data->subConditionTreats as $subConditionTreat)
-                                                <div class="card-body border singel-service-feature mt-3">
 
-                                                    <a href="{{ route('admin.condition-treat.delete-sub-condition-treat', $subConditionTreat->id) }}"
-                                                        class="border-0 bg-transparent btn-sm float-end">
-
-                                                        <svg xmlns="http://www.w3.org/2000/svg" width="20"
-                                                            height="20" viewBox="0 0 24 24" fill="none"
-                                                            stroke="#dc3545" stroke-width="2" stroke-linecap="round"
-                                                            stroke-linejoin="round">
-                                                            <path d="M4 7l16 0" />
-                                                            <path d="M10 11l0 6" />
-                                                            <path d="M14 11l0 6" />
-                                                            <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" />
-                                                            <path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" />
-                                                        </svg>
-                                                    </a>
-                                                    <a href="{{ route('admin.condition-treat.edit-sub-condition-treat', $subConditionTreat->id) }}"
-                                                        class="border-0 bg-transparent btn-sm float-end">
-
-                                                        <svg xmlns="http://www.w3.org/2000/svg" width="20"
-                                                            height="20" viewBox="0 0 24 24" fill="none"
-                                                            stroke="#dc3545" stroke-width="2.25" stroke-linecap="round"
-                                                            stroke-linejoin="round">
-                                                            <path
-                                                                d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1" />
-                                                            <path
-                                                                d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z" />
-                                                            <path d="M16 5l3 3" />
-                                                        </svg>
-                                                    </a>
-                                                    <div class="mt-4">
-                                                        <h2>Sub Condition Treat Name:</h2>
-                                                        <h1 for="feature_title" class="form-label">
-                                                            {{ $subConditionTreat->name }}
-                                                        </h1>
-                                                    </div>
-
+                                            <div class="row shadow-sm py-3 rounded border border-1 mt-4">
+                                                <div class="col-lg-12 mt-4">
+                                                    <h3>Sub condition treats name</h3>
                                                 </div>
-                                            @endforeach
+                                                @foreach ($data->subConditionTreats as $subConditionTreat)
+                                                    <div class="col-lg-6">
+                                                        <div
+                                                            class="card-body p-2 border rounded-2 rounded singel-service-feature mt-3">
+                                                            <a href="{{ route('admin.condition-treat.delete-sub-condition-treat', $subConditionTreat->id) }}"
+                                                                class="border-0 bg-transparent btn-sm float-end">
+
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="20"
+                                                                    height="20" viewBox="0 0 24 24" fill="none"
+                                                                    stroke="#dc3545" stroke-width="2" stroke-linecap="round"
+                                                                    stroke-linejoin="round">
+                                                                    <path d="M4 7l16 0" />
+                                                                    <path d="M10 11l0 6" />
+                                                                    <path d="M14 11l0 6" />
+                                                                    <path
+                                                                        d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" />
+                                                                    <path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" />
+                                                                </svg>
+                                                            </a>
+                                                            <a href="{{ route('admin.condition-treat.edit-sub-condition-treat', $subConditionTreat->id) }}"
+                                                                class="border-0 bg-transparent btn-sm float-end">
+
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="20"
+                                                                    height="20" viewBox="0 0 24 24" fill="none"
+                                                                    stroke="#dc3545" stroke-width="2.25"
+                                                                    stroke-linecap="round" stroke-linejoin="round">
+                                                                    <path
+                                                                        d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1" />
+                                                                    <path
+                                                                        d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z" />
+                                                                    <path d="M16 5l3 3" />
+                                                                </svg>
+                                                            </a>
+                                                            <div class="mt-4">
+                                                                {{-- <h4>Sub Condition Treat Name:</h4> --}}
+                                                                <h1 for="feature_title" class="form-label">
+                                                                    {{ $subConditionTreat->name }}
+                                                                </h1>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+                                                @endforeach
+                                            </div>
+
 
                                             {{-- Repopulate old values if validation fails --}}
                                             @if (is_array(old('names')))
@@ -150,7 +160,8 @@
 
                             <div class="mt-4">
                                 <input type="submit" class="btn btn-primary btn-lg" value="Submit">
-                                <a href="{{ route('admin.condition-treat.index') }}" class="btn btn-danger btn-lg">Back</a>
+                                <a href="{{ route('admin.condition-treat.index') }}"
+                                    class="btn btn-danger btn-lg">Back</a>
                             </div>
                         </form>
                     </div>

@@ -61,6 +61,7 @@ class SubServiceController extends Controller
 
     public function update(Request $request,$id){
         $request->validate([
+            'sub_service_id' => 'required|exists:sub_services,id',
             'title' => 'nullable|string|max:255',
             'description' => 'nullable|string',
             'sub_title' => 'nullable|string',
@@ -100,7 +101,11 @@ class SubServiceController extends Controller
                 $imageName = uploadImage($request->file('banner_image'), 'subservice');
             }
         }else {
-            $imageName = $subService->banner_image; // Keep the old image if no new image is uploaded
+            if($subService->banner_image){
+                $imageName = $subService->banner_image;
+            }else{
+                $imageName = null;
+            }
         }
 
         // dd($imageName);

@@ -147,7 +147,10 @@ class ServiceController extends Controller
     public function destroy($id){
         $subService = Service::find($id);
         $subService->delete();
-        return redirect()->back()->with('t-success', 'Service deleted successfully.');
+        return response()->json([
+            't-success' => true,
+            'message'   => 'Deleted successfully.',
+        ]);
     }
     public function statusChange($id){
         $data = Service::find($id);

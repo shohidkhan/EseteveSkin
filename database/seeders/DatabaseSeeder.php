@@ -23,5 +23,6 @@ class DatabaseSeeder extends Seeder
         $this->call(BlogSeeder::class);
         $this->call(AboutSeeder::class);
         $this->call(ServiceSeeder::class);
+        $this->call(ConditionTreatSeeder::class);
     }
 }

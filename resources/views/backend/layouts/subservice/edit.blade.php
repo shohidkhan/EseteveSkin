@@ -34,25 +34,29 @@
                 <div class="col-md-12">
                     <div class="card card-body">
                         <h1 class="mb-4">Edit Sub Service configuration</h1>
-                        <form  id="SubServiceForm" method="POST" enctype="multipart/form-data">
+                        <form id="SubServiceForm" method="POST" enctype="multipart/form-data">
                             @csrf
                             <div class="row">
                                 <div class="mt-4 col-lg-6">
                                     <label for="title" class="form-label">Title</label>
-                                    <input name="" id="title" class="form-control @error('title') is-invalid @enderror"
-                                        placeholder="Enter blog title" value="{{ old('title',$data->title) }}">
+                                    <input name="" id="title"
+                                        class="form-control @error('title') is-invalid @enderror"
+                                        placeholder="Enter blog title" value="{{ old('title', $data->title) }}">
                                     @error('title')
                                         <span class="invalid-feedback" role="alert">
                                             <strong>{{ $message }}</strong>
                                         </span>
                                     @enderror
                                 </div>
-                               <div class="col-md-6 mt-4">
+                                <div class="col-md-6 mt-4">
                                     <label for="feature_title" class="form-label">Sub Services</label>
-                                    <select class="form-control @error('name') is-invalid @enderror" id="SubserviceId" name="name">
+                                    <select class="form-control @error('name') is-invalid @enderror" id="SubserviceId"
+                                        name="name">
                                         <option value="">Select Sub Services</option>
                                         @foreach ($data->SubServices as $subService)
-                                            <option value="{{ $subService->id }}" {{ old('name', $data->name) == $subService->id ? 'selected' : '' }}>{{ $subService->name }}</option>
+                                            <option value="{{ $subService->id }}"
+                                                {{ old('name', $data->name) == $subService->id ? 'selected' : '' }}>
+                                                {{ $subService->name }}</option>
                                         @endforeach
                                     </select>
                                     @error('name')
@@ -62,11 +66,12 @@
                                     @enderror
                                 </div>
 
-                                <div class="row mt-5" >
+                                <div class="row mt-5">
                                     <div class="col-lg-6 mt-4">
                                         <label for="title" class="form-label">Sub service Title</label>
-                                        <input name="title" id="SubServiceTitle" class="form-control @error('title') is-invalid @enderror"
-                                            placeholder="Enter subservice title"  value="{{ old('title') }}">
+                                        <input name="title" id="SubServiceTitle"
+                                            class="form-control @error('title') is-invalid @enderror"
+                                            placeholder="Enter subservice title" value="{{ old('title') }}">
                                         @error('title')
                                             <span class="invalid-feedback" role="alert">
                                                 <strong>{{ $message }}</strong>
@@ -75,7 +80,8 @@
                                     </div>
                                     <div class="col-lg-6 mt-4">
                                         <label for="sub_title" class="form-label">Sub service Sub Title</label>
-                                        <input name="sub_title" id="SubServiceSubTitle" class="form-control @error('sub_title') is-invalid @enderror"
+                                        <input name="sub_title" id="SubServiceSubTitle"
+                                            class="form-control @error('sub_title') is-invalid @enderror"
                                             placeholder="Enter subservice sub title" value="{{ old('sub_title') }}">
                                         @error('sub_title')
                                             <span class="invalid-feedback" role="alert">
@@ -86,7 +92,8 @@
                                     <div class="col-lg-6 mt-4">
                                         <label for="banner_text" class="form-label">Sub service Banner Description</label>
                                         <textarea name="banner_text" id="banner_text" class="form-control @error('banner_text') is-invalid @enderror"
-                                            placeholder="Enter subservice sub banner description" value="{{ old('banner_text') }}" cols="30" id="text" rows="8" >{{ old('banner_text') }}</textarea>
+                                            placeholder="Enter subservice sub banner description" value="{{ old('banner_text') }}" cols="30"
+                                            id="text" rows="8">{{ old('banner_text') }}</textarea>
                                         @error('banner_text')
                                             <span class="invalid-feedback" role="alert">
                                                 <strong>{{ $message }}</strong>
@@ -96,8 +103,9 @@
                                     <div class="col-lg-6 mt-4">
                                         <div class="input-style-1">
                                             <label for="banner_image">Image</label>
-                                            <input type="file" class="dropify @error('banner_image') is-invalid @enderror" name="banner_image"
-                                                id="banner_image"
+                                            <input type="file"
+                                                class="dropify @error('banner_image') is-invalid @enderror"
+                                                name="banner_image" id="banner_image"
                                                 data-default-file="@isset($setting){{ asset($setting->image) }}@endisset" />
                                         </div>
                                         @error('banner_image')
@@ -109,7 +117,7 @@
                                     <div class="col-lg-12 mt-4">
                                         <label for="description" class="form-label">Sub service description</label>
                                         <textarea name="description" id="description" class="form-control @error('description') is-invalid @enderror"
-                                            placeholder="Enter subservice sub description" rows="8" >{{ old('description') }}</textarea>
+                                            placeholder="Enter subservice sub description" rows="8">{{ old('description') }}</textarea>
                                         @error('description')
                                             <span class="invalid-feedback" role="alert">
                                                 <strong>{{ $message }}</strong>
@@ -123,7 +131,7 @@
                                 </div>
                             </div>
                             <div class="mt-4">
-                                <input type="submit" class="btn btn-primary btn-lg" value="Submit">
+                                <input type="submit" class="btn btn-primary btn-lg" id="submit" value="Submit">
                                 <a href="{{ route('admin.service.index') }}" class="btn btn-danger btn-lg">Back</a>
                             </div>
                         </form>
@@ -136,6 +144,20 @@
 @push('script')
     <script>
         $(document).ready(function() {
+
+            $(document).on('click', '#submit', function(e) {
+                e.preventDefault();
+                let SubserviceId = $('#SubserviceId');
+
+                if (SubserviceId.val() == '') {
+                    SubserviceId.addClass('is-invalid');
+                    toastr.error('Please Select Sub Service');
+                    // subConditionTreatId make border red like invalid-feedback
+                    return false;
+                }
+                $('#SubServiceForm').submit();
+            })
+
             $(document).on('change', '#SubserviceId', function() {
 
                 // console.log($(this).val());
@@ -151,7 +173,8 @@
 
                 console.log(subserviceConfig);
 
-                SubServiceForm.attr('action', "{{ route('admin.subservice.update', ':id') }}".replace(':id',id));
+                SubServiceForm.attr('action', "{{ route('admin.subservice.update', ':id') }}".replace(
+                    ':id', id));
 
 
                 let url = "{{ route('admin.subservice.subservice-config', ':id') }}";
@@ -161,6 +184,7 @@
                     url: url.replace(':id', id),
                     success: function(resp) {
 
+                        console.log(resp);
                         // Reloade DataTable
                         $('#data-table').DataTable().ajax.reload();
                         if (resp) {
@@ -189,7 +213,7 @@
                             SubServiceSubTitle.val(resp.sub_title);
                             description.val(resp.description);
                             banner_text.val(resp.banner_text);
-                             let newInputGroup = `
+                            let newInputGroup = `
                                 <div class="col-lg-3 mt-5">
                                             <div class="form-check">
                                                 <input class="form-check-input" type="checkbox" name="is_definition" ${resp.is_definition == 1 ? 'checked' : ''} value="1" id="is_definition">
@@ -338,7 +362,7 @@
                             `;
 
                             // console.log(newInputGroup);
-                             $('#subserviceConfig').html(newInputGroup);
+                            $('#subserviceConfig').html(newInputGroup);
                         }
                     },
                     error: function(error) {
@@ -346,7 +370,7 @@
                     }
                 });
             });
-             $(document).on('click','.service-feature-remove',function (){
+            $(document).on('click', '.service-feature-remove', function() {
                 $(this).parent().remove();
             })
         });

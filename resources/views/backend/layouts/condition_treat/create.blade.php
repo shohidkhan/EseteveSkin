@@ -69,7 +69,7 @@
                                                 <div class="mt-4">
                                                     <label class="form-label">Sub condition treat Title</label>
                                                     <input type="text" name="names[]"
-                                                        class="form-control @error('names.0') is-invalid @enderror"
+                                                         class="form-control @error('names.0') is-invalid @enderror"
                                                         placeholder="Enter sub condition treat title"
                                                         value="{{ old('names.0') }}">
                                                     @error('names.0')

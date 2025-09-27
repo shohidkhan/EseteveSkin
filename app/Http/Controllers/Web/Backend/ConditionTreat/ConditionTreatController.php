@@ -147,4 +147,14 @@ class ConditionTreatController extends Controller
         $subConditionTreat->delete();
         return redirect()->back()->with('t-success','Sub Condition Treat deleted successfully');
     }
+
+
+    public function delete($id){
+        $conditionTreat = ConditionTreat::find($id);
+        $conditionTreat->delete();
+        return response()->json([
+            't-success' => true,
+            'message'   => 'Deleted successfully.',
+        ]);
+    }
 }

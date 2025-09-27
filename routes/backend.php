@@ -124,6 +124,7 @@ Route::controller(ConditionTreatController::class)->prefix('/condition-treat')->
     Route::post('/store','store')->name('store');
     Route::get('/edit/{id}','edit')->name('edit');
     Route::post('/update/{id}','update')->name('update');
+    Route::post('/delete/{id}','delete')->name('destroy');
 
     Route::get('/edit-sub-condition-treat/{id}','editSubConditionTreat')->name('edit-sub-condition-treat');
     Route::post('/update-sub-condition-treat/{id}','updateSubConditionTreat')->name('update-sub-condition-treat');
@@ -136,4 +137,5 @@ Route::controller(ConditionTreatConfigController::class)->prefix('/condition-tre
     Route::post('/store','store')->name('store');
     Route::get('/edit/{id}','edit')->name('edit');
     Route::post('/update/{id}','update')->name('update');
+    Route::get('/show/{id}','show')->name('show');
 });

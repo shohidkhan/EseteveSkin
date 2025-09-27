@@ -41,6 +41,8 @@ return new class extends Migration
             $table->boolean('is_laser_tattoo_removal')->nullable();
             $table->boolean('is_nail_fungus_laser_treatment')->nullable();
             $table->boolean('is_hormone_replacement_therapy')->nullable();
+            $table->boolean('is_dyevlis_iv_drip_therapy')->nullable();
+            $table->boolean('is_hormone_therapyis_semaglutide')->nullable();
             $table->timestamps();
         });
     }

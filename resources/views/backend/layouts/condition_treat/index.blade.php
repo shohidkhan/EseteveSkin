@@ -195,7 +195,7 @@
 
             // Delete Button
             function deleteItem(id) {
-                let url = '{{ route('admin.service.destroy', ':id') }}';
+                let url = '{{ route('admin.condition-treat.destroy', ':id') }}';
                 let csrfToken = '{{ csrf_token() }}';
                 $.ajax({
                     type: "POST",
@@ -210,11 +210,14 @@
                         if (resp.success === true) {
                             // show toast message
                             toastr.success(resp.message);
+                            console.log('success');
 
                         } else if (resp.errors) {
                             toastr.error(resp.errors[0]);
+                            console.log('errors1');
                         } else {
                             toastr.error(resp.message);
+                            console.log('errors2');
                         }
                     },
                     error: function(error) {
