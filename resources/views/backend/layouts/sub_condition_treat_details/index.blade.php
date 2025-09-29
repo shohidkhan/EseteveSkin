@@ -193,7 +193,7 @@
 
             // Delete Button
             function deleteItem(id) {
-                let url = '{{ route('admin.service.destroy', ':id') }}';
+                let url = '{{ route('admin.sub-condition-treat-details.destroy', ':id') }}';
                 let csrfToken = '{{ csrf_token() }}';
                 $.ajax({
                     type: "POST",

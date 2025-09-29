@@ -139,9 +139,11 @@ class SubConditionTreatDetailsController extends Controller
         }
     }
 
-
-
-    private function conditionTreatDetailsImageUpload(){
-
+    public function delete($id){
+        SubConditionTreat::find($id)->delete();
+        return response()->json([
+            't-success' => true,
+            'message'   => 'Deleted successfully.',
+        ]);
     }
 }

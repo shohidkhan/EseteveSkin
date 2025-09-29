@@ -146,4 +146,5 @@ Route::controller(SubConditionTreatDetailsController::class)->prefix('/sub-condi
     Route::get('/','index')->name('index');
     Route::get('/edit/{id}','edit')->name('edit');
     Route::post('/update/{id}','update')->name('update');
+    Route::post('/delete/{id}','delete')->name('destroy');
 });
