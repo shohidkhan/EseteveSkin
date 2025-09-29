@@ -9,6 +9,7 @@ use App\Http\Controllers\Web\Backend\ConditionTreat\ConditionTreatController;
 use App\Http\Controllers\Web\Backend\ConditionTreat\SubConditionTreatDetailsController;
 use App\Http\Controllers\Web\Backend\DashboardController;
 use App\Http\Controllers\Web\Backend\FaqController;
+use App\Http\Controllers\Web\Backend\ProductController;
 use App\Http\Controllers\Web\Backend\Service\ServiceController;
 use App\Http\Controllers\Web\Backend\SubService\SubServiceController;
 use App\Http\Controllers\Web\Backend\SubServiceDetails\SubServiceDetailsController;
@@ -147,4 +148,20 @@ Route::controller(SubConditionTreatDetailsController::class)->prefix('/sub-condi
     Route::get('/edit/{id}','edit')->name('edit');
     Route::post('/update/{id}','update')->name('update');
     Route::post('/delete/{id}','delete')->name('destroy');
+});
+
+
+
+Route::controller(ProductController::class)->prefix('/product')->name('admin.product.')->group(function () {
+    Route::get('/','index')->name('index');
+    Route::get('/create','create')->name('create');
+    Route::post('/store','store')->name('store');
+    Route::get('/edit/{id}','edit')->name('edit');
+    Route::post('/update/{id}','update')->name('update');
+    Route::post('/status/{id}','statusChange')->name('status_change');
+    Route::post('/destroy/{id}','destroy')->name('destroy');
+    Route::get('/product-benefit-delete/{id}','productBenefitDelete')->name('product-benefit-delete');
+    Route::get('/product-benefit-edit/{id}','productBenefitEdit')->name('product-benefit-edit');
+    Route::post('/product-benefit-update/{id}','productBenefitUpdate')->name('product-benefit-update');
+
 });

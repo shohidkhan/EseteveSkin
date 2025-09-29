@@ -13,9 +13,7 @@ class BlogController extends Controller
      /**
      * Display a listing of the resource.
      */
-     public function index(Request $request){
-
-        // dd('ok');
+    public function index(Request $request){
         $data =Blog::all();
 
         // return $data;
