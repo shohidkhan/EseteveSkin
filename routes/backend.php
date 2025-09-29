@@ -159,7 +159,7 @@ Route::controller(ProductController::class)->prefix('/product')->name('admin.pro
     Route::get('/edit/{id}','edit')->name('edit');
     Route::post('/update/{id}','update')->name('update');
     Route::post('/status/{id}','statusChange')->name('status_change');
-    Route::post('/destroy/{id}','destroy')->name('destroy');
+    Route::delete('/destroy/{id}','destroy')->name('destroy');
     Route::get('/product-benefit-delete/{id}','productBenefitDelete')->name('product-benefit-delete');
     Route::get('/product-benefit-edit/{id}','productBenefitEdit')->name('product-benefit-edit');
     Route::post('/product-benefit-update/{id}','productBenefitUpdate')->name('product-benefit-update');

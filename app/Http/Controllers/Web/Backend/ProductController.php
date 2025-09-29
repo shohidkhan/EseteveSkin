@@ -183,4 +183,22 @@ class ProductController extends Controller
         ]);
         return redirect()->route('admin.product.edit',$data->product_id)->with('t-success', 'Product benefit updated successfully.');
     }
+
+    public function destroy($id){
+        $product = Product::find($id);
+        if($product->image){
+            $previousImagePath = public_path($product->image);
+            if(file_exists($previousImagePath)){
+                unlink($previousImagePath);
+            }
+        }
+
+
+        $product->delete();
+        return response()->json([
+            't-success' => true,
+            'message'   => 'Deleted successfully.',
+        ]);
+    }
+
 }
