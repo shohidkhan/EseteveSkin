@@ -13,7 +13,10 @@ return new class extends Migration
     {
         Schema::create('after_before_galleries', function (Blueprint $table) {
             $table->id();
-            
+            $table->unsignedBigInteger('after_before_category_id');
+            $table->foreign('after_before_category_id')->references('id')->on('after_before_categories')->onDelete('cascade');
+            $table->string('image');
+            $table->enum('status', ['active', 'inactive'])->default('active');
             $table->timestamps();
         });
     }

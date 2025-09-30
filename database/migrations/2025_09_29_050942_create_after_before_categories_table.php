@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('after_before_categories', function (Blueprint $table) {
             $table->id();
             $table->string('category_name');
+            $table->enum('status', ['active', 'inactive'])->default('active');
             $table->timestamps();
         });
     }

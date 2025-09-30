@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Web\Backend\About\AboutController;
+use App\Http\Controllers\Web\Backend\AfterBeforeCategory\AfterBeforeCategoryController;
 use App\Http\Controllers\Web\Backend\Blog\BlogController;
 use App\Http\Controllers\Web\Backend\Category\CategoryController;
 use App\Http\Controllers\Web\Backend\CMS\BannerController;
@@ -163,4 +164,14 @@ Route::controller(ProductController::class)->prefix('/product')->name('admin.pro
     Route::get('/product-benefit-delete/{id}','productBenefitDelete')->name('product-benefit-delete');
     Route::get('/product-benefit-edit/{id}','productBenefitEdit')->name('product-benefit-edit');
     Route::post('/product-benefit-update/{id}','productBenefitUpdate')->name('product-benefit-update');
+});
+
+Route::controller(AfterBeforeCategoryController::class)->prefix('/after-before-category')->name('admin.after-before-category.')->group(function () {
+    Route::get('/','index')->name('index');
+    Route::get('/create','create')->name('create');
+    Route::post('/store','store')->name('store');
+    Route::get('/edit/{id}','edit')->name('edit');
+    Route::post('/update/{id}','update')->name('update');
+    Route::post('/status/{id}','statusChange')->name('status_change');
+    Route::delete('/destroy/{id}','destroy')->name('destroy');
 });

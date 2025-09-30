@@ -144,12 +144,21 @@
                     </a>
                 </div>
                 <div class="menu-item">
-                    <a class="menu-link {{ request()->routeIs('admin.product.*') ? 'active' : '' }}"
-                        href="{{ route('admin.product.index') }}">
+                    <a class="menu-link {{ request()->routeIs('admin.after-before-category.*') ? 'active' : '' }}"
+                        href="{{ route('admin.after-before-category.index') }}">
                         <span class="menu-icon">
                             <i class="fa-solid fa-blog" style="font-size: 20px;"></i>
                         </span>
                         <span class="menu-title">After Before Category</span>
+                    </a>
+                </div>
+                <div class="menu-item">
+                    <a class="menu-link {{ request()->routeIs('admin.after-before-category.*') ? 'active' : '' }}"
+                        href="{{ route('admin.after-before-category.index') }}">
+                        <span class="menu-icon">
+                            <i class="fa-solid fa-blog" style="font-size: 20px;"></i>
+                        </span>
+                        <span class="menu-title">After Before Gallery</span>
                     </a>
                 </div>
                 <div class="menu-item">

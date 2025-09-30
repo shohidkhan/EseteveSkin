@@ -6,5 +6,5 @@ use Illuminate\Database\Eloquent\Model;
 
 class AfterBeforeCategory extends Model
 {
-    //
+    protected $guarded = [];
 }
