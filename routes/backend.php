@@ -163,5 +163,4 @@ Route::controller(ProductController::class)->prefix('/product')->name('admin.pro
     Route::get('/product-benefit-delete/{id}','productBenefitDelete')->name('product-benefit-delete');
     Route::get('/product-benefit-edit/{id}','productBenefitEdit')->name('product-benefit-edit');
     Route::post('/product-benefit-update/{id}','productBenefitUpdate')->name('product-benefit-update');
-
 });
