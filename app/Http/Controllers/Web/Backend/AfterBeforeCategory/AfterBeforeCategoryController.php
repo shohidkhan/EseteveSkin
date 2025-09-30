@@ -9,7 +9,7 @@ use Yajra\DataTables\DataTables;
 
 class AfterBeforeCategoryController extends Controller
 {
-      public function index(Request $request){
+    public function index(Request $request){
 
         // dd('ok');
         $data =AfterBeforeCategory::all();

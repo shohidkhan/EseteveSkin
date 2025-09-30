@@ -153,8 +153,8 @@
                     </a>
                 </div>
                 <div class="menu-item">
-                    <a class="menu-link {{ request()->routeIs('admin.after-before-category.*') ? 'active' : '' }}"
-                        href="{{ route('admin.after-before-category.index') }}">
+                    <a class="menu-link {{ request()->routeIs('admin.after-before-gallery.*') ? 'active' : '' }}"
+                        href="{{ route('admin.after-before-gallery.index') }}">
                         <span class="menu-icon">
                             <i class="fa-solid fa-blog" style="font-size: 20px;"></i>
                         </span>
