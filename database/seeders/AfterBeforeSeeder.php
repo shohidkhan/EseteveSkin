@@ -72,42 +72,52 @@ class AfterBeforeSeeder extends Seeder
             [
                 'after_before_category_id' => 1,
                 'image' => 'backend/images/lip_f.jpg',
+                'created_at' => now(),
             ],
             [
                 'after_before_category_id' => 2,
                 'image' => 'backend/images/lip_fil.jpg',
+                'created_at' => now(),
             ],
             [
                 'after_before_category_id' => 3,
                 'image' => 'backend/images/non_s.jpg',
+                'created_at' => now(),
             ],
             [
                 'after_before_category_id' => 4,
                 'image' => 'backend/images/dermal_fil.jpg',
+                'created_at' => now(),
             ],
             [
                 'after_before_category_id' => 5,
                 'image' => 'backend/images/emsculpt.jpg',
+                'created_at' => now(),
             ],
             [
                 'after_before_category_id' => 6,
                 'image' => 'backend/images/pdo_lift.jpg',
+                'created_at' => now(),
             ],
             [
                 'after_before_category_id' => 7,
                 'image' => 'backend/images/pdo_neck_lift.jpg',
+                'created_at' => now(),
             ],
             [
                 'after_before_category_id' => 8,
                 'image' => 'backend/images/picoway.jpg',
+                'created_at' => now(),
             ],
             [
                 'after_before_category_id' => 9,
                 'image' => 'backend/images/pigmented_spots.jpg',
+                'created_at' => now(),
             ],
             [
                 'after_before_category_id' => 9,
                 'image' => 'backend/images/rejuvenation.jpg',
+                'created_at' => now(),
             ],
         ]);
     }

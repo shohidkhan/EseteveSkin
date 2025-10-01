@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\AfterBefore\AfterBeforeGalleryController;
 use App\Http\Controllers\Api\Auth\LoginController;
 use App\Http\Controllers\Api\Blo\BlogController;
 use App\Http\Controllers\Api\CategoryController;
@@ -87,3 +88,7 @@ Route::get('/services',[ServiceContentController::class,'index']);
 Route::get('/sub-service-details/{id}',[ServiceContentController::class,'getSubServiceDetails']);
 Route::get("/blogs",[BlogController::class,'index']);
 Route::get('/blog-details/{id}',[BlogController::class,'getBlogDetails']);
+
+Route::get('/after-before-categories',[AfterBeforeGalleryController::class,'index']);
+Route::get("/after-before-galleries/{id}",[AfterBeforeGalleryController::class,'getAfterBeforeGalleries']);
+Route::get("/after-before-single-image/{id}",[AfterBeforeGalleryController::class,'getAfterBeforeSingleImage']);
