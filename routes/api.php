@@ -1,7 +1,10 @@
 <?php
 
 use App\Http\Controllers\Api\Auth\LoginController;
+use App\Http\Controllers\Api\Blo\BlogController;
 use App\Http\Controllers\Api\CategoryController;
+use App\Http\Controllers\Api\ConditionTreat\ConditionTreatController;
+use App\Http\Controllers\Api\ServiceContent\ServiceContentController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\SocialAuthController;
 use App\Http\Controllers\Api\Auth\RegisterController;
@@ -10,17 +13,6 @@ use App\Http\Controllers\Api\FaqController;
 use App\Http\Controllers\Api\SitesettingController;
 use App\Http\Controllers\Api\SocialLinkController;
 use App\Http\Controllers\Api\UserController;
-
-/*
-|--------------------------------------------------------------------------
-| API Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register API routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "api" middleware group. Make something great!
-|
-*/
 
 
 //Social Login
@@ -87,3 +79,11 @@ Route::group(['middleware' => ['jwt.verify']], function () {
         Route::delete('/delete', 'deleteUser');
     });
 });
+
+
+Route::get("/condition-treats",[ConditionTreatController::class,'index']);
+Route::get('/sub-condition-treats/{id}',[ConditionTreatController::class,'getSubConditionTreats']);
+Route::get('/services',[ServiceContentController::class,'index']);
+Route::get('/sub-service-details/{id}',[ServiceContentController::class,'getSubServiceDetails']);
+Route::get("/blogs",[BlogController::class,'index']);
+Route::get('/blog-details/{id}',[BlogController::class,'getBlogDetails']);

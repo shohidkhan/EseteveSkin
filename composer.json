@@ -11,6 +11,7 @@
         "php": "^8.2",
         "laravel/framework": "^11.9",
         "laravel/tinker": "^2.9",
+        "me-shaon/laravel-request-analytics": "^1.6",
         "tymon/jwt-auth": "^2.1",
         "yajra/laravel-datatables": "11.0"
     },

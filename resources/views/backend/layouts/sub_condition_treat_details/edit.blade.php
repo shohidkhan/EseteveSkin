@@ -1072,12 +1072,110 @@
                                         </div>
                                     </div>
                                 @endif
+                                @if ($data->is_skin_tag_removal)
+                                    <div class="col-lg-12 card shadow-sm py-5 mt-5">
+                                        <h5 class="card-title">Skin Tag Removal</h5>
+                                        <div class="card-body p-2">
+                                            <div class="row">
+                                                <div class="col-lg-12 mt-4">
+                                                    <label for="skin_tag_removal_title" class="form-label">Title</label>
+                                                    <input name="skin_tag_removal_title" id="title"
+                                                        class="form-control @error('skin_tag_removal_title') is-invalid @enderror"
+                                                        placeholder="Enter {{ $data->name }} definition"
+                                                        value="{{ old('skin_tag_removal_title', $data->subConditionTreatDetails->skin_tag_removal_title ?? '') }}">
+                                                    @error('skin_tag_removal_title')
+                                                        <span class="invalid-feedback" role="alert">
+                                                            <strong>{{ $message }}</strong>
+                                                        </span>
+                                                    @enderror
+                                                </div>
+
+                                                <div class="col-lg-6 mt-4">
+                                                    <label for="skin_tag_removal_description"
+                                                        class="form-label">Description</label>
+                                                    <textarea name="skin_tag_removal_description" id="skin_tag_removal_description"
+                                                        class="form-control @error('skin_tag_removal_description') is-invalid @enderror"
+                                                        placeholder="Enter {{ $data->name }} description" rows="8"> {{ old('skin_tag_removal_description', $data->subConditionTreatDetails->skin_tag_removal_description ?? '') }}</textarea>
+                                                    @error('skin_tag_removal_description')
+                                                        <span class="invalid-feedback" role="alert">
+                                                            <strong>{{ $message }}</strong>
+                                                        </span>
+                                                    @enderror
+                                                </div>
+
+                                                <div class="col-lg-6 mt-4">
+                                                    <div class="input-style-1">
+                                                        <label for="skin_tag_removal_image">Image</label>
+                                                        <input type="file"
+                                                            class="dropify @error('skin_tag_removal_image') is-invalid @enderror"
+                                                            name="skin_tag_removal_image" id="skin_tag_removal_image"
+                                                            data-default-file="@isset($data->subConditionTreatDetails->skin_tag_removal_image){{ asset($data->subConditionTreatDetails->skin_tag_removal_image) }}@endisset" />
+                                                    </div>
+                                                    @error('skin_tag_removal_image')
+                                                        <span class="text-danger" role="alert">
+                                                            <strong>{{ $message }}</strong>
+                                                        </span>
+                                                    @enderror
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endif
+                                @if ($data->is_alma_duo)
+                                    <div class="col-lg-12 card shadow-sm py-5 mt-5">
+                                        <h5 class="card-title">Alma Duo</h5>
+                                        <div class="card-body p-2">
+                                            <div class="row">
+                                                <div class="col-lg-12 mt-4">
+                                                    <label for="alma_duo_title" class="form-label">Title</label>
+                                                    <input name="alma_duo_title" id="title"
+                                                        class="form-control @error('alma_duo_title') is-invalid @enderror"
+                                                        placeholder="Enter {{ $data->name }} definition"
+                                                        value="{{ old('alma_duo_title', $data->subConditionTreatDetails->alma_duo_title ?? '') }}">
+                                                    @error('alma_duo_title')
+                                                        <span class="invalid-feedback" role="alert">
+                                                            <strong>{{ $message }}</strong>
+                                                        </span>
+                                                    @enderror
+                                                </div>
+
+                                                <div class="col-lg-6 mt-4">
+                                                    <label for="alma_duo_description"
+                                                        class="form-label">Description</label>
+                                                    <textarea name="alma_duo_description" id="alma_duo_description"
+                                                        class="form-control @error('alma_duo_description') is-invalid @enderror"
+                                                        placeholder="Enter {{ $data->name }} description" rows="8"> {{ old('alma_duo_description', $data->subConditionTreatDetails->alma_duo_description ?? '') }}</textarea>
+                                                    @error('alma_duo_description')
+                                                        <span class="invalid-feedback" role="alert">
+                                                            <strong>{{ $message }}</strong>
+                                                        </span>
+                                                    @enderror
+                                                </div>
+
+                                                <div class="col-lg-6 mt-4">
+                                                    <div class="input-style-1">
+                                                        <label for="alma_duo_image">Image</label>
+                                                        <input type="file"
+                                                            class="dropify @error('alma_duo_image') is-invalid @enderror"
+                                                            name="alma_duo_image" id="alma_duo_image"
+                                                            data-default-file="@isset($data->subConditionTreatDetails->alma_duo_image){{ asset($data->subConditionTreatDetails->alma_duo_image) }}@endisset" />
+                                                    </div>
+                                                    @error('alma_duo_image')
+                                                        <span class="text-danger" role="alert">
+                                                            <strong>{{ $message }}</strong>
+                                                        </span>
+                                                    @enderror
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endif
 
                             </div>
 
                             <div class="mt-4">
                                 <input type="submit" class="btn btn-primary btn-lg" value="Submit">
-                                <a href="{{ route('admin.subservice-details.index') }}"
+                                <a href="{{ route('admin.sub-condition-treat-details.index') }}"
                                     class="btn btn-danger btn-lg">Back</a>
                             </div>
                         </form>

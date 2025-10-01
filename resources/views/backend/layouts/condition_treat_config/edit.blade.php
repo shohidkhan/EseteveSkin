@@ -122,7 +122,7 @@
     <script>
         $(document).ready(function() {
             $(document).on('click', '#submit', function(e) {
-                
+
                 let subConditionTreatId = $('#subConditionTreatId');
 
                 if (subConditionTreatId.val() == '') {
@@ -346,6 +346,22 @@
                                                 <input class="form-check-input" type="checkbox"  name="is_hormone_replacement_therapy" value="1" ${resp.is_hormone_replacement_therapy == 1 ? 'checked' : ''} id="is_hormone_replacement_therapy">
                                                 <label class="form-check-label" for="is_hormone_replacement_therapy">
                                                     Enabled Hormone Replacement Therapy
+                                                </label>
+                                            </div>
+                            </div>
+                            <div class="col-lg-3 mt-5">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox"  name="is_skin_tag_removal" value="1" ${resp.is_skin_tag_removal == 1 ? 'checked' : ''} id="is_skin_tag_removal">
+                                                <label class="form-check-label" for="is_skin_tag_removal">
+                                                    Enabled Skin Tag Removal
+                                                </label>
+                                            </div>
+                            </div>
+                            <div class="col-lg-3 mt-5">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox"  name="is_alma_duo" value="1" ${resp.is_alma_duo == 1 ? 'checked' : ''} id="is_alma_duo">
+                                                <label class="form-check-label" for="is_alma_duo">
+                                                    Enabled Alma Duo
                                                 </label>
                                             </div>
                             </div>
