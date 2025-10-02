@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\Auth\LoginController;
 use App\Http\Controllers\Api\Auth\RegisterController;
 use App\Http\Controllers\Api\Blo\BlogController;
 use App\Http\Controllers\Api\Cart\CartController;
+use App\Http\Controllers\Api\CMS\HomeController;
 use App\Http\Controllers\Api\ConditionTreat\ConditionTreatController;
 use App\Http\Controllers\Api\DynamicPageController;
 use App\Http\Controllers\Api\FaqController;
@@ -87,6 +88,8 @@ Route::group(['middleware' => ['jwt.verify']], function () {
         Route::post("/delete-cart/{id}", "destroy");
     });
 });
+
+Route::get("/cms/home",[HomeController::class,'index']);
 
 Route::get('/condition-treats', [ConditionTreatController::class, 'index']);
 Route::get('/sub-condition-treats/{id}', [ConditionTreatController::class, 'getSubConditionTreats']);

@@ -7,6 +7,10 @@ use App\Http\Controllers\Web\Backend\AfterBeforeGallery\AfterBeforeGalleryContro
 use App\Http\Controllers\Web\Backend\Blog\BlogController;
 use App\Http\Controllers\Web\Backend\Category\CategoryController;
 use App\Http\Controllers\Web\Backend\CMS\BannerController;
+use App\Http\Controllers\Web\Backend\CMS\HomeWhyChooseController;
+use App\Http\Controllers\Web\Backend\CMS\Navigate\NavigateController;
+use App\Http\Controllers\Web\Backend\CMS\PotentialController;
+use App\Http\Controllers\Web\Backend\CMS\StuffController;
 use App\Http\Controllers\Web\Backend\ConditionTreat\ConditionTreatConfigController;
 use App\Http\Controllers\Web\Backend\ConditionTreat\ConditionTreatController;
 use App\Http\Controllers\Web\Backend\ConditionTreat\SubConditionTreatDetailsController;
@@ -45,6 +49,22 @@ Route::name('admin.cms.')->prefix('/cms')->group(function () {
         Route::post('/vision', 'visionUpdate')->name('vision.update');
         Route::post('/doctor', 'doctorUpdate')->name('doctor.update');
     });
+    Route::controller(PotentialController::class)->prefix('/potential')->name('potential.')->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::post('/update', 'update')->name('update');
+    });
+    Route::controller(HomeWhyChooseController::class)->prefix('/home-why-choose')->name('home-why-choose.')->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::post('/update', 'update')->name('update');
+    });
+    Route::controller(StuffController::class)->prefix('/stuff')->name('stuff.')->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::post('/update', 'update')->name('update');
+    });
+    Route::controller(NavigateController::class)->prefix('/navigate')->name('navigate.')->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::post('/update', 'update')->name('update');
+    });
 
     Route::controller(AfterBeforeController::class)->prefix('/after-before')->name('after-before.')->group(function () {
         Route::get('/', 'index')->name('index');
@@ -65,7 +85,6 @@ Route::post('/category/status_change/{id}', [CategoryController::class, 'change_
 // Blog  Routes
 Route::resource('blog', BlogController::class)->names('admin.blog');
 Route::post('/blog/status_change/{id}', [BlogController::class, 'change_status'])->name('admin.blog.status_change');
-
 // service Controller
 
 Route::controller(ServiceController::class)->prefix('/service')->name('admin.service.')->group(function () {

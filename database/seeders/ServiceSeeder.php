@@ -16,18 +16,22 @@ class ServiceSeeder extends Seeder
         Service::insert([
             [
                 'title' => 'Injectables & Filler',
+                'image' => 'backend/images/suppliments_banner-min.jpg',
                 'created_at' => now(),
             ],
             [
                 'title' => 'Laser & Light Treatments',
+                'image' => 'backend/images/suppliments_banner-min.jpg',
                 'created_at' => now(),
             ],
             [
                 'title' => 'Skin Rejuvenation',
+                'image' => 'backend/images/suppliments_banner-min.jpg',
                 'created_at' => now(),
             ],
             [
                 'title' => 'Wellness & PRP',
+                'image' => 'backend/images/suppliments_banner-min.jpg',
                 'created_at' => now(),
             ],
         ]);

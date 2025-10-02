@@ -11,5 +11,10 @@ enum SectionEnum: string
     case ABOUT_BEGINNING = 'about_beginning';
     case ABOUT_VISION = 'about_vision';
     case ABOUT_DOCTOR = 'about_doctor';
+    case HOME_POTENTIAL = 'home_potential';
+
+    case HOME_NAVIGATE = 'home_navigate';
+    case HOME_WHY_CHOOSE = 'home_why_choose';
+    case HOME_STUFF = 'home_stuff';
 
 }
