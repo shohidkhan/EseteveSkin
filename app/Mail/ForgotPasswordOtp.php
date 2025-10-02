@@ -3,7 +3,6 @@
 namespace App\Mail;
 
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
@@ -16,7 +15,10 @@ class ForgotPasswordOtp extends Mailable
     /**
      * Create a new message instance.
      */
-    public $user, $code;
+    public $user;
+
+    public $code;
+
     public function __construct($user, $code)
     {
         $this->user = $user;

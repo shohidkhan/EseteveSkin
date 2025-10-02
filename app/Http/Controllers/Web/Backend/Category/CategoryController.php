@@ -12,15 +12,16 @@ class CategoryController extends Controller
     /**
      * Display a listing of the resource.
      */
-     public function index(Request $request){
+    public function index(Request $request)
+    {
 
         // dd('ok');
-        $data =Category::all();
+        $data = Category::all();
 
         // return $data;
         if ($request->ajax()) {
 
-           $data = Category::all( );
+            $data = Category::all();
 
             return DataTables::of($data)
                 ->addIndexColumn()
@@ -39,7 +40,7 @@ class CategoryController extends Controller
                                 <a href="'.route('admin.category.edit', ['category' => $data->id]).'" class="text-white btn btn-primary" title="Edit">
                                     <i class="bi bi-pencil"></i>
                                 </a>
-                                <a href="#" onclick="showDeleteConfirm(' . $data->id . ')" type="button" class="text-white btn btn-danger" title="Delete">
+                                <a href="#" onclick="showDeleteConfirm('.$data->id.')" type="button" class="text-white btn btn-danger" title="Delete">
                                     <i class="bi bi-trash"></i>
                                 </a>
                             </div>';
@@ -54,7 +55,8 @@ class CategoryController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create(){
+    public function create()
+    {
         return view('backend.layouts.category.create');
     }
 
@@ -88,6 +90,7 @@ class CategoryController extends Controller
     public function edit(string $id)
     {
         $data = Category::findOrFail($id);
+
         return view('backend.layouts.category.edit', compact('data'));
     }
 
@@ -103,6 +106,7 @@ class CategoryController extends Controller
         $category = Category::findOrFail($id);
         $category->name = $request->input('name');
         $category->save();
+
         return redirect()->route('admin.category.index')->with('t-success', 'Category updated successfully.');
     }
 
@@ -116,12 +120,12 @@ class CategoryController extends Controller
 
         return response()->json([
             't-success' => true,
-            'message'   => 'Deleted successfully.',
+            'message' => 'Deleted successfully.',
         ]);
     }
 
-
-    public function change_status(int $id) {
+    public function change_status(int $id)
+    {
         $data = Category::findOrFail($id);
         if ($data->status == 'inactive') {
             $data->status = 'active';
@@ -130,7 +134,7 @@ class CategoryController extends Controller
             return response()->json([
                 'success' => true,
                 'message' => 'Published Successfully.',
-                'data'    => $data,
+                'data' => $data,
             ]);
         } else {
             $data->status = 'inactive';
@@ -139,7 +143,7 @@ class CategoryController extends Controller
             return response()->json([
                 'success' => false,
                 'message' => 'Unpublished Successfully.',
-                'data'    => $data,
+                'data' => $data,
             ]);
         }
     }

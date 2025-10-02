@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\SystemSetting;
-use Illuminate\Http\Request;
 use App\Traits\ApiResponse;
 
 class SitesettingController extends Controller
@@ -14,9 +13,10 @@ class SitesettingController extends Controller
     /**
      * Fetch Site Settings
      *
-     * @return \Illuminate\Http\JsonResponse  JSON response with success or error.
+     * @return \Illuminate\Http\JsonResponse JSON response with success or error.
      */
-    public function siteSettings() {
+    public function siteSettings()
+    {
 
         $data = SystemSetting::where('id', 1)->first();
 

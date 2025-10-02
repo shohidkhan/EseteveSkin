@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\DynamicPage;
-use Illuminate\Http\Request;
 use App\Traits\ApiResponse;
 
 class DynamicPageController extends Controller
@@ -14,9 +13,10 @@ class DynamicPageController extends Controller
     /**
      * Fetch All Dynamic Pages
      *
-     * @return \Illuminate\Http\JsonResponse  JSON response with success or error.
-    */
-    public function dynamicPages() {
+     * @return \Illuminate\Http\JsonResponse JSON response with success or error.
+     */
+    public function dynamicPages()
+    {
 
         $data = DynamicPage::where('status', 'active')->latest()->get();
 
@@ -27,13 +27,13 @@ class DynamicPageController extends Controller
         return $this->success($data, 'Dynamic Page fetch Successful!', 200);
     }
 
-
     /**
      * Fetch Single Dynamic Page
      *
-     * @return \Illuminate\Http\JsonResponse  JSON response with success or error.
-    */
-    public function single(string $slug) {
+     * @return \Illuminate\Http\JsonResponse JSON response with success or error.
+     */
+    public function single(string $slug)
+    {
         $data = DynamicPage::where('page_slug', $slug)->first();
 
         if ($data == null) {

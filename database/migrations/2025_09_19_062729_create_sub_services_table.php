@@ -15,8 +15,8 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('service_id');
             $table->foreign('service_id')->references('id')->on('services')
-                    ->cascadeOnDelete()
-                    ->cascadeOnUpdate();
+                ->cascadeOnDelete()
+                ->cascadeOnUpdate();
             $table->string('name');
             $table->string('banner_image')->nullable();
             $table->text('banner_text')->nullable();

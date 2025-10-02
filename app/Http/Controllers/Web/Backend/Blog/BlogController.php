@@ -10,33 +10,36 @@ use Yajra\DataTables\DataTables;
 
 class BlogController extends Controller
 {
-     /**
+    /**
      * Display a listing of the resource.
      */
-    public function index(Request $request){
-        $data =Blog::all();
+    public function index(Request $request)
+    {
+        $data = Blog::all();
 
         // return $data;
         if ($request->ajax()) {
 
-           $data = Blog::with('category')->get();
+            $data = Blog::with('category')->get();
 
             return DataTables::of($data)
                 ->addIndexColumn()
-                 ->addColumn('image', function ($data) {
+                ->addColumn('image', function ($data) {
                     return '<img src="'.asset($data->image).'" class="img-fluid object-fit-cover" style="width: 70px; " alt="blog Image">';
                 })
                 ->addColumn('long_description', function ($data) {
-                    $page_content       = $data->long_description;
-                    $short_page_content = strlen($page_content) > 60 ? substr($page_content, 0, 60) . '...' : $page_content;
-                    return '<p>' . $short_page_content . '</p>';
+                    $page_content = $data->long_description;
+                    $short_page_content = strlen($page_content) > 60 ? substr($page_content, 0, 60).'...' : $page_content;
+
+                    return '<p>'.$short_page_content.'</p>';
                 })
                 ->addColumn('short_description', function ($data) {
-                    $page_content       = $data->short_description;
-                    $short_page_content = strlen($page_content) > 60 ? substr($page_content, 0, 60) . '...' : $page_content;
-                    return '<p>' . $short_page_content . '</p>';
+                    $page_content = $data->short_description;
+                    $short_page_content = strlen($page_content) > 60 ? substr($page_content, 0, 60).'...' : $page_content;
+
+                    return '<p>'.$short_page_content.'</p>';
                 })
-                ->addColumn('category_id',function($data){
+                ->addColumn('category_id', function ($data) {
                     return $data->category ? $data->category->name : '';
                 })
                 ->addColumn('status', function ($data) {
@@ -54,12 +57,12 @@ class BlogController extends Controller
                                 <a href="'.route('admin.blog.edit', ['blog' => $data->id]).'" class="text-white btn btn-primary" title="Edit">
                                     <i class="bi bi-pencil"></i>
                                 </a>
-                                <a href="#" onclick="showDeleteConfirm(' . $data->id . ')" type="button" class="text-white btn btn-danger" title="Delete">
+                                <a href="#" onclick="showDeleteConfirm('.$data->id.')" type="button" class="text-white btn btn-danger" title="Delete">
                                     <i class="bi bi-trash"></i>
                                 </a>
                             </div>';
                 })
-                ->rawColumns(['long_description', 'action', 'status','image','short_description'])
+                ->rawColumns(['long_description', 'action', 'status', 'image', 'short_description'])
                 ->make(true);
         }
 
@@ -69,8 +72,10 @@ class BlogController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create(){
+    public function create()
+    {
         $categories = Category::all();
+
         return view('backend.layouts.blog.create', compact('categories'));
     }
 
@@ -119,7 +124,8 @@ class BlogController extends Controller
     {
         $data = Blog::findOrFail($id);
         $categories = Category::all();
-        return view('backend.layouts.blog.edit', compact('data','categories'));
+
+        return view('backend.layouts.blog.edit', compact('data', 'categories'));
     }
 
     /**
@@ -127,7 +133,7 @@ class BlogController extends Controller
      */
     public function update(Request $request, string $id)
     {
-          $request->validate([
+        $request->validate([
             'title' => 'required|string|max:255',
             'short_description' => 'required|string',
             'long_description' => 'required|string',
@@ -137,10 +143,9 @@ class BlogController extends Controller
 
         $blog = Blog::findOrFail($id);
 
-
         $imageName = null;
 
-        if($request->hasFile('image')){
+        if ($request->hasFile('image')) {
             if ($blog->image) {
                 $previousImagePath = public_path($blog->image);
                 if (file_exists($previousImagePath)) {
@@ -149,7 +154,7 @@ class BlogController extends Controller
 
                 $imageName = uploadImage($request->file('image'), 'blogs');
             }
-        }else {
+        } else {
             $imageName = $blog->image; // Keep the old image if no new image is uploaded
         }
 
@@ -159,6 +164,7 @@ class BlogController extends Controller
         $blog->category_id = $request->input('category_id');
         $blog->image = $imageName; // Update the image path
         $blog->save();
+
         return redirect()->route('admin.blog.index')->with('t-success', 'Blog updated successfully.');
     }
 
@@ -175,17 +181,17 @@ class BlogController extends Controller
             }
         }
 
-         // Delete the blog
+        // Delete the blog
         $blog->delete();
 
         return response()->json([
             't-success' => true,
-            'message'   => 'Deleted successfully.',
+            'message' => 'Deleted successfully.',
         ]);
     }
 
-
-    public function change_status(int $id) {
+    public function change_status(int $id)
+    {
         $data = Blog::findOrFail($id);
         if ($data->status == 'inactive') {
             $data->status = 'active';
@@ -194,7 +200,7 @@ class BlogController extends Controller
             return response()->json([
                 'success' => true,
                 'message' => 'Published Successfully.',
-                'data'    => $data,
+                'data' => $data,
             ]);
         } else {
             $data->status = 'inactive';
@@ -203,7 +209,7 @@ class BlogController extends Controller
             return response()->json([
                 'success' => false,
                 'message' => 'Unpublished Successfully.',
-                'data'    => $data,
+                'data' => $data,
             ]);
         }
     }

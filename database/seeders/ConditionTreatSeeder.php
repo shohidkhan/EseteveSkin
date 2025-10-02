@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 use App\Models\ConditionTreat;
 use App\Models\SubConditionTreat;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class ConditionTreatSeeder extends Seeder
@@ -16,37 +15,37 @@ class ConditionTreatSeeder extends Seeder
     {
         ConditionTreat::insert([
             [
-                'condition_treat_name' =>'Skin Concerns',
+                'condition_treat_name' => 'Skin Concerns',
                 'condition_treat_description' => 'Your Guide to Radiant Skin & Timeless Beauty',
                 'created_at' => now(),
             ],
             [
-                'condition_treat_name' =>'Fat, Sculpting & Contouring',
+                'condition_treat_name' => 'Fat, Sculpting & Contouring',
                 'condition_treat_description' => 'Your Guide to Radiant Skin & Timeless Beauty',
                 'created_at' => now(),
             ],
             [
-                'condition_treat_name' =>'Hair & ScalpSkin Concerns',
+                'condition_treat_name' => 'Hair & ScalpSkin Concerns',
                 'condition_treat_description' => 'Your Guide to Radiant Skin & Timeless Beauty',
                 'created_at' => now(),
             ],
             [
-                'condition_treat_name' =>'Vascular & Pigment Issues',
+                'condition_treat_name' => 'Vascular & Pigment Issues',
                 'condition_treat_description' => 'Your Guide to Radiant Skin & Timeless Beauty',
                 'created_at' => now(),
             ],
             [
-                'condition_treat_name' =>'Unwanted Growths',
+                'condition_treat_name' => 'Unwanted Growths',
                 'condition_treat_description' => 'Your Guide to Radiant Skin & Timeless Beauty',
                 'created_at' => now(),
             ],
             [
-                'condition_treat_name' =>'Wellness & Hormonal',
+                'condition_treat_name' => 'Wellness & Hormonal',
                 'condition_treat_description' => 'Your Guide to Radiant Skin & Timeless Beauty',
                 'created_at' => now(),
             ],
             [
-                'condition_treat_name' =>'Laser-Specific',
+                'condition_treat_name' => 'Laser-Specific',
                 'condition_treat_description' => 'Your Guide to Radiant Skin & Timeless Beauty',
                 'created_at' => now(),
             ],
@@ -83,8 +82,8 @@ class ConditionTreatSeeder extends Seeder
                 'is_hormone_replacement_therapy' => false,
                 'is_iv_drip_therapy' => false,
                 'is_skin_tag_removal' => false,
-                 'is_semaglutide'=> false,
-                 'is_alma_duo' => false,
+                'is_semaglutide' => false,
+                'is_alma_duo' => false,
                 'created_at' => now(),
             ],
 
@@ -116,8 +115,8 @@ class ConditionTreatSeeder extends Seeder
                 'is_hormone_replacement_therapy' => false,
                 'is_iv_drip_therapy' => false,
                 'is_skin_tag_removal' => false,
-                 'is_semaglutide'=> false,
-                 'is_alma_duo' => false,
+                'is_semaglutide' => false,
+                'is_alma_duo' => false,
                 'created_at' => now(),
             ],
             [
@@ -149,7 +148,7 @@ class ConditionTreatSeeder extends Seeder
                 'is_iv_drip_therapy' => false,
                 'is_skin_tag_removal' => false,
                 'is_alma_duo' => false,
-                 'is_semaglutide'=> false,
+                'is_semaglutide' => false,
                 'created_at' => now(),
             ],
             [
@@ -181,7 +180,7 @@ class ConditionTreatSeeder extends Seeder
                 'is_iv_drip_therapy' => false,
                 'is_skin_tag_removal' => false,
                 'is_alma_duo' => false,
-                 'is_semaglutide'=> false,
+                'is_semaglutide' => false,
                 'created_at' => now(),
             ],
             [
@@ -213,7 +212,7 @@ class ConditionTreatSeeder extends Seeder
                 'is_iv_drip_therapy' => false,
                 'is_skin_tag_removal' => false,
                 'is_alma_duo' => false,
-                 'is_semaglutide'=> false,
+                'is_semaglutide' => false,
                 'created_at' => now(),
             ],
             [
@@ -245,7 +244,7 @@ class ConditionTreatSeeder extends Seeder
                 'is_iv_drip_therapy' => false,
                 'is_skin_tag_removal' => false,
                 'is_alma_duo' => false,
-                 'is_semaglutide'=> false,
+                'is_semaglutide' => false,
                 'created_at' => now(),
             ],
             [
@@ -277,7 +276,7 @@ class ConditionTreatSeeder extends Seeder
                 'is_iv_drip_therapy' => false,
                 'is_skin_tag_removal' => false,
                 'is_alma_duo' => false,
-                 'is_semaglutide'=> false,
+                'is_semaglutide' => false,
                 'created_at' => now(),
             ],
             [
@@ -309,7 +308,7 @@ class ConditionTreatSeeder extends Seeder
                 'is_iv_drip_therapy' => true,
                 'is_skin_tag_removal' => false,
                 'is_alma_duo' => false,
-                 'is_semaglutide'=> false,
+                'is_semaglutide' => false,
                 'created_at' => now(),
             ],
             [
@@ -341,7 +340,7 @@ class ConditionTreatSeeder extends Seeder
                 'is_iv_drip_therapy' => false,
                 'is_skin_tag_removal' => false,
                 'is_alma_duo' => false,
-                 'is_semaglutide'=> false,
+                'is_semaglutide' => false,
                 'created_at' => now(),
             ],
             [
@@ -373,7 +372,7 @@ class ConditionTreatSeeder extends Seeder
                 'is_iv_drip_therapy' => false,
                 'is_skin_tag_removal' => false,
                 'is_alma_duo' => false,
-                 'is_semaglutide'=> false,
+                'is_semaglutide' => false,
                 'created_at' => now(),
             ],
             [
@@ -405,7 +404,7 @@ class ConditionTreatSeeder extends Seeder
                 'is_iv_drip_therapy' => false,
                 'is_skin_tag_removal' => false,
                 'is_alma_duo' => false,
-                 'is_semaglutide'=> false,
+                'is_semaglutide' => false,
                 'created_at' => now(),
             ],
             [
@@ -437,7 +436,7 @@ class ConditionTreatSeeder extends Seeder
                 'is_iv_drip_therapy' => false,
                 'is_skin_tag_removal' => false,
                 'is_alma_duo' => false,
-                 'is_semaglutide'=> false,
+                'is_semaglutide' => false,
                 'created_at' => now(),
             ],
             [
@@ -469,7 +468,7 @@ class ConditionTreatSeeder extends Seeder
                 'is_iv_drip_therapy' => false,
                 'is_skin_tag_removal' => false,
                 'is_alma_duo' => false,
-                 'is_semaglutide'=> false,
+                'is_semaglutide' => false,
                 'created_at' => now(),
             ],
             [
@@ -501,7 +500,7 @@ class ConditionTreatSeeder extends Seeder
                 'is_iv_drip_therapy' => false,
                 'is_skin_tag_removal' => true,
                 'is_alma_duo' => false,
-                 'is_semaglutide'=> false,
+                'is_semaglutide' => false,
                 'created_at' => now(),
             ],
             [
@@ -533,7 +532,7 @@ class ConditionTreatSeeder extends Seeder
                 'is_iv_drip_therapy' => false,
                 'is_skin_tag_removal' => false,
                 'is_alma_duo' => false,
-                 'is_semaglutide'=> false,
+                'is_semaglutide' => false,
                 'created_at' => now(),
             ],
             [
@@ -565,7 +564,7 @@ class ConditionTreatSeeder extends Seeder
                 'is_iv_drip_therapy' => false,
                 'is_skin_tag_removal' => false,
                 'is_alma_duo' => false,
-                 'is_semaglutide'=> false,
+                'is_semaglutide' => false,
                 'created_at' => now(),
             ],
             [
@@ -597,7 +596,7 @@ class ConditionTreatSeeder extends Seeder
                 'is_iv_drip_therapy' => false,
                 'is_skin_tag_removal' => false,
                 'is_alma_duo' => false,
-                 'is_semaglutide'=> false,
+                'is_semaglutide' => false,
                 'created_at' => now(),
             ],
             [
@@ -629,7 +628,7 @@ class ConditionTreatSeeder extends Seeder
                 'is_iv_drip_therapy' => false,
                 'is_skin_tag_removal' => false,
                 'is_alma_duo' => false,
-                 'is_semaglutide'=> false,
+                'is_semaglutide' => false,
                 'created_at' => now(),
             ],
             [
@@ -661,7 +660,7 @@ class ConditionTreatSeeder extends Seeder
                 'is_iv_drip_therapy' => false,
                 'is_skin_tag_removal' => false,
                 'is_alma_duo' => false,
-                 'is_semaglutide'=> false,
+                'is_semaglutide' => false,
                 'created_at' => now(),
             ],
             [
@@ -693,7 +692,7 @@ class ConditionTreatSeeder extends Seeder
                 'is_iv_drip_therapy' => false,
                 'is_skin_tag_removal' => false,
                 'is_alma_duo' => false,
-                 'is_semaglutide'=> false,
+                'is_semaglutide' => false,
                 'created_at' => now(),
             ],
             [
@@ -724,7 +723,7 @@ class ConditionTreatSeeder extends Seeder
                 'is_hormone_replacement_therapy' => false,
                 'is_iv_drip_therapy' => false,
                 'is_skin_tag_removal' => false,
-                 'is_semaglutide'=> false,
+                'is_semaglutide' => false,
                 'is_alma_duo' => false,
                 'created_at' => now(),
             ],
@@ -757,7 +756,7 @@ class ConditionTreatSeeder extends Seeder
                 'is_iv_drip_therapy' => false,
                 'is_skin_tag_removal' => true,
                 'is_alma_duo' => false,
-                 'is_semaglutide'=> false,
+                'is_semaglutide' => false,
                 'created_at' => now(),
             ],
             [
@@ -789,7 +788,7 @@ class ConditionTreatSeeder extends Seeder
                 'is_iv_drip_therapy' => false,
                 'is_skin_tag_removal' => true,
                 'is_alma_duo' => false,
-                 'is_semaglutide'=> false,
+                'is_semaglutide' => false,
                 'created_at' => now(),
             ],
             [
@@ -821,7 +820,7 @@ class ConditionTreatSeeder extends Seeder
                 'is_iv_drip_therapy' => false,
                 'is_skin_tag_removal' => false,
                 'is_alma_duo' => false,
-                 'is_semaglutide'=> false,
+                'is_semaglutide' => false,
                 'created_at' => now(),
             ],
             [
@@ -853,7 +852,7 @@ class ConditionTreatSeeder extends Seeder
                 'is_iv_drip_therapy' => false,
                 'is_skin_tag_removal' => false,
                 'is_alma_duo' => false,
-                 'is_semaglutide'=> false,
+                'is_semaglutide' => false,
                 'created_at' => now(),
             ],
             [
@@ -885,7 +884,7 @@ class ConditionTreatSeeder extends Seeder
                 'is_iv_drip_therapy' => false,
                 'is_skin_tag_removal' => false,
                 'is_alma_duo' => false,
-                 'is_semaglutide'=> false,
+                'is_semaglutide' => false,
                 'created_at' => now(),
             ],
             [
@@ -917,7 +916,7 @@ class ConditionTreatSeeder extends Seeder
                 'is_iv_drip_therapy' => false,
                 'is_skin_tag_removal' => false,
                 'is_alma_duo' => false,
-                 'is_semaglutide'=> false,
+                'is_semaglutide' => false,
                 'created_at' => now(),
             ],
             [
@@ -949,7 +948,7 @@ class ConditionTreatSeeder extends Seeder
                 'is_iv_drip_therapy' => true,
                 'is_skin_tag_removal' => false,
                 'is_alma_duo' => false,
-                 'is_semaglutide'=> false,
+                'is_semaglutide' => false,
                 'created_at' => now(),
             ],
             [
@@ -981,7 +980,7 @@ class ConditionTreatSeeder extends Seeder
                 'is_iv_drip_therapy' => false,
                 'is_skin_tag_removal' => false,
                 'is_alma_duo' => false,
-                 'is_semaglutide'=> false,
+                'is_semaglutide' => false,
                 'created_at' => now(),
             ],
             [
@@ -1013,7 +1012,7 @@ class ConditionTreatSeeder extends Seeder
                 'is_iv_drip_therapy' => false,
                 'is_skin_tag_removal' => false,
                 'is_alma_duo' => false,
-                 'is_semaglutide'=> false,
+                'is_semaglutide' => false,
                 'created_at' => now(),
             ],
             [
@@ -1045,7 +1044,7 @@ class ConditionTreatSeeder extends Seeder
                 'is_iv_drip_therapy' => false,
                 'is_skin_tag_removal' => false,
                 'is_alma_duo' => true,
-                 'is_semaglutide'=> false,
+                'is_semaglutide' => false,
                 'created_at' => now(),
             ],
             [
@@ -1077,7 +1076,7 @@ class ConditionTreatSeeder extends Seeder
                 'is_iv_drip_therapy' => false,
                 'is_skin_tag_removal' => false,
                 'is_alma_duo' => true,
-                 'is_semaglutide'=> false,
+                'is_semaglutide' => false,
                 'created_at' => now(),
             ],
             [
@@ -1109,7 +1108,7 @@ class ConditionTreatSeeder extends Seeder
                 'is_iv_drip_therapy' => false,
                 'is_skin_tag_removal' => false,
                 'is_alma_duo' => true,
-                'is_semaglutide'=> false,
+                'is_semaglutide' => false,
                 'created_at' => now(),
             ],
             [
@@ -1141,7 +1140,7 @@ class ConditionTreatSeeder extends Seeder
                 'is_iv_drip_therapy' => false,
                 'is_skin_tag_removal' => false,
                 'is_alma_duo' => false,
-                'is_semaglutide'=> true,
+                'is_semaglutide' => true,
                 'created_at' => now(),
             ],
             [
@@ -1169,11 +1168,11 @@ class ConditionTreatSeeder extends Seeder
                 'is_laser_hair_removal' => false,
                 'is_laser_tattoo_removal' => false,
                 'is_nail_fungus_laser_treatment' => false,
-                'is_hormone_replacement_therapy' =>false,
+                'is_hormone_replacement_therapy' => false,
                 'is_iv_drip_therapy' => false,
                 'is_skin_tag_removal' => false,
                 'is_alma_duo' => false,
-                'is_semaglutide'=> true,
+                'is_semaglutide' => true,
                 'created_at' => now(),
             ],
         ]);

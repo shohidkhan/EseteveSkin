@@ -6,10 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class AfterBeforeGallery extends Model
 {
-    protected $guarded=[];
+    protected $guarded = [];
 
     public function category()
     {
-        return $this->belongsTo(AfterBeforeCategory::class,'after_before_category_id');
+        return $this->belongsTo(AfterBeforeCategory::class, 'after_before_category_id');
     }
 }

@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 use App\Models\AfterBeforeCategory;
 use App\Models\AfterBeforeGallery;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class AfterBeforeSeeder extends Seeder
@@ -64,9 +63,6 @@ class AfterBeforeSeeder extends Seeder
                 'created_at' => now(),
             ],
         ]);
-
-
-
 
         AfterBeforeGallery::insert([
             [

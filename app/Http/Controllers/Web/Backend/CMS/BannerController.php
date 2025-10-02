@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Web\Backend\CMS;
 
-use App\Enum\PageEnum;
 use App\Enum\SectionEnum;
 use App\Http\Controllers\Controller;
 use App\Models\CMS;
@@ -14,7 +13,8 @@ class BannerController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(Request $request){
+    public function index(Request $request)
+    {
 
         // dd('ok');
         $data = CMS::where('section_name', SectionEnum::BANNER)
@@ -23,8 +23,8 @@ class BannerController extends Controller
         // return $data;
         if ($request->ajax()) {
 
-           $data = CMS::where('section_name', SectionEnum::BANNER)
-            ->get();
+            $data = CMS::where('section_name', SectionEnum::BANNER)
+                ->get();
 
             return DataTables::of($data)
                 ->addIndexColumn()
@@ -55,7 +55,7 @@ class BannerController extends Controller
 
                             </div>';
                 })
-                ->rawColumns(['description', 'action', 'status','background_image'])
+                ->rawColumns(['description', 'action', 'status', 'background_image'])
                 ->make(true);
         }
 
@@ -91,7 +91,7 @@ class BannerController extends Controller
      */
     public function edit(string $id)
     {
-         $data = CMS::findOrFail($id);
+        $data = CMS::findOrFail($id);
 
         return view('backend.layouts.cms.banner.edit', compact('data'));
     }
@@ -113,18 +113,18 @@ class BannerController extends Controller
 
         if ($request->hasFile('background_image')) {
 
-                if ($data->background_image) {
-                    $previousImagePath = public_path($data->background_image);
-                    if (file_exists($previousImagePath)) {
-                        unlink($previousImagePath);
-                    }
+            if ($data->background_image) {
+                $previousImagePath = public_path($data->background_image);
+                if (file_exists($previousImagePath)) {
+                    unlink($previousImagePath);
                 }
-
-                $image = $request->file('background_image');
-                $imageName = uploadImage($image, 'banner');
-            } else {
-                $imageName = $data->background_image;
             }
+
+            $image = $request->file('background_image');
+            $imageName = uploadImage($image, 'banner');
+        } else {
+            $imageName = $data->background_image;
+        }
 
         $data->background_image = $imageName;
         $data->save();
@@ -138,7 +138,7 @@ class BannerController extends Controller
     public function destroy(string $id)
     {
         $data = CMS::findOrFail($id);
-         if ($data->background_image) {
+        if ($data->background_image) {
             $previousImagePath = public_path($data->background_image);
             if (file_exists($previousImagePath)) {
                 unlink($previousImagePath);
@@ -146,6 +146,7 @@ class BannerController extends Controller
         }
 
         $data->delete();
+
         return back()->with('t-success', 'Banner deleted successfully.');
     }
 

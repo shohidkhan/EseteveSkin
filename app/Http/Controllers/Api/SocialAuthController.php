@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers\Api;
 
-use Exception;
+use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Traits\ApiResponse;
-use Illuminate\Support\Str;
+use Exception;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Tymon\JWTAuth\Facades\JWTAuth;
-use App\Http\Controllers\Controller;
 
 class SocialAuthController extends Controller
 {
@@ -37,22 +37,22 @@ class SocialAuthController extends Controller
                 $avatarContents = file_get_contents($request->avatar);
 
                 // Generate a unique image name
-                $imageName = Str::slug(time()) . '.jpg'; // Using current timestamp for unique naming
+                $imageName = Str::slug(time()).'.jpg'; // Using current timestamp for unique naming
 
                 // Define the path to store the image
                 $folder = 'avatars';
-                $path = public_path('uploads/' . $folder);
+                $path = public_path('uploads/'.$folder);
 
                 // Create the directory if it does not exist
-                if (!file_exists($path)) {
+                if (! file_exists($path)) {
                     mkdir($path, 0755, true);
                 }
 
                 // Save the image to the specified path
-                file_put_contents($path . '/' . $imageName, $avatarContents);
+                file_put_contents($path.'/'.$imageName, $avatarContents);
 
                 // Store the relative path to the image in the database
-                $avatarPath = 'uploads/' . $folder . '/' . $imageName;
+                $avatarPath = 'uploads/'.$folder.'/'.$imageName;
 
             } catch (Exception $e) {
                 // Handle any errors during image download
@@ -60,21 +60,21 @@ class SocialAuthController extends Controller
             }
         }
 
-        if (!$user) {
+        if (! $user) {
             // If user does not exist, create a new user including the avatar
             $user = User::create([
-                'name'           => $request->username,
-                'email'          => $request->email,
-                'avatar'         => $avatarPath, // Save avatar URL
-                'provider'       => $request->provider,
-                'password'       => bcrypt(Str::random(16)), // Generate a random password
+                'name' => $request->username,
+                'email' => $request->email,
+                'avatar' => $avatarPath, // Save avatar URL
+                'provider' => $request->provider,
+                'password' => bcrypt(Str::random(16)), // Generate a random password
                 'agree_to_terms' => false,
             ]);
         } else {
             // Update user information if necessary (e.g., name, avatar)
             $user->update([
-                'name'   => $request->username,
-                'avatar' =>  $avatarPath ? $avatarPath : $user->avatar, // Update avatar URL if provided
+                'name' => $request->username,
+                'avatar' => $avatarPath ? $avatarPath : $user->avatar, // Update avatar URL if provided
             ]);
         }
 
@@ -83,13 +83,13 @@ class SocialAuthController extends Controller
 
         // Prepare response data
         $responseData = [
-            'id'       => $user->id,
-            'name'     => $user->name,
-            'email'    => $user->email,
-            'avatar'   => $user->avatar,
+            'id' => $user->id,
+            'name' => $user->name,
+            'email' => $user->email,
+            'avatar' => $user->avatar,
             'provider' => $user->provider,
             'agree_to_terms' => $user->agree_to_terms,
-            'token'    => $token,
+            'token' => $token,
         ];
 
         return $this->success($responseData, 'User authenticated successfully', 200);

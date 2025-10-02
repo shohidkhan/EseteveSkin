@@ -1,5 +1,5 @@
 @extends('backend.app')
-@section('title', 'Blogs')
+@section('title', 'Testimonials')
 @section('content')
     <!--begin::Toolbar-->
     <div class="toolbar" id="kt_toolbar">
@@ -18,7 +18,7 @@
                         <a href="{{ route('admin.dashboard') }}" class="text-muted text-hover-primary"> Home </a>
                     </li>
 
-                    <li class="breadcrumb-item text-muted"> Blogs </li>
+                    <li class="breadcrumb-item text-muted"> Testimonials </li>
 
                 </ul>
                 <!--end::Breadcrumb-->
@@ -34,18 +34,17 @@
                 <div class="col-12">
                     <div class="bg-white p-5">
                         <div class="d-flex justify-content-start mb-5">
-                            <a href="{{ route('admin.blog.create') }}" class="btn btn-primary">Add Blog</a>
+                            <a href="{{ route('admin.testimonial.create') }}" class="btn btn-primary">Add Testimonial</a>
                         </div>
                         <div class="table-wrapper table-responsive mt-5">
                             <table id="data-table" class="table table-bordered mt-5">
                                 <thead>
                                     <tr>
                                         <th>#</th>
-                                        <th>Title</th>
-                                        <th>blog</th>
+                                        <th>Name</th>
+                                        <th>Designation</th>
+                                        <th>Testimonial</th>
                                         <th>Image</th>
-                                        <th>Short Description</th>
-                                        <th>Long Description</th>
                                         <th>Status</th>
                                         <th class="text-center">Actions</th>
                                     </tr>
@@ -96,7 +95,7 @@
                         pagingType: "full_numbers",
                         dom: "<'row justify-content-between table-topbar'<'col-md-2 col-sm-4 px-0'l><'col-md-2 col-sm-4 px-0'f>>tipr",
                         ajax: {
-                            url: "{{ route('admin.blog.index') }}",
+                            url: "{{ route('admin.testimonial.index') }}",
                             type: "get",
                         },
 
@@ -107,41 +106,34 @@
                                 searchable: false
                             },
                             {
-                                data: 'title',
-                                name: 'title',
+                                data: 'name',
+                                name: 'name',
                                 orderable: true,
                                 searchable: true
                             },
                             {
-                                data: 'category_id',
-                                name: 'category_id',
+                                data: 'designation',
+                                name: 'designation',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'testimonial',
+                                name: 'testimonial',
                                 orderable: true,
                                 searchable: true
                             },
                             {
                                 data: 'image',
                                 name: 'image',
-                                orderable: true,
-                                searchable: true
+                                orderable: false,
+                                searchable: false
                             },
-                            {
-                                data: 'short_description',
-                                name: 'short_description',
-                                orderable: true,
-                                searchable: true
-                            },
-                            {
-                                data: 'long_description',
-                                name: 'long_description',
-                                orderable: true,
-                                searchable: true
-                            },
-
                             {
                                 data: 'status',
                                 name: 'status',
-                                orderable: true,
-                                searchable: true
+                                orderable: false,
+                                searchable: false
                             },
                             {
                                 data: 'action',
@@ -179,7 +171,7 @@
 
             // Status Change
             function statusChange(id) {
-                let url = '{{ route('admin.blog.status_change', ':id') }}';
+                let url = '{{ route('admin.testimonial.status_change', ':id') }}';
                 $.ajax({
                     type: "POST",
                     url: url.replace(':id', id),
@@ -222,7 +214,7 @@
 
             // Delete Button
             function deleteItem(id) {
-                let url = '{{ route('admin.blog.destroy', ':id') }}';
+                let url = '{{ route('admin.testimonial.destroy', ':id') }}';
                 let csrfToken = '{{ csrf_token() }}';
                 $.ajax({
                     type: "DELETE",

@@ -12,6 +12,7 @@ class SubServiceTestimonial extends Model
         'service_name',
         'testimonial',
     ];
+
     public function subService()
     {
         return $this->belongsTo(SubService::class, 'sub_service_id');

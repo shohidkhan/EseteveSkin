@@ -15,8 +15,8 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('sub_service_id');
             $table->foreign('sub_service_id')->references('id')->on('sub_services')
-                    ->cascadeOnDelete()
-                    ->cascadeOnUpdate();
+                ->cascadeOnDelete()
+                ->cascadeOnUpdate();
             $table->string('benefit_title')->nullable();
             $table->string('benefit_sub_title')->nullable();
             $table->text('benefit_description')->nullable();

@@ -12,8 +12,6 @@ class SubServiceResult extends Model
         'result_description',
     ];
 
-
-
     public function subService()
     {
         return $this->belongsTo(SubService::class, 'sub_service_id');

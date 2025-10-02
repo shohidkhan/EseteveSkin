@@ -2,20 +2,21 @@
 
 namespace App\Http\Controllers\Web\Backend\ConditionTreat;
 
-use Illuminate\Http\Request;
-use App\Models\ConditionTreat;
-use Yajra\DataTables\DataTables;
-use App\Models\SubConditionTreat;
 use App\Http\Controllers\Controller;
+use App\Models\ConditionTreat;
+use App\Models\SubConditionTreat;
+use Illuminate\Http\Request;
+use Yajra\DataTables\DataTables;
 
 class ConditionTreatConfigController extends Controller
 {
-    public function index(Request $request){
-         $data =ConditionTreat::all();
+    public function index(Request $request)
+    {
+        $data = ConditionTreat::all();
 
-         if ($request->ajax()) {
+        if ($request->ajax()) {
 
-             $data = ConditionTreat::all();
+            $data = ConditionTreat::all();
             //  return $data;
 
             return DataTables::of($data)
@@ -26,7 +27,7 @@ class ConditionTreatConfigController extends Controller
                                 <a href="'.route('admin.condition-treat-config.edit', ['id' => $data->id]).'" class="text-white btn btn-primary" title="Edit">
                                     <i class="bi bi-pencil"></i>
                                 </a>
-                                <a href="#" onclick="showDeleteConfirm(' . $data->id . ')" type="button" class="text-white btn btn-danger" title="Delete">
+                                <a href="#" onclick="showDeleteConfirm('.$data->id.')" type="button" class="text-white btn btn-danger" title="Delete">
                                     <i class="bi bi-trash"></i>
                                 </a>
                             </div>';
@@ -38,21 +39,25 @@ class ConditionTreatConfigController extends Controller
         return view('backend.layouts.condition_treat_config.index', compact('data'));
     }
 
-
-    public function edit($id){
+    public function edit($id)
+    {
         $data = ConditionTreat::find($id);
+
         return view('backend.layouts.condition_treat_config.edit', compact('data'));
     }
 
-    public function show($id){
+    public function show($id)
+    {
         $subConditionTreat = SubConditionTreat::find($id);
+
         return $subConditionTreat;
     }
 
-    public function update(Request $request,$id){
+    public function update(Request $request, $id)
+    {
         $request->validate([
             'sub_condition_treat_id' => 'required|exists:sub_condition_treats,id',
-            'title' =>  'required|string|max:255',
+            'title' => 'required|string|max:255',
             'banner_text' => 'required|string',
             'description' => 'required|string',
             'banner_image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
@@ -83,20 +88,20 @@ class ConditionTreatConfigController extends Controller
 
         $imageName = null;
 
-        if($request->hasFile('banner_image')){
+        if ($request->hasFile('banner_image')) {
             if ($subConditionTreat->banner_image) {
                 $previousImagePath = public_path($subConditionTreat->banner_image);
                 if (file_exists($previousImagePath)) {
                     unlink($previousImagePath);
                 }
                 $imageName = uploadImage($request->file('banner_image'), 'conditiontreat');
-            }else{
+            } else {
                 $imageName = uploadImage($request->file('banner_image'), 'conditiontreat');
             }
-        }else {
-            if($subConditionTreat->banner_image){
+        } else {
+            if ($subConditionTreat->banner_image) {
                 $imageName = $subConditionTreat->banner_image;
-            }else{
+            } else {
                 $imageName = null;
             }
         }
@@ -127,6 +132,6 @@ class ConditionTreatConfigController extends Controller
             'is_hormone_replacement_therapy' => $request->is_hormone_replacement_therapy ?? 0,
         ]);
 
-        return redirect()->back()->with('t-success','Condition Treat Updated Successfully');
+        return redirect()->back()->with('t-success', 'Condition Treat Updated Successfully');
     }
 }

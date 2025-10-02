@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Faq;
-use Illuminate\Http\Request;
 use App\Traits\ApiResponse;
 
 class FaqController extends Controller
@@ -14,7 +13,7 @@ class FaqController extends Controller
     /**
      * Fetch FAQs
      *
-     * @return \Illuminate\Http\JsonResponse  JSON response with success or error.
+     * @return \Illuminate\Http\JsonResponse JSON response with success or error.
      */
     public function FaqAll()
     {

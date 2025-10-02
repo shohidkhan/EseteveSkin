@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Web\Frontend;
 
 use App\Http\Controllers\Controller;
+use App\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Artisan;
-use App\Traits\ApiResponse;
 
 class ResetController extends Controller
 {
@@ -13,10 +13,9 @@ class ResetController extends Controller
 
     /**
      * Reset Database and Optimize Clear
-     *
-     * @return JsonResponse
      */
-    public function RunMigrations(): JsonResponse {
+    public function RunMigrations(): JsonResponse
+    {
         Artisan::call('migrate:fresh --seed');
         Artisan::call('optimize:clear');
 
@@ -25,15 +24,14 @@ class ResetController extends Controller
 
     /**
      * Run Composer Update
-     *
-     * @return JsonResponse
      */
-    public function composer(): JsonResponse {
+    public function composer(): JsonResponse
+    {
         // Execute the composer update command
         $output = [];
         $resultCode = 0;
 
-        $composerCommand = 'cd ' . base_path() . ' && composer update';
+        $composerCommand = 'cd '.base_path().' && composer update';
 
         // Run composer update command
         exec($composerCommand, $output, $resultCode);
@@ -47,10 +45,9 @@ class ResetController extends Controller
 
     /**
      * Reset Database and Optimize Clear
-     *
-     * @return JsonResponse
      */
-    public function migrate(): JsonResponse {
+    public function migrate(): JsonResponse
+    {
         Artisan::call('migrate');
         Artisan::call('optimize:clear');
 
@@ -59,10 +56,9 @@ class ResetController extends Controller
 
     /**
      * Create a storage link and clear the cache
-     *
-     * @return JsonResponse
      */
-    public function storage(): JsonResponse {
+    public function storage(): JsonResponse
+    {
 
         $linkPath = public_path('storage');
 
@@ -76,5 +72,4 @@ class ResetController extends Controller
         // Return a successful response
         return $this->success([], 'Storage Link Successful and Cache Cleared!', 200);
     }
-
 }

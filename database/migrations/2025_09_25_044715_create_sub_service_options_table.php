@@ -12,12 +12,12 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('sub_service_options', function (Blueprint $table) {
-       
+
             $table->id();
-             $table->unsignedBigInteger('sub_service_id');
+            $table->unsignedBigInteger('sub_service_id');
             $table->foreign('sub_service_id')->references('id')->on('sub_services')
-                    ->cascadeOnDelete()
-                    ->cascadeOnUpdate();
+                ->cascadeOnDelete()
+                ->cascadeOnUpdate();
             $table->string('option_name')->nullable();
             $table->text('option_description')->nullable();
             $table->timestamps();

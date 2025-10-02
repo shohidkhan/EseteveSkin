@@ -9,15 +9,16 @@ use Yajra\DataTables\DataTables;
 
 class AfterBeforeCategoryController extends Controller
 {
-    public function index(Request $request){
+    public function index(Request $request)
+    {
 
         // dd('ok');
-        $data =AfterBeforeCategory::all();
+        $data = AfterBeforeCategory::all();
 
         // return $data;
         if ($request->ajax()) {
 
-           $data = AfterBeforeCategory::all( );
+            $data = AfterBeforeCategory::all();
 
             return DataTables::of($data)
                 ->addIndexColumn()
@@ -36,25 +37,25 @@ class AfterBeforeCategoryController extends Controller
                                 <a href="'.route('admin.after-before-category.edit', ['id' => $data->id]).'" class="text-white btn btn-primary" title="Edit">
                                     <i class="bi bi-pencil"></i>
                                 </a>
-                                <a href="#" onclick="showDeleteConfirm(' . $data->id . ')" type="button" class="text-white btn btn-danger" title="Delete">
+                                <a href="#" onclick="showDeleteConfirm('.$data->id.')" type="button" class="text-white btn btn-danger" title="Delete">
                                     <i class="bi bi-trash"></i>
                                 </a>
                             </div>';
                 })
-                ->rawColumns([ 'action', 'status'])
+                ->rawColumns(['action', 'status'])
                 ->make(true);
         }
 
         return view('backend.layouts.after_before_category.index', compact('data'));
     }
 
-
-    public function create(){
+    public function create()
+    {
         return view('backend.layouts.after_before_category.create');
     }
 
-
-    public function store(Request $request){
+    public function store(Request $request)
+    {
         $request->validate([
             'category_name' => 'required|string|max:255',
         ]);
@@ -66,12 +67,15 @@ class AfterBeforeCategoryController extends Controller
         return redirect()->route('admin.after-before-category.index')->with('success', 'Category created successfully.');
     }
 
-    public function edit($id){
+    public function edit($id)
+    {
         $data = AfterBeforeCategory::find($id);
+
         return view('backend.layouts.after_before_category.edit', compact('data'));
     }
 
-    public function update(Request $request, $id){
+    public function update(Request $request, $id)
+    {
         $request->validate([
             'category_name' => 'required|string|max:255',
         ]);
@@ -80,15 +84,17 @@ class AfterBeforeCategoryController extends Controller
         $category->update([
             'category_name' => $request->category_name,
         ]);
+
         return redirect()->route('admin.after-before-category.index')->with('t-success', 'Category updated successfully.');
     }
 
-
-    public function destroy($id){
+    public function destroy($id)
+    {
         AfterBeforeCategory::findOrFail($id)->delete();
+
         return response()->json([
             't-success' => true,
-            'message'   => 'Deleted successfully.',
+            'message' => 'Deleted successfully.',
         ]);
     }
 }

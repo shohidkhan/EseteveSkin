@@ -19,6 +19,8 @@ return new class extends Migration
             $table->string('sub_title')->nullable();
             $table->string('image_url')->nullable();
             $table->string('background_image')->nullable();
+            $table->string('before_image')->nullable();
+            $table->string('after_image')->nullable();
             $table->text('description')->nullable();
             $table->text('sub_description')->nullable();
             $table->string('button_text')->nullable();

@@ -3,20 +3,26 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Carbon\Carbon;
-use Illuminate\Database\Eloquent\SoftDeletes;
-use Tymon\JWTAuth\Contracts\JWTSubject;
-use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Notifications\Notifiable;
+use MeShaon\RequestAnalytics\Contracts\CanAccessAnalyticsDashboard;
+use Tymon\JWTAuth\Contracts\JWTSubject;
 
-class User extends Authenticatable implements JWTSubject
+class User extends Authenticatable implements CanAccessAnalyticsDashboard, JWTSubject
 {
     use HasFactory, Notifiable;
 
-      /**
+    /**
+     * Determine if the user can access the analytics dashboard.
+     */
+    public function canAccessAnalyticsDashboard(): bool
+    {
+        // Implement your logic here. For now, allow all users.
+        return $this->role === 'admin';
+    }
+
+    /**
      * Get the identifier that will be stored in the JWT subject claim.
      *
      * @return mixed
@@ -57,8 +63,8 @@ class User extends Authenticatable implements JWTSubject
      *
      * @var array<string, string>
      */
-
-    protected function casts(): array {
+    protected function casts(): array
+    {
         return [
             'email_verified_at' => 'datetime',
             'agree_to_terms' => 'boolean',
@@ -66,4 +72,7 @@ class User extends Authenticatable implements JWTSubject
         ];
     }
 
+    public function carts(){
+        return $this->hasMany(Cart::class,'user_id','id');
+    }
 }

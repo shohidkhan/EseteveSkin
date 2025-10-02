@@ -10,15 +10,18 @@ use Illuminate\Http\Request;
 
 class AboutController extends Controller
 {
-    public function index(){
-        $about_how_it_works  = CMS::where('page_name',PageEnum::ABOUT)->where('section_name', SectionEnum::ABOUT_HOW_IT_WORKS)->first();
-        $about_beginning = CMS::where('page_name',PageEnum::ABOUT)->where('section_name', SectionEnum::ABOUT_BEGINNING)->first();
-        $about_vision = CMS::where('page_name',PageEnum::ABOUT)->where('section_name', operator: SectionEnum::ABOUT_VISION)->first();
-        $about_doctor = CMS::where('page_name',PageEnum::ABOUT)->where('section_name', SectionEnum::ABOUT_DOCTOR)->first();
-        return view('backend.layouts.cms.about.index',compact('about_how_it_works', 'about_beginning', 'about_vision','about_doctor'));
+    public function index()
+    {
+        $about_how_it_works = CMS::where('page_name', PageEnum::ABOUT)->where('section_name', SectionEnum::ABOUT_HOW_IT_WORKS)->first();
+        $about_beginning = CMS::where('page_name', PageEnum::ABOUT)->where('section_name', SectionEnum::ABOUT_BEGINNING)->first();
+        $about_vision = CMS::where('page_name', PageEnum::ABOUT)->where('section_name', operator: SectionEnum::ABOUT_VISION)->first();
+        $about_doctor = CMS::where('page_name', PageEnum::ABOUT)->where('section_name', SectionEnum::ABOUT_DOCTOR)->first();
+
+        return view('backend.layouts.cms.about.index', compact('about_how_it_works', 'about_beginning', 'about_vision', 'about_doctor'));
     }
 
-    public function updateHowWork(Request $request){
+    public function updateHowWork(Request $request)
+    {
         $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'required|string',
@@ -27,23 +30,21 @@ class AboutController extends Controller
 
         // dd($request->all());
 
-         $about_how_it_works  = CMS::where('page_name',PageEnum::ABOUT)->where('section_name', SectionEnum::ABOUT_HOW_IT_WORKS)->first();
+        $about_how_it_works = CMS::where('page_name', PageEnum::ABOUT)->where('section_name', SectionEnum::ABOUT_HOW_IT_WORKS)->first();
 
         $imageName = null;
 
         if ($request->hasFile('image_url')) {
-            if($about_how_it_works && $about_how_it_works->image_url){
-                $previousImagePath  = public_path($about_how_it_works->image_url);
-                if(file_exists($previousImagePath)){
+            if ($about_how_it_works && $about_how_it_works->image_url) {
+                $previousImagePath = public_path($about_how_it_works->image_url);
+                if (file_exists($previousImagePath)) {
                     unlink($previousImagePath);
                 }
             }
             $imageName = uploadImage($request->file('image_url'), 'cms/about');
-        }else{
-            $imageName =  $about_how_it_works->image_url;
+        } else {
+            $imageName = $about_how_it_works->image_url;
         }
-
-
 
         CMS::updateOrCreate(
             ['page_name' => PageEnum::ABOUT, 'section_name' => SectionEnum::ABOUT_HOW_IT_WORKS],
@@ -57,8 +58,8 @@ class AboutController extends Controller
         return back()->with('t-success', 'How It Works section updated successfully.');
     }
 
-
-    public function updateBeginning(Request $request){
+    public function updateBeginning(Request $request)
+    {
         $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'required|string',
@@ -66,19 +67,19 @@ class AboutController extends Controller
         ]);
 
         // dd($request->all());
-         $about_beginning = CMS::where('page_name',PageEnum::ABOUT)->where('section_name', SectionEnum::ABOUT_BEGINNING)->first();
+        $about_beginning = CMS::where('page_name', PageEnum::ABOUT)->where('section_name', SectionEnum::ABOUT_BEGINNING)->first();
         $imageName = null;
 
         if ($request->hasFile('image_url')) {
-            if($about_beginning && $about_beginning->image_url){
-                $previousImagePath  = public_path($about_beginning->image_url);
-                if(file_exists($previousImagePath)){
+            if ($about_beginning && $about_beginning->image_url) {
+                $previousImagePath = public_path($about_beginning->image_url);
+                if (file_exists($previousImagePath)) {
                     unlink($previousImagePath);
                 }
             }
             $imageName = uploadImage($request->file('image_url'), 'cms/about');
-        }else{
-            $imageName =  $about_beginning->image_url;
+        } else {
+            $imageName = $about_beginning->image_url;
         }
 
         CMS::updateOrCreate(
@@ -92,7 +93,9 @@ class AboutController extends Controller
 
         return redirect()->route('admin.cms.about.index')->with('t-success', 'How It Works section updated successfully.');
     }
-    public function doctorUpdate(Request $request){
+
+    public function doctorUpdate(Request $request)
+    {
         $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'required|string',
@@ -100,19 +103,19 @@ class AboutController extends Controller
         ]);
 
         // dd($request->all());
-         $about_beginning = CMS::where('page_name',PageEnum::ABOUT)->where('section_name', SectionEnum::ABOUT_DOCTOR)->first();
+        $about_beginning = CMS::where('page_name', PageEnum::ABOUT)->where('section_name', SectionEnum::ABOUT_DOCTOR)->first();
         $imageName = null;
 
         if ($request->hasFile('image_url')) {
-            if($about_beginning && $about_beginning->image_url){
-                $previousImagePath  = public_path($about_beginning->image_url);
-                if(file_exists($previousImagePath)){
+            if ($about_beginning && $about_beginning->image_url) {
+                $previousImagePath = public_path($about_beginning->image_url);
+                if (file_exists($previousImagePath)) {
                     unlink($previousImagePath);
                 }
             }
             $imageName = uploadImage($request->file('image_url'), 'cms/about');
-        }else{
-            $imageName =  $about_beginning->image_url;
+        } else {
+            $imageName = $about_beginning->image_url;
         }
 
         CMS::updateOrCreate(
@@ -126,7 +129,9 @@ class AboutController extends Controller
 
         return redirect()->route('admin.cms.about.index')->with('t-success', 'Doctor section updated successfully.');
     }
-    public function visionUpdate(Request $request){
+
+    public function visionUpdate(Request $request)
+    {
         $request->validate([
             'title' => 'required|string|max:255',
             'sub_title' => 'required|string|max:255',
@@ -134,8 +139,6 @@ class AboutController extends Controller
         ]);
 
         // dd($request->sub_title);
-
-
 
         CMS::updateOrCreate(
             ['page_name' => PageEnum::ABOUT, 'section_name' => SectionEnum::ABOUT_VISION],

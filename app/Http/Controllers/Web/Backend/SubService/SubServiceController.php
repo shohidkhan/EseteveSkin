@@ -10,14 +10,14 @@ use Yajra\DataTables\DataTables;
 
 class SubServiceController extends Controller
 {
-
-    public function index(Request $request){
-         $data =Service::all();
+    public function index(Request $request)
+    {
+        $data = Service::all();
 
         // return $data;
         if ($request->ajax()) {
 
-           $data = Service::all();
+            $data = Service::all();
 
             return DataTables::of($data)
                 ->addIndexColumn()
@@ -36,7 +36,7 @@ class SubServiceController extends Controller
                                 <a href="'.route('admin.subservice.edit', ['id' => $data->id]).'" class="text-white btn btn-primary" title="Edit">
                                     <i class="bi bi-pencil"></i>
                                 </a>
-                                <a href="#" onclick="showDeleteConfirm(' . $data->id . ')" type="button" class="text-white btn btn-danger" title="Delete">
+                                <a href="#" onclick="showDeleteConfirm('.$data->id.')" type="button" class="text-white btn btn-danger" title="Delete">
                                     <i class="bi bi-trash"></i>
                                 </a>
                             </div>';
@@ -48,18 +48,22 @@ class SubServiceController extends Controller
         return view('backend.layouts.subservice.index', compact('data'));
     }
 
-
-    public function edit($id){
+    public function edit($id)
+    {
         $data = Service::with('SubServices')->find($id);
+
         return view('backend.layouts.subservice.edit', compact('data'));
     }
 
-    public function subserviceConfig($id){
+    public function subserviceConfig($id)
+    {
         $data = SubService::find($id);
+
         return $data;
     }
 
-    public function update(Request $request,$id){
+    public function update(Request $request, $id)
+    {
         $request->validate([
             'sub_service_id' => 'required|exists:sub_services,id',
             'title' => 'nullable|string|max:255',
@@ -86,24 +90,24 @@ class SubServiceController extends Controller
             'is_faq' => 'nullable|boolean',
         ]);
 
-        $subService =  SubService::find($id);
+        $subService = SubService::find($id);
 
         $imageName = null;
 
-        if($request->hasFile('banner_image')){
+        if ($request->hasFile('banner_image')) {
             if ($subService->banner_image) {
                 $previousImagePath = public_path($subService->banner_image);
                 if (file_exists($previousImagePath)) {
                     unlink($previousImagePath);
                 }
                 $imageName = uploadImage($request->file('banner_image'), 'subservice');
-            }else{
+            } else {
                 $imageName = uploadImage($request->file('banner_image'), 'subservice');
             }
-        }else {
-            if($subService->banner_image){
+        } else {
+            if ($subService->banner_image) {
                 $imageName = $subService->banner_image;
-            }else{
+            } else {
                 $imageName = null;
             }
         }

@@ -2,18 +2,19 @@
 
 namespace App\Http\Middleware;
 
+use App\Traits\ApiResponse;
 use Closure;
 use Exception;
 use Illuminate\Http\Request;
-use Tymon\JWTAuth\Facades\JWTAuth;
 use Symfony\Component\HttpFoundation\Response;
 use Tymon\JWTAuth\Exceptions\TokenExpiredException;
 use Tymon\JWTAuth\Exceptions\TokenInvalidException;
-use App\Traits\ApiResponse;
+use Tymon\JWTAuth\Facades\JWTAuth;
 
 class JWTMiddleware
 {
     use ApiResponse;
+
     /**
      * Handle an incoming request.
      *
@@ -26,7 +27,7 @@ class JWTMiddleware
         } catch (Exception $e) {
             if ($e instanceof TokenInvalidException) {
                 return $this->error([], 'Token is Invalid', 401);
-            } else if ($e instanceof TokenExpiredException) {
+            } elseif ($e instanceof TokenExpiredException) {
                 return $this->error([], 'Token is Expired', 401);
             } else {
                 return $this->error([], 'Unauthorized', 401);

@@ -1,7 +1,6 @@
 <?php
-namespace App\Traits;
 
-use Illuminate\Http\Request;
+namespace App\Traits;
 
 trait ApiResponse
 {
@@ -11,7 +10,7 @@ trait ApiResponse
             'success' => true,
             'message' => $message,
             'data' => $data,
-            'code' => $code
+            'code' => $code,
         ], $code);
     }
 
@@ -21,7 +20,7 @@ trait ApiResponse
             'status' => false,
             'message' => $message,
             'data' => $data,
-            'code' => $code
+            'code' => $code,
         ], $code);
     }
 }

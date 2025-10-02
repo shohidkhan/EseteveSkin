@@ -12,28 +12,31 @@ use Yajra\DataTables\DataTables;
 
 class ProductController extends Controller
 {
-    public function index(Request $request){
-        $data =Product::all();
+    public function index(Request $request)
+    {
+        $data = Product::all();
 
         // return $data;
         if ($request->ajax()) {
 
-           $data = Product::get();
+            $data = Product::get();
 
             return DataTables::of($data)
                 ->addIndexColumn()
-                 ->addColumn('image', function ($data) {
+                ->addColumn('image', function ($data) {
                     return '<img src="'.asset($data->image).'" class="img-fluid object-fit-cover" style="width: 70px; " alt="blog Image">';
                 })
                 ->addColumn('long_description', function ($data) {
-                    $page_content       = $data->long_description;
-                    $short_page_content = strlen($page_content) > 60 ? substr($page_content, 0, 60) . '...' : $page_content;
-                    return '<p>' . $short_page_content . '</p>';
+                    $page_content = $data->long_description;
+                    $short_page_content = strlen($page_content) > 60 ? substr($page_content, 0, 60).'...' : $page_content;
+
+                    return '<p>'.$short_page_content.'</p>';
                 })
                 ->addColumn('short_description', function ($data) {
-                    $page_content       = $data->short_description;
-                    $short_page_content = strlen($page_content) > 60 ? substr($page_content, 0, 60) . '...' : $page_content;
-                    return '<p>' . $short_page_content . '</p>';
+                    $page_content = $data->short_description;
+                    $short_page_content = strlen($page_content) > 60 ? substr($page_content, 0, 60).'...' : $page_content;
+
+                    return '<p>'.$short_page_content.'</p>';
                 })
 
                 ->addColumn('status', function ($data) {
@@ -51,27 +54,25 @@ class ProductController extends Controller
                                 <a href="'.route('admin.product.edit', ['id' => $data->id]).'" class="text-white btn btn-primary" title="Edit">
                                     <i class="bi bi-pencil"></i>
                                 </a>
-                                <a href="#" onclick="showDeleteConfirm(' . $data->id . ')" type="button" class="text-white btn btn-danger" title="Delete">
+                                <a href="#" onclick="showDeleteConfirm('.$data->id.')" type="button" class="text-white btn btn-danger" title="Delete">
                                     <i class="bi bi-trash"></i>
                                 </a>
                             </div>';
                 })
-                ->rawColumns(['long_description', 'action', 'status','image','short_description'])
+                ->rawColumns(['long_description', 'action', 'status', 'image', 'short_description'])
                 ->make(true);
         }
 
         return view('backend.layouts.product.index', compact('data'));
     }
 
-
-
-
-    public function create(){
+    public function create()
+    {
         return view('backend.layouts.product.create');
     }
 
-
-    public function store(Request $request){
+    public function store(Request $request)
+    {
 
         $request->validate([
             'product_name' => 'required|string|max:255',
@@ -83,43 +84,48 @@ class ProductController extends Controller
             'benefit_names.*' => 'required|string|max:255',
         ]);
 
-//   return  $request->all();
+        //   return  $request->all();
         DB::beginTransaction();
-        try{
+        try {
             $imageName = null;
 
-        if ($request->hasFile('image')) {
-            $imageName = uploadImage($request->file('image'), 'products');
-        }
+            if ($request->hasFile('image')) {
+                $imageName = uploadImage($request->file('image'), 'products');
+            }
 
-        $product = Product::create([
-            'product_name' => $request->input('product_name'),
-            'short_description' => $request->input('short_description'),
-            'long_description' => $request->input('long_description'),
-            'price' => $request->input('price'),
-            'image' => $imageName,
-        ]);
-
-        $benefitNames = $request->input('benefit_names');
-        foreach ($benefitNames as $benefitName) {
-            $product->ProductBenefits()->create([
-                'benefit_name' => $benefitName,
+            $product = Product::create([
+                'product_name' => $request->input('product_name'),
+                'short_description' => $request->input('short_description'),
+                'long_description' => $request->input('long_description'),
+                'price' => $request->input('price'),
+                'image' => $imageName,
             ]);
-        }
-        DB::commit();
-        return redirect()->route('admin.product.index')->with('t-success', 'Product created successfully.');
-        }catch(Exception $e){
+
+            $benefitNames = $request->input('benefit_names');
+            foreach ($benefitNames as $benefitName) {
+                $product->ProductBenefits()->create([
+                    'benefit_name' => $benefitName,
+                ]);
+            }
+            DB::commit();
+
+            return redirect()->route('admin.product.index')->with('t-success', 'Product created successfully.');
+        } catch (Exception $e) {
             DB::rollBack();
+
             return redirect()->route('admin.product.index')->with('t-error', $e->getMessage());
         }
     }
 
-    public function edit($id){
+    public function edit($id)
+    {
         $data = Product::find($id);
+
         return view('backend.layouts.product.edit', compact('data'));
     }
 
-    public function update(Request $request,$id){
+    public function update(Request $request, $id)
+    {
 
         $request->validate([
             'product_name' => 'required|string|max:255',
@@ -131,10 +137,9 @@ class ProductController extends Controller
             'benefit_names.*' => 'nullable|string|max:255',
         ]);
 
-
         $product = Product::find($id);
         $imageName = null;
-        if($request->hasFile('image')) {
+        if ($request->hasFile('image')) {
             if ($product->image) {
                 $previousImagePath = public_path($product->image);
                 if (file_exists($previousImagePath)) {
@@ -142,7 +147,7 @@ class ProductController extends Controller
                 }
             }
             $imageName = uploadImage($request->file('image'), 'products');
-        }else{
+        } else {
             $imageName = $product->image;
         }
         $product->update([
@@ -163,17 +168,22 @@ class ProductController extends Controller
         return redirect()->route('admin.product.index')->with('t-success', 'Product updated successfully.');
     }
 
-    public function productBenefitDelete($id){
+    public function productBenefitDelete($id)
+    {
         ProductBenefit::find($id)->delete();
+
         return redirect()->back()->with('t-success', 'Product benefit deleted successfully.');
     }
 
-    public function productBenefitEdit($id){
+    public function productBenefitEdit($id)
+    {
         $data = ProductBenefit::find($id);
+
         return view('backend.layouts.product.edit_benefit', compact('data'));
     }
 
-    public function productBenefitUpdate(Request $request,$id){
+    public function productBenefitUpdate(Request $request, $id)
+    {
         $request->validate([
             'benefit_name' => 'required|string|max:255',
         ]);
@@ -181,24 +191,25 @@ class ProductController extends Controller
         $data->update([
             'benefit_name' => $request->input('benefit_name'),
         ]);
-        return redirect()->route('admin.product.edit',$data->product_id)->with('t-success', 'Product benefit updated successfully.');
+
+        return redirect()->route('admin.product.edit', $data->product_id)->with('t-success', 'Product benefit updated successfully.');
     }
 
-    public function destroy($id){
+    public function destroy($id)
+    {
         $product = Product::find($id);
-        if($product->image){
+        if ($product->image) {
             $previousImagePath = public_path($product->image);
-            if(file_exists($previousImagePath)){
+            if (file_exists($previousImagePath)) {
                 unlink($previousImagePath);
             }
         }
 
-
         $product->delete();
+
         return response()->json([
             't-success' => true,
-            'message'   => 'Deleted successfully.',
+            'message' => 'Deleted successfully.',
         ]);
     }
-
 }

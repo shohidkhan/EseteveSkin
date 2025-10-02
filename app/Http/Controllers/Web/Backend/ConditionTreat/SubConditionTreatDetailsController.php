@@ -12,13 +12,14 @@ use Yajra\DataTables\DataTables;
 
 class SubConditionTreatDetailsController extends Controller
 {
-    public function index(Request $request){
-         $data =SubConditionTreat::with('conditionTreat')->get();
+    public function index(Request $request)
+    {
+        $data = SubConditionTreat::with('conditionTreat')->get();
 
         // return $data;
         if ($request->ajax()) {
 
-           $data = SubConditionTreat::with('conditionTreat')->get();
+            $data = SubConditionTreat::with('conditionTreat')->get();
 
             return DataTables::of($data)
                 ->addIndexColumn()
@@ -41,109 +42,114 @@ class SubConditionTreatDetailsController extends Controller
                                 <a href="'.route('admin.sub-condition-treat-details.edit', ['id' => $data->id]).'" class="text-white btn btn-primary" title="Edit">
                                     <i class="bi bi-pencil"></i>
                                 </a>
-                                <a href="#" onclick="showDeleteConfirm(' . $data->id . ')" type="button" class="text-white btn btn-danger" title="Delete">
+                                <a href="#" onclick="showDeleteConfirm('.$data->id.')" type="button" class="text-white btn btn-danger" title="Delete">
                                     <i class="bi bi-trash"></i>
                                 </a>
                             </div>';
                 })
-                ->rawColumns(['action', 'status','condition_treat_id'])
+                ->rawColumns(['action', 'status', 'condition_treat_id'])
                 ->make(true);
         }
 
         return view('backend.layouts.sub_condition_treat_details.index', compact('data'));
     }
 
-
-    public function edit($id){
+    public function edit($id)
+    {
         $data = SubConditionTreat::find($id);
+
         return view('backend.layouts.sub_condition_treat_details.edit', compact('data'));
     }
 
-    public function update(SubConditionTreatRequest $request, $id){
+    public function update(SubConditionTreatRequest $request, $id)
+    {
         $validated = $request->validated();
 
         // return $request->all();
 
         DB::beginTransaction();
-        try{
+        try {
             $subConditionTreat = SubConditionTreat::findOrFail($id);
 
-        // Treatments we want to update
-        $treatments = [
-            'botox',
-            'dysport',
-            'dermal_fillers',
-            'morpheus',
-            'opus_plasma',
-            'tetra_co2',
-            'clear_lift',
-            'microneedling',
-            'chemical_peels',
-            'custom_facials',
-            'bodytite',
-            'accutite',
-            'dyevl',
-            'iv_drip_therapy',
-            'hormone_therapy',
-            'semaglutide',
-            'laser_hair_removal',
-            'laser_tattoo_removal',
-            'nail_fungus_laser_treatment',
-            'hormone_replacement_therapy',
-        ];
+            // Treatments we want to update
+            $treatments = [
+                'botox',
+                'dysport',
+                'dermal_fillers',
+                'morpheus',
+                'opus_plasma',
+                'tetra_co2',
+                'clear_lift',
+                'microneedling',
+                'chemical_peels',
+                'custom_facials',
+                'bodytite',
+                'accutite',
+                'dyevl',
+                'iv_drip_therapy',
+                'hormone_therapy',
+                'semaglutide',
+                'laser_hair_removal',
+                'laser_tattoo_removal',
+                'nail_fungus_laser_treatment',
+                'hormone_replacement_therapy',
+            ];
 
-        $data = [];
+            $data = [];
 
-        foreach ($treatments as $treatment) {
-            $imageField = "{$treatment}_image";
-            $titleField = "{$treatment}_title";
-            $descField  = "{$treatment}_description";
+            foreach ($treatments as $treatment) {
+                $imageField = "{$treatment}_image";
+                $titleField = "{$treatment}_title";
+                $descField = "{$treatment}_description";
 
-            $imageName = null;
+                $imageName = null;
 
-            // ✅ Correct way to check uploaded file
-            if ($request->hasFile($imageField)) {
-                // Delete old image if exists
-                if ($subConditionTreat->subConditionTreatDetails && $subConditionTreat->subConditionTreatDetails->$imageField) {
-                    $previousImagePath = public_path($subConditionTreat->subConditionTreatDetails->$imageField);
-                    if (file_exists($previousImagePath)) {
-                        unlink($previousImagePath);
+                // ✅ Correct way to check uploaded file
+                if ($request->hasFile($imageField)) {
+                    // Delete old image if exists
+                    if ($subConditionTreat->subConditionTreatDetails && $subConditionTreat->subConditionTreatDetails->$imageField) {
+                        $previousImagePath = public_path($subConditionTreat->subConditionTreatDetails->$imageField);
+                        if (file_exists($previousImagePath)) {
+                            unlink($previousImagePath);
+                        }
                     }
+                    // Upload new one
+                    $imageName = uploadImage($request->file($imageField), 'conditiontreat');
+                } else {
+                    // Keep old one if exists
+                    $imageName = $subConditionTreat->subConditionTreatDetails
+                        ? $subConditionTreat->subConditionTreatDetails->$imageField
+                        : null;
                 }
-                // Upload new one
-                $imageName = uploadImage($request->file($imageField), 'conditiontreat');
-            } else {
-                // Keep old one if exists
-                $imageName = $subConditionTreat->subConditionTreatDetails
-                    ? $subConditionTreat->subConditionTreatDetails->$imageField
-                    : null;
+
+                // Fill data for updateOrCreate
+                $data[$titleField] = $validated[$titleField] ?? null;
+                $data[$descField] = $validated[$descField] ?? null;
+                $data[$imageField] = $imageName;
             }
 
-            // Fill data for updateOrCreate
-            $data[$titleField] = $validated[$titleField] ?? null;
-            $data[$descField]  = $validated[$descField] ?? null;
-            $data[$imageField] = $imageName;
-        }
+            SubConditionTreatDetails::updateOrCreate(
+                ['sub_condition_treat_id' => $id],
+                $data
+            );
 
-        SubConditionTreatDetails::updateOrCreate(
-            ['sub_condition_treat_id' => $id],
-            $data
-        );
+            DB::commit();
 
-        DB::commit();
-
-        return redirect()->route('admin.sub-condition-treat-details.index')->with('t-success', 'Sub Condition Treat Details Updated Successfully');
-        }catch(\Exception $e){
+            return redirect()->route('admin.sub-condition-treat-details.index')->with('t-success', 'Sub Condition Treat Details Updated Successfully');
+        } catch (\Exception $e) {
             DB::rollBack();
+
             return redirect()->back()->with('t-error', $e->getMessage());
         }
     }
 
-    public function delete($id){
+    public function delete($id)
+    {
         SubConditionTreat::find($id)->delete();
+
         return response()->json([
             't-success' => true,
-            'message'   => 'Deleted successfully.',
+            'message' => 'Deleted successfully.',
         ]);
     }
 }

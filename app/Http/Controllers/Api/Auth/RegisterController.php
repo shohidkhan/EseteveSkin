@@ -14,8 +14,8 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use Tymon\JWTAuth\Facades\JWTAuth;
 
-class RegisterController extends Controller {
-
+class RegisterController extends Controller
+{
     use ApiResponse;
 
     /**
@@ -24,8 +24,8 @@ class RegisterController extends Controller {
      * @param  \App\Models\User  $user
      * @return void
      */
-
-    private function sendOtp($user) {
+    private function sendOtp($user)
+    {
         $code = rand(1000, 9999);
 
         // Store verification code in the database
@@ -33,7 +33,7 @@ class RegisterController extends Controller {
             ['user_id' => $user->id],
             [
                 'verification_code' => $code,
-                'expires_at'        => Carbon::now()->addMinutes(15),
+                'expires_at' => Carbon::now()->addMinutes(15),
             ]
         );
 
@@ -44,15 +44,15 @@ class RegisterController extends Controller {
      * Register User
      *
      * @param  \Illuminate\Http\Request  $request  The HTTP request with the register query.
-     * @return \Illuminate\Http\JsonResponse  JSON response with success or error.
+     * @return \Illuminate\Http\JsonResponse JSON response with success or error.
      */
-
-    public function userRegister(Request $request) {
+    public function userRegister(Request $request)
+    {
 
         $validator = Validator::make($request->all(), [
-            'name'           => 'required|string|max:255',
-            'email'          => 'required|email|unique:users,email',
-            'password'       => [
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email',
+            'password' => [
                 'required',
                 'string',
                 'min:8',
@@ -65,15 +65,15 @@ class RegisterController extends Controller {
         ]);
 
         if ($validator->fails()) {
-            return $this->error($validator->errors(), "Validation Error", 422);
+            return $this->error($validator->errors(), 'Validation Error', 422);
         }
 
         try {
             // Find the user by ID
-            $user                 = new User();
-            $user->name           = $request->input('name');
-            $user->email          = $request->input('email');
-            $user->password       = Hash::make($request->input('password')); // Hash the password
+            $user = new User;
+            $user->name = $request->input('name');
+            $user->email = $request->input('email');
+            $user->password = Hash::make($request->input('password')); // Hash the password
             // $user->agree_to_terms = $request->input('agree_to_terms');
 
             $user->save();
@@ -93,10 +93,10 @@ class RegisterController extends Controller {
     /**
      * Verify the OTP sent to the user.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\JsonResponse
      */
-    public function otpVerify(Request $request) {
+    public function otpVerify(Request $request)
+    {
 
         // Validate the request
         $validator = Validator::make($request->all(), [
@@ -105,7 +105,7 @@ class RegisterController extends Controller {
         ]);
 
         if ($validator->fails()) {
-            return $this->error($validator->errors(), "Validation Error", 422);
+            return $this->error($validator->errors(), 'Validation Error', 422);
         }
 
         try {
@@ -113,10 +113,9 @@ class RegisterController extends Controller {
             $user = User::where('email', $request->input('email'))->first();
 
             $verification = EmailOtp::where('user_id', $user->id)
-            ->where('verification_code', $request->input('otp'))
-            ->where('expires_at', '>', Carbon::now())
-            ->first();
-
+                ->where('verification_code', $request->input('otp'))
+                ->where('expires_at', '>', Carbon::now())
+                ->first();
 
             if ($verification) {
 
@@ -142,18 +141,17 @@ class RegisterController extends Controller {
     /**
      * Resend an OTP to the user.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\JsonResponse
      */
-
-    public function otpResend(Request $request) {
+    public function otpResend(Request $request)
+    {
 
         $validator = Validator::make($request->all(), [
             'email' => 'required|email|exists:users,email',
         ]);
 
         if ($validator->fails()) {
-            return $this->error($validator->errors(), "Validation Error", 422);
+            return $this->error($validator->errors(), 'Validation Error', 422);
         }
 
         try {

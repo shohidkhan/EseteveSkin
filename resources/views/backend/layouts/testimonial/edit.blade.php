@@ -1,5 +1,5 @@
 @extends('backend.app')
-@section('title', 'Edit blog')
+@section('title', 'Edit Testimonial')
 @section('content')
     <!--begin::Toolbar-->
     <div class="toolbar" id="kt_toolbar">
@@ -18,7 +18,7 @@
                         <a href="{{ route('admin.dashboard') }}" class="text-muted text-hover-primary"> Home </a>
                     </li>
 
-                    <li class="breadcrumb-item text-muted"> Edit blog </li>
+                    <li class="breadcrumb-item text-muted"> Edit Testimonial </li>
 
                 </ul>
                 <!--end::Breadcrumb-->
@@ -34,29 +34,29 @@
                 <div class="col-md-12">
                     <div class="card card-body">
                         <h1 class="mb-4">Edit Faq</h1>
-                        <form action="{{ route('admin.blog.update', $data->id) }}" method="POST" enctype="multipart/form-data">
+                        <form action="{{ route('admin.testimonial.update', $data->id) }}" method="POST"
+                            enctype="multipart/form-data">
                             @csrf
-                            @method('PUT')
-                             <div class="row">
+
+                            <div class="row">
                                 <div class="mt-4 col-lg-6">
-                                    <label for="title" class="form-label">Title</label>
-                                    <input name="title" id="title" class="form-control @error('title') is-invalid @enderror"
-                                        placeholder="Enter blog title" value="{{ old('title',$data->title) }}">
-                                    @error('title')
+                                    <label for="name" class="form-label">Name</label>
+                                    <input name="name" id="name"
+                                        class="form-control @error('name', $data->name) is-invalid @enderror"
+                                        placeholder="Enter name" value="{{ old('name', $data->name) }}">
+                                    @error('name')
                                         <span class="invalid-feedback" role="alert">
                                             <strong>{{ $message }}</strong>
                                         </span>
                                     @enderror
                                 </div>
                                 <div class="mt-4 col-lg-6">
-                                    <label for="title" class="form-label">Title</label>
-                                    <select name="category_id" id="" class="form-control @error('category_id') is-invalid @enderror">
-                                        <option value="">Select Category</option>
-                                        @foreach ($categories as $category)
-                                            <option value="{{ $category->id }}" {{ old('category_id',$data->category_id) == $category->id ? 'selected' : '' }}>{{ $category->name }}</option>
-                                        @endforeach
-                                    </select>
-                                    @error('category_id')
+                                    <label for="designation" class="form-label">Designation</label>
+                                    <input name="designation" id="designation"
+                                        class="form-control @error('designation') is-invalid @enderror"
+                                        placeholder="Enter designation"
+                                        value="{{ old('designation', $data->designation) }}">
+                                    @error('designation')
                                         <span class="invalid-feedback" role="alert">
                                             <strong>{{ $message }}</strong>
                                         </span>
@@ -65,8 +65,8 @@
                                 <div class="col-md-12 mt-4">
                                     <div class="input-style-1">
                                         <label for="image">Image</label>
-                                        <input type="file" class="dropify @error('image') is-invalid @enderror" name="image"
-                                            id="image"
+                                        <input type="file" class="dropify @error('image') is-invalid @enderror"
+                                            name="image" id="image"
                                             data-default-file="@isset($data){{ asset($data->image) }}@endisset" />
                                     </div>
                                     @error('image')
@@ -77,18 +77,9 @@
                                 </div>
 
                                 <div class="col-lg-12 mt-4">
-                                    <label for="short_description">Short Description</label>
-                                    <textarea name="short_description" class="form-control" rows="6" id="">{{ old('short_description',$data->short_description) }}</textarea>
-                                    @error('short_description')
-                                        <span class="text-danger" role="alert">
-                                            <strong>{{ $message }}</strong>
-                                        </span>
-                                    @enderror
-                                </div>
-                                <div class="col-lg-12 mt-4">
-                                    <label for="long_description">Long Description</label>
-                                    <textarea name="long_description" class="form-control" id="long_description">{{ old('long_description',$data->long_description) }}</textarea>
-                                    @error('long_description')
+                                    <label for="testimonial">Testimonial</label>
+                                    <textarea name="testimonial" class="form-control" rows="6" id="">{{ old('testimonial', $data->testimonial) }}</textarea>
+                                    @error('testimonial')
                                         <span class="text-danger" role="alert">
                                             <strong>{{ $message }}</strong>
                                         </span>
@@ -96,11 +87,9 @@
                                 </div>
                             </div>
 
-
-
                             <div class="mt-4">
                                 <input type="submit" class="btn btn-primary btn-lg" value="Submit">
-                                <a href="{{ route('admin.blog.index') }}" class="btn btn-danger btn-lg">Back</a>
+                                <a href="{{ route('admin.testimonial.index') }}" class="btn btn-danger btn-lg">Back</a>
                             </div>
                         </form>
                     </div>

@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 use App\Models\Service;
 use App\Models\SubService;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class ServiceSeeder extends Seeder
@@ -34,13 +33,13 @@ class ServiceSeeder extends Seeder
         ]);
 
         SubService::insert([
-           [
-               'service_id' => 1,
-               'name' => 'Botox',
-               'title' => 'Botox at Esteves Aesthetics',
-               'sub_title' => 'At Esteves Aesthetics, Botox is more than just a treatment it’s a way to help you look refreshed, confident, and naturally beautiful. Our expert injectors use advanced techniques to smooth fine lines and wrinkles, while preserving your unique facial expressions for results that feel authentically you.',
-               'banner_image' => 'backend/images/botox.jpg',
-               'description' => 'Botox is one of the most popular and effective non-surgical treatments for reducing fine lines and wrinkles, helping you achieve a smoother, more youthful appearance. This FDA-approved injectable works by temporarily relaxing the underlying facial muscles that cause expression lines, such as frown lines, crow’s feet, and forehead creases. The result is a natural, refreshed look without the need for downtime or invasive procedures. The treatment is quick, typically taking just 10–15 minutes, and most patients can return to their normal activities immediately afterward. Botox not only softens existing lines but can also help prevent new wrinkles from forming, making it an excellent choice for both corrective and preventative care. Results generally become noticeable within a few days and can last three to four months, depending on individual factors. With precise application by skilled professionals, Botox delivers subtle, beautiful results that enhance your natural features and boost your confidence.',
+            [
+                'service_id' => 1,
+                'name' => 'Botox',
+                'title' => 'Botox at Esteves Aesthetics',
+                'sub_title' => 'At Esteves Aesthetics, Botox is more than just a treatment it’s a way to help you look refreshed, confident, and naturally beautiful. Our expert injectors use advanced techniques to smooth fine lines and wrinkles, while preserving your unique facial expressions for results that feel authentically you.',
+                'banner_image' => 'backend/images/botox.jpg',
+                'description' => 'Botox is one of the most popular and effective non-surgical treatments for reducing fine lines and wrinkles, helping you achieve a smoother, more youthful appearance. This FDA-approved injectable works by temporarily relaxing the underlying facial muscles that cause expression lines, such as frown lines, crow’s feet, and forehead creases. The result is a natural, refreshed look without the need for downtime or invasive procedures. The treatment is quick, typically taking just 10–15 minutes, and most patients can return to their normal activities immediately afterward. Botox not only softens existing lines but can also help prevent new wrinkles from forming, making it an excellent choice for both corrective and preventative care. Results generally become noticeable within a few days and can last three to four months, depending on individual factors. With precise application by skilled professionals, Botox delivers subtle, beautiful results that enhance your natural features and boost your confidence.',
                 'is_definition' => true,
                 'is_benefits' => true,
                 'is_candidate' => true,
@@ -59,14 +58,14 @@ class ServiceSeeder extends Seeder
                 'is_versa' => false,
                 'is_process' => false,
                 'is_how_works' => false,
-               'created_at' => now(),
-           ],
-           [
-               'service_id' => 1,
-               'name' => 'Dysport',
-               'title' => 'Dysport at Esteves Aesthetics',
-               'sub_title' => null,
-               'description' =>  'Dysport at Esteves Aesthetics
+                'created_at' => now(),
+            ],
+            [
+                'service_id' => 1,
+                'name' => 'Dysport',
+                'title' => 'Dysport at Esteves Aesthetics',
+                'sub_title' => null,
+                'description' => 'Dysport at Esteves Aesthetics
                 At Esteves Aesthetics, we are proud to offer Dysport, a highly effective injectable treatment designed to smooth fine lines and wrinkles while maintaining a natural look. As one of the most trusted wrinkle relaxers, Dysport works quickly and seamlessly to soften unwanted expression lines—giving you a refreshed and youthful appearance without altering your natural expressions.
 
                 Our expert providers specialize in customizing each Dysport treatment to your unique features, ensuring results that are subtle, balanced, and confidence-boosting. Whether you’re concerned about frown lines, forehead creases, or crow’s feet, Dysport is a proven solution for achieving radiant, natural-looking results.',
@@ -89,14 +88,14 @@ class ServiceSeeder extends Seeder
                 'is_process' => false,
                 'is_how_works' => false,
                 'banner_image' => 'backend/images/dysport.jpg',
-               'created_at' => now(),
-           ],
-           [
-               'service_id' => 1,
-               'name' => 'Dermal Fillers',
-               'title' => 'Dermal Fillers at Esteves Aesthetics',
-               'sub_title' => null,
-               'description' =>  'Dermal fillers at Esteves Aesthetics are designed to refresh your appearance by restoring lost volume, softening lines, and enhancing your natural features. Our approach is centered on subtle, natural-looking results that highlight your best self. With advanced techniques and high-quality products, our specialists deliver safe, precise treatments that help you feel more confident and radiant.',
+                'created_at' => now(),
+            ],
+            [
+                'service_id' => 1,
+                'name' => 'Dermal Fillers',
+                'title' => 'Dermal Fillers at Esteves Aesthetics',
+                'sub_title' => null,
+                'description' => 'Dermal fillers at Esteves Aesthetics are designed to refresh your appearance by restoring lost volume, softening lines, and enhancing your natural features. Our approach is centered on subtle, natural-looking results that highlight your best self. With advanced techniques and high-quality products, our specialists deliver safe, precise treatments that help you feel more confident and radiant.',
                 'is_definition' => true,
                 'is_benefits' => false,
                 'is_candidate' => false,
@@ -115,15 +114,15 @@ class ServiceSeeder extends Seeder
                 'is_versa' => false,
                 'is_process' => false,
                 'is_how_works' => false,
-               'banner_image' => 'backend/images/dermal.jpg',
-               'created_at' => now(),
-           ],
-           [
+                'banner_image' => 'backend/images/dermal.jpg',
+                'created_at' => now(),
+            ],
+            [
                 'service_id' => 1,
                 'name' => 'Lip Villers',
                 'title' => 'The Secret to Luscious Lips',
                 'sub_title' => null,
-                'description' =>  'Enhance your natural beauty with smooth and easy-flowing lip fillers designed to give your lips a soft, plump, and youthful appearance. Our advanced lip filler treatments are tailored to create a natural look while ensuring comfort and precision.',
+                'description' => 'Enhance your natural beauty with smooth and easy-flowing lip fillers designed to give your lips a soft, plump, and youthful appearance. Our advanced lip filler treatments are tailored to create a natural look while ensuring comfort and precision.',
                 'is_definition' => true,
                 'is_benefits' => true,
                 'is_candidate' => false,
@@ -142,15 +141,15 @@ class ServiceSeeder extends Seeder
                 'is_versa' => false,
                 'is_process' => false,
                 'is_how_works' => false,
-               'banner_image' => 'backend/images/lip.jpg',
-               'created_at' => now(),
-           ],
-           [
+                'banner_image' => 'backend/images/lip.jpg',
+                'created_at' => now(),
+            ],
+            [
                 'service_id' => 1,
                 'name' => 'Sculptra',
                 'title' => 'Sculptra in Lubbock, TX',
                 'sub_title' => null,
-                'description' =>  'As we age, our skin loses collagen the essential protein that keeps it firm, smooth, and youthful. This gradual decline often leads to sagging, hollow areas, and deep wrinkles. Sculptra is a collagen-stimulating injectable treatment designed to restore volume and improve skin quality over time, giving you results that are natural-looking and long-lasting. At Glo & Spa-rkle Aesthetics & Med Spa, we’re proud to offer some of the best Sculptra treatments in Lubbock to help you refresh and rejuvenate your look.',
+                'description' => 'As we age, our skin loses collagen the essential protein that keeps it firm, smooth, and youthful. This gradual decline often leads to sagging, hollow areas, and deep wrinkles. Sculptra is a collagen-stimulating injectable treatment designed to restore volume and improve skin quality over time, giving you results that are natural-looking and long-lasting. At Glo & Spa-rkle Aesthetics & Med Spa, we’re proud to offer some of the best Sculptra treatments in Lubbock to help you refresh and rejuvenate your look.',
                 'is_definition' => true,
                 'is_benefits' => true,
                 'is_candidate' => true,
@@ -169,15 +168,15 @@ class ServiceSeeder extends Seeder
                 'is_versa' => false,
                 'is_process' => false,
                 'is_how_works' => false,
-               'banner_image' => 'backend/images/sculptra.jpg',
-               'created_at' => now(),
-           ],
-           [
+                'banner_image' => 'backend/images/sculptra.jpg',
+                'created_at' => now(),
+            ],
+            [
                 'service_id' => 2,
                 'name' => 'Tetra C02 Laser',
                 'title' => 'Award-Winning CO2 Treatment & Technology at Estevez Aesthetics',
                 'sub_title' => null,
-                'description' =>  'At Estevez Aesthetics, we understand that today’s patients want transformative skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning Cool Peel treatment and the innovative Move technology for smooth, in-motion application, Tetra PRO sets a new standard in skin renewal. Ideal for all ages, it’s the perfect choice for brighter, smoother skin faster.',
+                'description' => 'At Estevez Aesthetics, we understand that today’s patients want transformative skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning Cool Peel treatment and the innovative Move technology for smooth, in-motion application, Tetra PRO sets a new standard in skin renewal. Ideal for all ages, it’s the perfect choice for brighter, smoother skin faster.',
                 'is_definition' => true,
                 'is_benefits' => true,
                 'is_candidate' => false,
@@ -196,15 +195,15 @@ class ServiceSeeder extends Seeder
                 'is_versa' => false,
                 'is_process' => false,
                 'is_how_works' => false,
-               'banner_image' => 'backend/images/sculptra.jpg',
-               'created_at' => now(),
-           ],
-           [
+                'banner_image' => 'backend/images/sculptra.jpg',
+                'created_at' => now(),
+            ],
+            [
                 'service_id' => 2,
                 'name' => 'Laser Hair Removal',
                 'title' => 'Advanced Laser Hair Removal for Silky Skin Without the Hassle',
                 'sub_title' => 'Laser Hair Removal with Esteves Aesthetics ',
-                'description' =>  'Soprano ICE is a state-of-the-art laser hair removal system that offers a comprehensive and effective solution for unwanted hair. Available at Estevez Aesthetics Medical Spa in Las Vegas, NV, this advanced technology combines three distinct laser wavelengths in a single handpiece, allowing for the treatment of a wide range of patients and hair types. The system is designed to administer treatments quickly and comfortably, ensuring optimal clinical outcomes. Whether you want to remove hair from your face, arms, legs, or more intimate areas, Soprano ICE has you covered.
+                'description' => 'Soprano ICE is a state-of-the-art laser hair removal system that offers a comprehensive and effective solution for unwanted hair. Available at Estevez Aesthetics Medical Spa in Las Vegas, NV, this advanced technology combines three distinct laser wavelengths in a single handpiece, allowing for the treatment of a wide range of patients and hair types. The system is designed to administer treatments quickly and comfortably, ensuring optimal clinical outcomes. Whether you want to remove hair from your face, arms, legs, or more intimate areas, Soprano ICE has you covered.
 
                 The results of Soprano ICE are both immediate and long-lasting. Most patients see a sign improvement in hair reduction after only a few sessions, with results that can last for months or even years with proper maintenance. Soprano ICE is suitable for all skin types and is especially effective for those with darker skin tones, thanks to its unique combination of laser wavelengths. If you’re tired of the endless chore of shaving, waxing, or plucking, we invite you to book an appointment online at Estevez Aesthetics Medical Spa in Las Vegas, NV, and experience the transformative power of Soprano ICE.',
 
@@ -228,13 +227,13 @@ class ServiceSeeder extends Seeder
                 'is_how_works' => false,
                 'banner_image' => 'backend/images/laser.jpg',
                 'created_at' => now(),
-           ],
-           [
+            ],
+            [
                 'service_id' => 2,
                 'name' => 'Clear Lift (Non-ablative rejuvenation)',
                 'title' => 'Advanced Laser Hair Removal for Silky Skin Without the Hassle',
                 'sub_title' => 'Laser Hair Removal with Esteves Aesthetics ',
-                'description' =>  'Soprano ICE is a state-of-the-art laser hair removal system that offers a comprehensive and effective solution for unwanted hair. Available at Estevez Aesthetics Medical Spa in Las Vegas, NV, this advanced technology combines three distinct laser wavelengths in a single handpiece, allowing for the treatment of a wide range of patients and hair types. The system is designed to administer treatments quickly and comfortably, ensuring optimal clinical outcomes. Whether you want to remove hair from your face, arms, legs, or more intimate areas, Soprano ICE has you covered.
+                'description' => 'Soprano ICE is a state-of-the-art laser hair removal system that offers a comprehensive and effective solution for unwanted hair. Available at Estevez Aesthetics Medical Spa in Las Vegas, NV, this advanced technology combines three distinct laser wavelengths in a single handpiece, allowing for the treatment of a wide range of patients and hair types. The system is designed to administer treatments quickly and comfortably, ensuring optimal clinical outcomes. Whether you want to remove hair from your face, arms, legs, or more intimate areas, Soprano ICE has you covered.
 
                 The results of Soprano ICE are both immediate and long-lasting. Most patients see a sign improvement in hair reduction after only a few sessions, with results that can last for months or even years with proper maintenance. Soprano ICE is suitable for all skin types and is especially effective for those with darker skin tones, thanks to its unique combination of laser wavelengths. If you’re tired of the endless chore of shaving, waxing, or plucking, we invite you to book an appointment online at Estevez Aesthetics Medical Spa in Las Vegas, NV, and experience the transformative power of Soprano ICE.',
 
@@ -258,13 +257,13 @@ class ServiceSeeder extends Seeder
                 'is_how_works' => false,
                 'banner_image' => 'backend/images/lift.jpg',
                 'created_at' => now(),
-           ],
-           [
+            ],
+            [
                 'service_id' => 2,
                 'name' => 'Dye-VL (Pigmentation & Vascular Lesions)',
                 'title' => 'Dye-VL Treatment for Pigmentation & Vascular Lesions',
                 'sub_title' => 'Target Unwanted Spots and Redness with Precision & Care',
-                'description' =>  'At Esteves Aesthetics in Las Vegas, NV, we offer Dye-VL technology — a powerful, non-invasive solution designed to treat a variety of skin pigmentation and vascular issues such as sunspots, age spots, rosacea, facial veins, and broken capillaries. This advanced light-based therapy helps restore a more even, radiant complexion without harsh chemicals or downtime.
+                'description' => 'At Esteves Aesthetics in Las Vegas, NV, we offer Dye-VL technology — a powerful, non-invasive solution designed to treat a variety of skin pigmentation and vascular issues such as sunspots, age spots, rosacea, facial veins, and broken capillaries. This advanced light-based therapy helps restore a more even, radiant complexion without harsh chemicals or downtime.
 
                 Dye-VL (Dye-Filtered Pulsed Light) is a next-generation treatment that combines the benefits of traditional pulsed light with a precision dye filter to effectively target melanin (pigment) and hemoglobin (blood vessels) in the skin. It delivers intense light energy in a controlled, focused way — making it especially effective for reducing brown spots, redness, and vascular lesions while preserving the surrounding skin. Unlike older IPL treatments, Dye-VL provides enhanced specificity, meaning faster results with less risk of irritation, making it ideal for sensitive skin types and delicate areas such as the face, neck, and chest.',
 
@@ -288,13 +287,13 @@ class ServiceSeeder extends Seeder
                 'is_how_works' => false,
                 'banner_image' => 'backend/images/dye.jpg',
                 'created_at' => now(),
-           ],
-           [
+            ],
+            [
                 'service_id' => 2,
                 'name' => 'Nail Fungus Laser',
                 'title' => 'Clearer, Healthier Nails Without the Chemicals or Downtime',
                 'sub_title' => 'Gentle. Effective. No Downtime.',
-                'description' =>  'Laser Nail Fungus Therapy is a cutting-edge treatment designed to effectively combat nail fungal infections, which often manifest as discolored or rough-textured nails. At Estevez Aesthetics, we use the state-of-the-art Harmony XL PRO laser device to target and eliminate the underlying fungus, offering a more effective solution than over-the-counter creams. Laser Nail Fungus Therapy is ideal for anyone suffering from persistent nail fungus on their fingers or toes. If you’re experiencing symptoms of a fungal infection, our experienced providers can help.
+                'description' => 'Laser Nail Fungus Therapy is a cutting-edge treatment designed to effectively combat nail fungal infections, which often manifest as discolored or rough-textured nails. At Estevez Aesthetics, we use the state-of-the-art Harmony XL PRO laser device to target and eliminate the underlying fungus, offering a more effective solution than over-the-counter creams. Laser Nail Fungus Therapy is ideal for anyone suffering from persistent nail fungus on their fingers or toes. If you’re experiencing symptoms of a fungal infection, our experienced providers can help.
 
                 Results from Laser Nail Fungus Therapy can be significant even after just one session, although most patients require 3 – 4 treatments to completely eradicate the fungus. Each Laser Nail Fungus session is spaced several weeks apart to ensure optimal results. If you’re tired of dealing with stubborn nail fungus and are looking for a long-lasting solution, schedule an appointment at Estevez Aesthetics in Las Vegas, NV. Our experienced team is here to help you reclaim the health and appearance of your nails!',
 
@@ -318,13 +317,13 @@ class ServiceSeeder extends Seeder
                 'is_process' => false,
                 'banner_image' => 'backend/images/nail.jpg',
                 'created_at' => now(),
-           ],
-           [
+            ],
+            [
                 'service_id' => 2,
                 'name' => 'Tattoo Removal',
                 'title' => 'Reveal the Skin You Were Meant to Have',
                 'sub_title' => 'Gentle. Effective. No Downtime.',
-                'description' =>  ' At Esteves Aesthetics, we combine cutting-edge laser technology with our deep understanding of skin health. We don’t just remove ink; we care for your skin throughout the process, ensuring a result you can feel confident about.',
+                'description' => ' At Esteves Aesthetics, we combine cutting-edge laser technology with our deep understanding of skin health. We don’t just remove ink; we care for your skin throughout the process, ensuring a result you can feel confident about.',
 
                 'is_definition' => true,
                 'is_benefits' => true,
@@ -346,13 +345,13 @@ class ServiceSeeder extends Seeder
                 'is_process' => true,
                 'banner_image' => 'backend/images/tatto.jpg',
                 'created_at' => now(),
-           ],
-           [
+            ],
+            [
                 'service_id' => 3,
                 'name' => 'Custom Facials',
                 'title' => 'Harmonize Your Natural Beauty',
                 'sub_title' => null,
-                'description' =>  'Facial Balancing at Esteves Aesthetics is a refined, artistic approach to enhancing your natural features while restoring harmony and proportion to your face. As we age, volume loss, skin laxity, and changes in facial structure can create imbalance. Our expert practitioners use a combination of advanced injectables and cutting-edge techniques to rejuvenate and rebalance your appearance—helping you look like the best version of yourself, refreshed and radiant.',
+                'description' => 'Facial Balancing at Esteves Aesthetics is a refined, artistic approach to enhancing your natural features while restoring harmony and proportion to your face. As we age, volume loss, skin laxity, and changes in facial structure can create imbalance. Our expert practitioners use a combination of advanced injectables and cutting-edge techniques to rejuvenate and rebalance your appearance—helping you look like the best version of yourself, refreshed and radiant.',
 
                 'is_definition' => true,
                 'is_benefits' => true,
@@ -374,13 +373,13 @@ class ServiceSeeder extends Seeder
                 'is_process' => true,
                 'banner_image' => 'backend/images/facial.jpg',
                 'created_at' => now(),
-           ],
-           [
+            ],
+            [
                 'service_id' => 3,
                 'name' => 'Chemical Peels',
                 'title' => 'Reveal Your Skin’s Natural Radiance',
                 'sub_title' => null,
-                'description' =>  'Facial Balancing at Esteves Aesthetics is a refined, artistic approach to enhancing your natural features while restoring harmony and proportion to your face. As we age, volume loss, skin laxity, and changes in facial structure can create imbalance. Our expert practitioners use a combination of advanced injectables and cutting-edge techniques to rejuvenate and rebalance your appearance—helping you look like the best version of yourself, refreshed and radiant.',
+                'description' => 'Facial Balancing at Esteves Aesthetics is a refined, artistic approach to enhancing your natural features while restoring harmony and proportion to your face. As we age, volume loss, skin laxity, and changes in facial structure can create imbalance. Our expert practitioners use a combination of advanced injectables and cutting-edge techniques to rejuvenate and rebalance your appearance—helping you look like the best version of yourself, refreshed and radiant.',
 
                 'is_definition' => true,
                 'is_benefits' => true,
@@ -402,13 +401,13 @@ class ServiceSeeder extends Seeder
                 'is_process' => true,
                 'banner_image' => 'backend/images/facial.jpg',
                 'created_at' => now(),
-           ],
-           [
+            ],
+            [
                 'service_id' => 3,
                 'name' => 'Custom Facials',
                 'title' => 'Facial Balancing at Esteves Aesthetics',
                 'sub_title' => 'Balance, Beauty, Glow',
-                'description' =>  'At Esteves Aesthetics, facial balancing is more than just enhancing your appearance—it’s about restoring harmony to the features that make you uniquely beautiful. As we age, subtle shifts in facial proportions can lead to a look that feels unfamiliar. You might notice volume loss, asymmetry, or sagging in specific areas, even if you can’t quite define what’s changed.
+                'description' => 'At Esteves Aesthetics, facial balancing is more than just enhancing your appearance—it’s about restoring harmony to the features that make you uniquely beautiful. As we age, subtle shifts in facial proportions can lead to a look that feels unfamiliar. You might notice volume loss, asymmetry, or sagging in specific areas, even if you can’t quite define what’s changed.
 
                 Facial balancing is a non-surgical, highly personalized treatment that gently corrects these imbalances using precise dermal fillers and other advanced techniques. By adjusting contours in key areas like the cheeks, chin, jawline, and lips, we help bring your facial features back into alignment leaving you looking refreshed, rested, and naturally radiant.',
 
@@ -432,7 +431,7 @@ class ServiceSeeder extends Seeder
                 'is_process' => false,
                 'banner_image' => 'backend/images/custome.jpg',
                 'created_at' => now(),
-           ],
+            ],
         ]);
     }
 }

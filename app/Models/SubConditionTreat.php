@@ -17,5 +17,4 @@ class SubConditionTreat extends Model
     {
         return $this->hasOne(SubConditionTreatDetails::class);
     }
-
 }

@@ -1,8 +1,8 @@
 <?php
 
-use Illuminate\Support\Str;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 /**
  * Upload to Public Folder
@@ -12,20 +12,21 @@ use Illuminate\Support\Facades\Storage;
  * @param  string  $directory
  * @return string
  */
-function uploadImage($file, $folder) {
-    if (!$file->isValid()) {
+function uploadImage($file, $folder)
+{
+    if (! $file->isValid()) {
         return null;
     }
 
-    $imageName = Str::slug(time()) . rand() . '.' . $file->extension();
-    $path      = public_path('uploads/' . $folder);
-    if (!file_exists($path)) {
+    $imageName = Str::slug(time()).rand().'.'.$file->extension();
+    $path = public_path('uploads/'.$folder);
+    if (! file_exists($path)) {
         mkdir($path, 0755, true);
     }
     $file->move($path, $imageName);
-    return 'uploads/' . $folder . '/' . $imageName;
-}
 
+    return 'uploads/'.$folder.'/'.$imageName;
+}
 
 /**
  * Upload to Storage Folder
@@ -33,21 +34,21 @@ function uploadImage($file, $folder) {
  *
  * @return string
  */
-function storeFile($file, $folder) {
-    if (!$file->isValid()) {
+function storeFile($file, $folder)
+{
+    if (! $file->isValid()) {
         return null;
     }
 
     // Generate a unique file name
-    $fileName = Str::slug(time() . '-' . uniqid()) . '.' . $file->getClientOriginalExtension();
+    $fileName = Str::slug(time().'-'.uniqid()).'.'.$file->getClientOriginalExtension();
 
     // Store the file in the specified folder within the storage/app directory
     $filePath = $file->storeAs($folder, $fileName, 'public');
 
     // Return the file path for reference
-    return 'storage/' . $filePath; // e.g., "folder/filename.extension"
+    return 'storage/'.$filePath; // e.g., "folder/filename.extension"
 }
-
 
 /**
  * Delete an image and return a boolean.
@@ -59,7 +60,7 @@ function deleteImage($imageUrl)
 {
     try {
         // Check if $imageUrl is a valid string
-        if (is_string($imageUrl) && !empty($imageUrl)) {
+        if (is_string($imageUrl) && ! empty($imageUrl)) {
             // Extract the relative path from the URL
             $parsedUrl = parse_url($imageUrl);
             $relativePath = $parsedUrl['path'] ?? '';
@@ -71,6 +72,7 @@ function deleteImage($imageUrl)
             if (Storage::disk('public')->exists($relativePath)) {
                 // Delete the image if it exists
                 Storage::disk('public')->delete($relativePath);
+
                 return true;
             } else {
                 // Return false if the image does not exist
@@ -86,14 +88,12 @@ function deleteImage($imageUrl)
     }
 }
 
-
-
 /**
  * Generate a unique slug for the given model and title.
  *
- * @param string $title
- * @param string $table
- * @param string $slugColumn
+ * @param  string  $title
+ * @param  string  $table
+ * @param  string  $slugColumn
  * @return string
  */
 function generateUniqueSlug($title, $table, $slugColumn = 'slug')
@@ -108,13 +108,12 @@ function generateUniqueSlug($title, $table, $slugColumn = 'slug')
     return $count ? "{$slug}-{$count}" : $slug;
 }
 
-
 /**
  * Generate a unique 10-character SKU for a user based on timestamp and random string,
  * ensuring it does not already exist in the specified table.
  *
- * @param int $userId The user ID for whom the SKU is generated.
- * @param string $tableName The name of the table in which to check for SKU uniqueness.
+ * @param  int  $userId  The user ID for whom the SKU is generated.
+ * @param  string  $tableName  The name of the table in which to check for SKU uniqueness.
  * @return string The generated SKU.
  */
 function generateUniqueSKU($table, $column, $length = 10)
