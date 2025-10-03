@@ -14,6 +14,7 @@ use App\Http\Controllers\Web\Backend\CMS\StuffController;
 use App\Http\Controllers\Web\Backend\ConditionTreat\ConditionTreatConfigController;
 use App\Http\Controllers\Web\Backend\ConditionTreat\ConditionTreatController;
 use App\Http\Controllers\Web\Backend\ConditionTreat\SubConditionTreatDetailsController;
+use App\Http\Controllers\Web\Backend\Contact\ContactController;
 use App\Http\Controllers\Web\Backend\CouponController;
 use App\Http\Controllers\Web\Backend\DashboardController;
 use App\Http\Controllers\Web\Backend\FaqController;
@@ -224,3 +225,9 @@ Route::controller(TestimonialController::class)->prefix('/testimonial')->name('a
 });
 
 Route::resource('/coupon',CouponController::class)->names('admin.coupon');
+
+Route::controller(ContactController::class)->prefix('/contact')->name('admin.contact.')->group(function () {
+   Route::get("/contact-lists", 'index')->name('index');
+   Route::get('/contact/{id}/show','show')->name('show');
+   Route::delete('/contact/{id}/delete','destroy')->name('destroy');
+});

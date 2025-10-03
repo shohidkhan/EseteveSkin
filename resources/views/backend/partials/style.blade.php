@@ -30,6 +30,8 @@
         display: unset !important;
     }
 </style>
+
+@stack('styles')
 {{-- dropify and ck-editor end --}}
 
 {{-- toastr start --}}

@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\Blo\BlogController;
 use App\Http\Controllers\Api\Cart\CartController;
 use App\Http\Controllers\Api\CMS\HomeController;
 use App\Http\Controllers\Api\ConditionTreat\ConditionTreatController;
+use App\Http\Controllers\Api\ContactController;
 use App\Http\Controllers\Api\DynamicPageController;
 use App\Http\Controllers\Api\FaqController;
 use App\Http\Controllers\Api\ServiceContent\ServiceContentController;
@@ -102,3 +103,6 @@ Route::get('/after-before-categories', [AfterBeforeGalleryController::class, 'in
 Route::get('/after-before-galleries/{id}', [AfterBeforeGalleryController::class, 'getAfterBeforeGalleries']);
 Route::get('/after-before-single-image/{id}', [AfterBeforeGalleryController::class, 'getAfterBeforeSingleImage']);
 Route::get('/testimonials', [TestimonialController::class, 'index']);
+
+
+Route::post("/contact-us", [ContactController::class, 'contactUs']);
