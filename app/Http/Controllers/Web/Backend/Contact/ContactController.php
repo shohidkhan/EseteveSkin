@@ -24,6 +24,7 @@ class ContactController extends Controller
                 ->addIndexColumn()
                 ->addColumn('message', function ($data) {
                     $short = strlen($data->message) > 60 ? substr($data->message, 0, 60).'...' : $data->message;
+
                     return $short;
                 })
                 ->addColumn('action', function ($data) {
@@ -36,21 +37,25 @@ class ContactController extends Controller
                                 </a>
                             </div>';
                 })
-                ->rawColumns([ 'action','message'])
+                ->rawColumns(['action', 'message'])
                 ->make(true);
         }
 
         return view('backend.layouts.contact.index', compact('data'));
     }
 
+    public function show($id)
+    {
+        $data = Contact::find($id);
 
-    public function show($id){
-        $data  =  Contact::find($id);
         return view('backend.layouts.contact.show', compact('data'));
     }
-    public function destroy($id){
-        $data  =  Contact::find($id);
+
+    public function destroy($id)
+    {
+        $data = Contact::find($id);
         $data->delete();
+
         return response()->json([
             't-success' => true,
             'message' => 'Deleted successfully.',

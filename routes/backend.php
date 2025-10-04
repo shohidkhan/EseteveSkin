@@ -217,17 +217,17 @@ Route::controller(AfterBeforeGalleryController::class)->prefix('/after-before-ga
 Route::controller(TestimonialController::class)->prefix('/testimonial')->name('admin.testimonial.')->group(function () {
     Route::get('/', 'index')->name('index');
     Route::get('/create', 'create')->name('create');
-    Route::post('/store','store')->name('store');
-    Route::get('/edit/{id}','edit')->name('edit');
-    Route::post('/update/{id}','update')->name('update');
-    Route::post('/status/{id}','statusChange')->name('status_change');
-    Route::delete('/destroy/{id}','destroy')->name('destroy');
+    Route::post('/store', 'store')->name('store');
+    Route::get('/edit/{id}', 'edit')->name('edit');
+    Route::post('/update/{id}', 'update')->name('update');
+    Route::post('/status/{id}', 'statusChange')->name('status_change');
+    Route::delete('/destroy/{id}', 'destroy')->name('destroy');
 });
 
-Route::resource('/coupon',CouponController::class)->names('admin.coupon');
+Route::resource('/coupon', CouponController::class)->names('admin.coupon');
 
 Route::controller(ContactController::class)->prefix('/contact')->name('admin.contact.')->group(function () {
-   Route::get("/contact-lists", 'index')->name('index');
-   Route::get('/contact/{id}/show','show')->name('show');
-   Route::delete('/contact/{id}/delete','destroy')->name('destroy');
+    Route::get('/contact-lists', 'index')->name('index');
+    Route::get('/contact/{id}/show', 'show')->name('show');
+    Route::delete('/contact/{id}/delete', 'destroy')->name('destroy');
 });

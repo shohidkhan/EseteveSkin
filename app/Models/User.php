@@ -72,7 +72,8 @@ class User extends Authenticatable implements CanAccessAnalyticsDashboard, JWTSu
         ];
     }
 
-    public function carts(){
-        return $this->hasMany(Cart::class,'user_id','id');
+    public function carts()
+    {
+        return $this->hasMany(Cart::class, 'user_id', 'id');
     }
 }

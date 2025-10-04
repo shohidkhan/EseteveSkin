@@ -141,6 +141,4 @@ class CouponController extends Controller
             'message' => 'Deleted successfully.',
         ]);
     }
-
-
 }

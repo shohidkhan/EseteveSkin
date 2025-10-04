@@ -366,7 +366,7 @@ class SubServiceDetailsController extends Controller
                     'versa_title' => $request->versa_title ?? null,
                     'versa_sub_title' => $request->versa_sub_title ?? null,
                     'versa_description' => $request->versa_description ?? null,
-                ]);
+            ]);
 
             // FAQ Section
             $questions = collect($request->question);
@@ -393,8 +393,8 @@ class SubServiceDetailsController extends Controller
             $benefit_descriptions = collect($request->benefit_description);
             $benefit_images = $request->file('benefit_image', []); // safe array
 
-            if ($benefit_descriptions->isNotEmpty()) {
-                foreach ($benefit_descriptions as $index => $benefit) {
+            if ($benefit_titles->isNotEmpty()) {
+                foreach ($benefit_titles as $index => $benefit) {
                     // Skip if everything is empty
                     if (
                         empty($benefit_titles[$index]) &&
@@ -414,7 +414,7 @@ class SubServiceDetailsController extends Controller
                         'sub_service_id' => $id,
                         'benefit_title' => $benefit_titles[$index] ?? null,
                         'benefit_sub_title' => $benefit_sub_titles[$index] ?? null,
-                        'benefit_description' => $benefit ?? null,
+                        'benefit_description' => $benefit_descriptions[$index] ?? null,
                         'benefit_icon' => $imageName,
                     ]);
                 }

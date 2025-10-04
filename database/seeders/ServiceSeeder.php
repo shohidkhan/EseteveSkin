@@ -3,7 +3,12 @@
 namespace Database\Seeders;
 
 use App\Models\Service;
+use App\Models\ServiceFaq;
 use App\Models\SubService;
+use App\Models\SubServiceBenefit;
+use App\Models\SubServiceDetails;
+use App\Models\SubServiceOption;
+use App\Models\SubServiceProcedure;
 use Illuminate\Database\Seeder;
 
 class ServiceSeeder extends Seeder
@@ -437,5 +442,575 @@ class ServiceSeeder extends Seeder
                 'created_at' => now(),
             ],
         ]);
+
+
+
+        SubServiceDetails::insert([
+
+
+
+
+        [
+                'sub_service_id' => 1,
+                // definition
+                'definition_title'=>"The Science Behind Botox",
+                'definition_sub_title'=>"What Is Botox",
+                'definition_description'=>"Botox is a popular, non-surgical cosmetic treatment that uses a purified form of botulinum toxin to temporarily relax targeted facial muscles, reducing the appearance of fine lines and wrinkles. It works by blocking nerve signals that cause muscles to contract, resulting in smoother, more youthful-looking skin. Commonly used to treat areas such as forehead lines, frown lines, and crow’s feet, Botox is a quick, minimally invasive procedure with little to no downtime. In addition to its aesthetic benefits, Botox is also used for various medical purposes, including treating migraines, excessive sweating, and muscle spasms. The results typically become visible within a few days and can last for several months, making it a highly sought-after solution for both cosmetic enhancement and therapeutic relief.",
+                'definition_image'=>'backend/images/botox_def.png',
+
+                // benefits
+                "benefits_title"=> "The Transformative Benefits of Botox",
+                "benefits_sub_title"=> null,
+                "benefits_description"=> "Experience the power of advanced aesthetic science to smooth fine lines, refresh tired features, and restore a youthful, natural-looking radiance that enhances your confidence every day.",
+                "benefits_image"=> null,
+
+                //candidate
+                "candidate_title"=> "Who Should Consider Botox?",
+                "candidate_sub_title"=> null,
+                "candidate_description"=> "Botox is an excellent option for individuals looking to reduce the appearance of fine lines and wrinkles caused by repetitive facial expressions, such as frowning, squinting, or smiling. Ideal candidates are generally healthy adults who wish to achieve a smoother, more refreshed look without surgery or extensive downtime. It is particularly effective for treating crow’s feet, forehead lines, and frown lines between the brows. Botox may also be suitable for those seeking to prevent the early signs of aging before wrinkles become deeply set. However, individuals who are pregnant, breastfeeding, or have certain neurological conditions should avoid Botox.",
+                "candidate_image" => null,
+
+
+                //procedure
+                "procedure_title" => "What to Expect Before Your Botox Treatment",
+                "procedure_sub_title" => "Procedure",
+                "procedure_description" => "Before receiving Botox, a thorough consultation is essential to ensure the treatment is safe, effective, and tailored to your needs. During your appointment, your provider will discuss your aesthetic goals, review your medical history, and assess your facial anatomy to determine the best injection sites and dosage for optimal results. This is also the time to address any questions or concerns you may have about the procedure, recovery, and expected outcomes. In preparation for Botox, you may be advised to avoid certain medications or supplements that can increase bruising such as aspirin, ibuprofen, vitamin E, and fish oil for about a week prior to your treatment.",
+                "procedure_image" => "backend/images/botox_procedure.png",
+
+                //result
+                "result_title" =>"Botox Results, Recovery, and Aftercare,",
+                "result_sub_title" => "Smooth Results, Seamless Recovery",
+                "result_description" => "Botox delivers noticeable, natural-looking results within a few days, with full effects typically visible in about 7–14 days. The treatment requires minimal downtime, allowing most clients to resume daily activities immediately after their appointment. You may experience slight redness, swelling, or tenderness at the injection sites, which usually resolves within a few hours
+                To ensure the best outcome, we recommend avoiding strenuous exercise, excessive heat, and rubbing the treated areas for at least 24 hours. Your results can last 3–4 months, and regular maintenance sessions will help you preserve your refreshed, youthful appearance. At Esteves Aesthetics, we guide you through every step of the process from your initial consultation to post-treatment care so you can enjoy smooth, confident, and long-lasting results.",
+                "result_image" => "backend/images/botox_def.png",
+
+                //consultation
+                "consultation_title" => "Schedule Your Botox Consultation",
+                "consultation_sub_title" => null,
+                "consultation_description" => "To schedule your Botox consultation, please visit our website and contact us. We look forward to helping you achieve your aesthetic goals with Botox.",
+                "consultation_image" => null,
+                // after before
+                "after_before_title" => null,
+                "after_before_sub_title" => null,
+                "after_before_image_1" =>null,
+                "after_before_image_2" =>null,
+                "after_before_image_3" =>null,
+                //option
+                "option_title" => null,
+                "option_sub_title" => null,
+                "option_description" => null,
+                "option_image" => null,
+
+                //recovery
+                "recovery_title" => null,
+                "recovery_sub_title" => null,
+                "recovery_image" => null,
+                "recovery_description" => null,
+
+                // choose
+                "choose_title" => null,
+                "choose_sub_title" => null,
+                "choose_image" => null,
+                "choose_description" => null,
+
+                //treatment
+                "treatment_title" => null,
+                "treatment_sub_title" => null,
+                "treatment_image" => null,
+                "treatment_description" => null,
+
+                //difference
+                "difference_title" => null,
+                "difference_sub_title" => null,
+                "difference_image" => null,
+                "difference_description" => null,
+
+                //versa
+                "versa_title" => null,
+                "versa_sub_title" => null,
+                "versa_image" => null,
+                "versa_description" => null,
+
+                //technology
+                "technology_title" => null,
+                "technology_sub_title" => null,
+                "technology_image" => null,
+                "technology_description" => null,
+
+                //process
+                "process_title" => null,
+                "process_sub_title" => null,
+                "process_image" => null,
+                "process_description" => null,
+
+                //how_works
+                "how_works_title" => null,
+                "how_works_sub_title" => null,
+                "how_works_image" => null,
+                "how_works_description" => null,
+
+                //testimonial
+                "testimonial_title" => null,
+                "testimonial_sub_title" => null,
+        ],
+            // dysport
+            [
+                'sub_service_id' => 2,
+                // definition
+                'definition_title'=>"The Science Behind Smoother Skin",
+                'definition_sub_title'=>"What is Dysport",
+                'definition_description'=>"Dysport is an FDA-approved injectable treatment designed to temporarily relax specific facial muscles that cause wrinkles and fine lines. It works by targeting the underlying muscle activity responsible for dynamic wrinkles—those that appear when you frown, squint, or raise your eyebrows. By reducing this activity, Dysport smooths the skin’s surface, helping you achieve a softer, more youthful appearance without altering your natural expressions.
+
+                At Esteves Aesthetics, we use Dysport to treat common areas such as forehead lines, frown lines (glabellar lines), and crow’s feet, delivering results that are both subtle and long-lasting. Most patients notice improvements within just a few days, with effects that can last up to four months, making it a convenient and effective solution for maintaining a refreshed, confident look.",
+                'definition_image'=>'backend/images/botox_def.png',
+
+                // benefits
+                "benefits_title"=> "The Transformative Benefits of  Dysport",
+                "benefits_sub_title"=> null,
+                "benefits_description"=> "Discover how Dysport can rejuvenate your appearance by smoothing wrinkles, enhancing natural expressions, and restoring youthful confidence with fast, comfortable, and long-lasting results.",
+                "benefits_image"=> null,
+
+                //candidate
+                "candidate_title"=> "Dysport Candidates",
+                "candidate_sub_title"=> null,
+                "candidate_description"=> "The ideal candidates for Dysport are generally healthy adults who want to reduce the appearance of forehead lines, frown lines, and crow’s feet while maintaining natural facial expressions. It is perfect for those looking for a non-surgical, minimally invasive solution to rejuvenate their look. Candidates should have realistic expectations about the results and understand that maintenance treatments may be required every few months to sustain the desired effect. Dysport is suitable for a wide range of skin types and is most effective for treating early to moderate dynamic wrinkles caused by facial expressions.",
+                "candidate_image" => null,
+
+
+                //procedure
+                "procedure_title" => "What to Expect Before Your Dysport Treatment",
+                "procedure_sub_title" => "Procedure",
+                "procedure_description" => "The Dysport procedure at Esteves Aesthetics is quick, precise, and minimally invasive. After a personalized consultation to assess your facial structure and treatment goals, our skilled practitioners use fine injections to target the specific muscles responsible for dynamic wrinkles. The treatment typically takes just 10–20 minutes, depending on the number of areas being treated, and requires no downtime, allowing you to resume daily activities immediately. During the procedure, most patients experience only minimal discomfort, and our team ensures accuracy and safety at every step. The result is a smooth, natural-looking appearance that enhances your features without compromising your expressions.",
+                "procedure_image" => "backend/images/botox_procedure.png",
+
+                //result
+                "result_title" =>"What to Expect After Treatment",
+                "result_sub_title" => "Smooth Results, Seamless Recovery",
+                "result_description" => "After your Dysport treatment at Esteves Aesthetics, you can expect to see initial improvements within 2–3 days, with full results becoming visible in about one to two weeks. The effects typically last 3–4 months, after which maintenance sessions are recommended to sustain your refreshed, youthful appearance. Recovery is minimal, and most patients can return to their normal activities immediately. Some temporary redness, swelling, or mild bruising at the injection sites may occur but usually resolves within a few hours to a couple of days. To maximize results, it’s recommended to avoid strenuous exercise, excessive heat, and rubbing the treated areas for at least 24 hours. Proper aftercare ensures that your Dysport treatment delivers smooth, natural-looking, and long-lasting results.",
+                "result_image" => "backend/images/botox_def.png",
+
+                //consultation
+                "consultation_title" => "Schedule Your Botox Consultation",
+                "consultation_sub_title" => null,
+                "consultation_description" => "To schedule your Botox consultation, please visit our website and contact us. We look forward to helping you achieve your aesthetic goals with Botox.",
+                "consultation_image" => null,
+
+                // after before
+                "after_before_title" => null,
+                "after_before_sub_title" => null,
+                "after_before_image_1" =>null,
+                "after_before_image_2" =>null,
+                "after_before_image_3" =>null,
+                //option
+                "option_title" => null,
+                "option_sub_title" => null,
+                "option_description" => null,
+                "option_image" => null,
+
+                //recovery
+                "recovery_title" => null,
+                "recovery_sub_title" => null,
+                "recovery_image" => null,
+                "recovery_description" => null,
+
+                // choose
+                "choose_title" => "Why Choose Esteves Aesthetics?",
+                "choose_sub_title" => null,
+                "choose_image" => null,
+                "choose_description" => "At Esteves Aesthetics, the Botox procedure is quick, precise, and designed for your comfort. After a brief consultation to confirm your treatment plan, your provider will cleanse the area and may apply a topical numbing cream if desired. Using an ultra-fine needle, small amounts of Botox are carefully injected into the targeted muscles.",
+
+                //treatment
+                "treatment_title" => null,
+                "treatment_sub_title" => null,
+                "treatment_image" => null,
+                "treatment_description" => null,
+
+                //difference
+                "difference_title" => " Which Treatment is Right for You?",
+                "difference_sub_title" => "Dysport vs Botox",
+                "difference_image" => null,
+                "difference_description" => "Dysport and Botox are both popular injectable treatments designed to smooth wrinkles and fine lines by temporarily relaxing targeted facial muscles. While they work in similar ways, there are subtle differences that may make one more suitable for your unique goals. Dysport tends to spread more easily, making it an excellent choice for larger treatment areas like the forehead, while Botox offers precise targeting for smaller, more defined lines. The right option depends on your skin concerns, desired results, and how your body responds to each formula. At Esteves Aesthetics, our experienced team will guide you through the decision process, ensuring you receive a treatment plan that delivers the most natural, rejuvenating results possible.",
+
+                //versa
+                "versa_title" => null,
+                "versa_sub_title" => null,
+                "versa_image" => null,
+                "versa_description" => null,
+
+                //technology
+                "technology_title" => null,
+                "technology_sub_title" => null,
+                "technology_image" => null,
+                "technology_description" => null,
+
+                //process
+                "process_title" => null,
+                "process_sub_title" => null,
+                "process_image" => null,
+                "process_description" => null,
+
+                //how_works
+                "how_works_title" => null,
+                "how_works_sub_title" => null,
+                "how_works_image" => null,
+                "how_works_description" => null,
+
+                //testimonial
+                "testimonial_title" => null,
+                "testimonial_sub_title" => null,
+            ],
+            [
+                'sub_service_id' => 3,
+                // definition
+                'definition_title'=>"Restoring Volume and Fullness",
+                'definition_sub_title'=>"What is Dermal Fillers.",
+                'definition_description'=>"Dysport is an FDA-approved injectable treatment designed to temporarily relax specific facial muscles that cause wrinkles and fine lines. It works by targeting the underlying muscle activity responsible for dynamic wrinkles—those that appear when you frown, squint, or raise your eyebrows. By reducing this activity, Dysport smooths the skin’s surface, helping you achieve a softer, more youthful appearance without altering your natural expressions.
+
+                At Esteves Aesthetics, we use Dysport to treat common areas such as forehead lines, frown lines (glabellar lines), and crow’s feet, delivering results that are both subtle and long-lasting. Most patients notice improvements within just a few days, with effects that can last up to four months, making it a convenient and effective solution for maintaining a refreshed, confident look.",
+                'definition_image'=>'backend/images/botox_def.png',
+
+                // benefits
+                "benefits_title"=> "The Transformative Benefits of  Dysport",
+                "benefits_sub_title"=> null,
+                "benefits_description"=> "Discover how Dysport can rejuvenate your appearance by smoothing wrinkles, enhancing natural expressions, and restoring youthful confidence with fast, comfortable, and long-lasting results.",
+                "benefits_image"=> null,
+
+                //candidate
+                "candidate_title"=> "Dysport Candidates",
+                "candidate_sub_title"=> null,
+                "candidate_description"=> null,
+                "candidate_image" => null,
+
+
+                //procedure
+                "procedure_title" => "What Makes Revanesse Versa Unique?",
+                "procedure_sub_title" => "Procedure",
+                "procedure_description" => null,
+                "procedure_image" =>null,
+
+                //result
+                "result_title" =>null,
+                "result_sub_title" => null,
+                "result_description" => null,
+                "result_image" => null,
+
+                //consultation
+                "consultation_title" => "Schedule Your Botox Consultation",
+                "consultation_sub_title" => null,
+                "consultation_description" => "To schedule your Botox consultation, please visit our website and contact us. We look forward to helping you achieve your aesthetic goals with Botox.",
+                "consultation_image" => null,
+
+                // after before
+                "after_before_title" => null,
+                "after_before_sub_title" => null,
+                "after_before_image_1" =>null,
+                "after_before_image_2" =>null,
+                "after_before_image_3" =>null,
+                //option
+                "option_title" => "Dermal Filler Options",
+                "option_sub_title" => null,
+                "option_description" => "nullWe provide a wide variety of dermal fillers to address different areas of concern. Each option is chosen based on your goals and aesthetic needs",
+                "option_image" => null,
+
+                //recovery
+                "recovery_title" => null,
+                "recovery_sub_title" => null,
+                "recovery_image" => null,
+                "recovery_description" => null,
+
+                // choose
+                "choose_title" => null,
+                "choose_sub_title" => null,
+                "choose_image" => null,
+                "choose_description" => null,
+
+                //treatment
+                "treatment_title" => null,
+                "treatment_sub_title" => null,
+                "treatment_image" => null,
+                "treatment_description" => null,
+
+                //difference
+                "difference_title" => null,
+                "difference_sub_title" => null,
+                "difference_image" => null,
+                "difference_description" => null,
+
+                //versa
+                "versa_title" => "What is Revanesse Versa?",
+                "versa_sub_title" => "Revanesse@ Versa TM",
+                "versa_image" => null,
+                "versa_description" => "Revanesse Versa is an innovative dermal filler designed to reduce wrinkles and folds, especially in the nose-to-mouth area. Its unique formula helps minimize swelling and provides smooth, natural results. Many patients prefer Versa for its refined finish and reliable outcomes, making it a great option for those looking for subtle yet noticeable improvements.",
+
+                //technology
+                "technology_title" => null,
+                "technology_sub_title" => null,
+                "technology_image" => null,
+                "technology_description" => null,
+
+                //process
+                "process_title" => null,
+                "process_sub_title" => null,
+                "process_image" => null,
+                "process_description" => null,
+
+                //how_works
+                "how_works_title" => null,
+                "how_works_sub_title" => null,
+                "how_works_image" => null,
+                "how_works_description" => null,
+
+                //testimonial
+                "testimonial_title" => null,
+                "testimonial_sub_title" => null,
+            ],
+        ]);
+
+
+        SubServiceBenefit::insert([
+
+            // for botox sub service id 1 start
+            [
+                'sub_service_id' => 1,
+                'benefit_title' => 'Fine lines and wrinkles are reduced',
+                'benefit_sub_title' =>null ,
+                'benefit_description' => null,
+                'benefit_icon' =>null ,
+            ],
+            [
+                'sub_service_id' => 1,
+                'benefit_title' => 'Long-lasting effects',
+                'benefit_sub_title' =>null ,
+                'benefit_description' => null,
+                'benefit_icon' =>null ,
+            ],
+            [
+                'sub_service_id' => 1,
+                'benefit_title' => 'Little to no downtime',
+                'benefit_sub_title' =>null ,
+                'benefit_description' => null,
+                'benefit_icon' =>null ,
+            ],
+            [
+                'sub_service_id' => 1,
+                'benefit_title' => 'Quick treatment sessions',
+                'benefit_sub_title' =>null ,
+                'benefit_description' => null,
+                'benefit_icon' =>null ,
+            ],
+            [
+                'sub_service_id' => 1,
+                'benefit_title' => 'Quick treatment sessions',
+                'benefit_sub_title' =>null ,
+                'benefit_description' => null,
+                'benefit_icon' =>null ,
+            ],
+            [
+                'sub_service_id' => 1,
+                'benefit_title' => 'Safe and FDA-approved',
+                'benefit_sub_title' =>null ,
+                'benefit_description' => null,
+                'benefit_icon' =>null ,
+            ],
+            [
+                'sub_service_id' => 1,
+                'benefit_title' => 'Enhances the overall facial appearance',
+                'benefit_sub_title' =>null ,
+                'benefit_description' => null,
+                'benefit_icon' =>null ,
+            ],
+            [
+                'sub_service_id' => 1,
+                'benefit_title' => 'Customizable to individual needs',
+                'benefit_sub_title' =>null ,
+                'benefit_description' => null,
+                'benefit_icon' =>null ,
+            ],
+            [
+                'sub_service_id' => 1,
+                'benefit_title' => 'Can prevent the formation of new wrinkles',
+                'benefit_sub_title' =>null ,
+                'benefit_description' => null,
+                'benefit_icon' =>null ,
+            ],
+            // for dysport sub service id 1 end
+
+            // for dysport sub service id 2 start
+            [
+                'sub_service_id' => 2,
+                'benefit_title' => 'Fine lines and wrinkles are reduced',
+                'benefit_sub_title' =>null ,
+                'benefit_description' => null,
+                'benefit_icon' =>null ,
+            ],
+            [
+                'sub_service_id' => 2,
+                'benefit_title' => 'Long-lasting effects',
+                'benefit_sub_title' =>null ,
+                'benefit_description' => null,
+                'benefit_icon' =>null ,
+            ],
+            [
+                'sub_service_id' => 2,
+                'benefit_title' => 'Little to no downtime',
+                'benefit_sub_title' =>null ,
+                'benefit_description' => null,
+                'benefit_icon' =>null ,
+            ],
+            [
+                'sub_service_id' => 2,
+                'benefit_title' => 'Quick treatment sessions',
+                'benefit_sub_title' =>null ,
+                'benefit_description' => null,
+                'benefit_icon' =>null ,
+            ],
+            [
+                'sub_service_id' => 2,
+                'benefit_title' => 'Quick treatment sessions',
+                'benefit_sub_title' =>null ,
+                'benefit_description' => null,
+                'benefit_icon' =>null ,
+            ],
+            [
+                'sub_service_id' => 2,
+                'benefit_title' => 'Safe and FDA-approved',
+                'benefit_sub_title' =>null ,
+                'benefit_description' => null,
+                'benefit_icon' =>null ,
+            ],
+            [
+                'sub_service_id' => 2,
+                'benefit_title' => 'Enhances the overall facial appearance',
+                'benefit_sub_title' =>null ,
+                'benefit_description' => null,
+                'benefit_icon' =>null ,
+            ],
+            [
+                'sub_service_id' => 2,
+                'benefit_title' => 'Customizable to individual needs',
+                'benefit_sub_title' =>null ,
+                'benefit_description' => null,
+                'benefit_icon' =>null ,
+            ],
+            [
+                'sub_service_id' => 2,
+                'benefit_title' => 'Can prevent the formation of new wrinkles',
+                'benefit_sub_title' =>null ,
+                'benefit_description' => null,
+                'benefit_icon' =>null ,
+            ],
+            // for dysport sub service id 2 end
+        ]);
+
+
+        ServiceFaq::insert([
+            //for botox sub service id 1 start
+            [
+                "sub_service_id" => 1,
+                "question" => "What is Botox?",
+                "answer" => "Botox is a non-invasive treatment that uses a small dose of botulinum toxin to relax facial muscles, resulting in smoother, more youthful appearance.",
+            ],
+            [
+                "sub_service_id" => 1,
+                "question" => "How long does Botox last?",
+                "answer" => "Botox results typically last between 3 to 4 months. Over time, muscle activity gradually returns, and fine lines or wrinkles may reappear. Regular maintenance sessions can help extend and maintain your results.",
+            ],
+            [
+                "sub_service_id" => 1,
+                "question" => "Does Botox require a recovery period?",
+                "answer" => "No, Botox does not require a recovery period. You can resume daily activities immediately after your appointment.",
+            ],
+            [
+                "sub_service_id" => 1,
+                "question" => "Are there any side effects or risks associated with Botox?",
+                "answer" => "Botox is a non-invasive treatment, and there are no known side effects or risks associated with it.",
+            ],
+            //for botox sub service id 1 end
+
+            //for botox sub service id 2 start
+            [
+                "sub_service_id" => 2,
+                "question" => "What is dysport",
+                "answer" => "Botox is a non-invasive treatment that uses a small dose of botulinum toxin to relax facial muscles, resulting in smoother, more youthful appearance.",
+            ],
+            [
+                "sub_service_id" => 2,
+                "question" => "What is Dysport and how is it different from Botox?",
+                "answer" => "Dysport and Botox are both neuromodulators used to relax facial muscles and reduce wrinkles. Dysport spreads more easily, making it ideal for larger areas like the forehead, while Botox allows precise targeting for smaller areas. Both produce natural-looking, long-lasting results.",
+            ],
+            //for botox sub service id 2 end
+            //for dermal sub service id 3 start
+            [
+                "sub_service_id" =>3,
+                "question" => "What is dermal fillers?",
+                "answer" => "Botox is a non-invasive treatment that uses a small dose of botulinum toxin to relax facial muscles, resulting in smoother, more youthful appearance.",
+            ],
+            [
+                "sub_service_id" =>3,
+                "question" => "How long do dermal fillers last?",
+                "answer" => "Depending on the filler type and treatment area, results usually last between 6 and 18 months.",
+            ],
+            //for dermal sub service id 3 end
+        ]);
+
+        SubServiceOption::insert([
+
+            // for dermal fillers
+            [
+                'sub_service_id' => 3,
+                'option_name' => 'Restylane Lyft with Lidocaine',
+                'option_description' => "Formulated for deeper injection, Restylane Lyft is ideal for restoring volume to the cheeks and midface. It provides a lifting effect that softens sagging skin and redefines facial contours.",
+            ],
+            [
+                'sub_service_id' => 3,
+                'option_name' => 'Restylane Kysse',
+                'option_description' => "Specially designed for lips, Restylane Kysse enhances volume while maintaining flexibility for natural movement. Whether you want to subtly define your lip border or achieve a fuller pout, this filler delivers smooth, soft, and kissable results that look and feel natural—without compromising expression.",
+            ],
+            [
+                'sub_service_id' => 3,
+                'option_name' => 'Restylane Defyne',
+                'option_description' => "A perfect choice for moderate wrinkles and folds, Restylane Refyne smooths lines while adapting seamlessly to facial movement. It’s often chosen by patients seeking subtle improvements that rejuvenate without being obvious, creating a natural, rested appearance.",
+            ],
+            [
+                'sub_service_id' => 3,
+                'option_name' => 'Restylane Contour',
+                'option_description' => "Developed specifically for cheek enhancement, Restylane Contour restores volume and definition in the midface while maintaining a soft, natural look. Its flexible formula allows for natural expression and durability, making it an excellent option for sculpting youthful, lifted contours.",
+            ],
+        ]);
+
+
+        SubServiceProcedure::insert([
+
+            // for dermal fillers sub service id 3
+
+            [
+                'sub_service_id' => 3,
+                'procedure_name' => "Boosts self-confidence and appearance",
+            ],
+            [
+                'sub_service_id' => 3,
+                'procedure_name' => "Boosts self-confidence and appearance",
+            ],
+            [
+                'sub_service_id' => 3,
+                'procedure_name' => "Prevents wrinkles from forming",
+            ],
+            [
+                'sub_service_id' => 3,
+                'procedure_name' => "Suitable for both men and women",
+            ],
+            [
+                'sub_service_id' => 3,
+                'procedure_name' => "Effects last up to four months",
+            ],
+            [
+                'sub_service_id' => 3,
+                'procedure_name' => "Results appear within a few days",
+            ],
+
+
+
+        ]);
+
     }
 }

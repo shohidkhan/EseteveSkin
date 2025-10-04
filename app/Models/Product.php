@@ -15,9 +15,8 @@ class Product extends Model
         return $this->hasMany(ProductBenefit::class);
     }
 
-
     public function carts()
     {
-        return $this->hasMany(Cart::class,'product_id');
+        return $this->hasMany(Cart::class, 'product_id');
     }
 }

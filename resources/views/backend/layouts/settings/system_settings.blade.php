@@ -67,16 +67,39 @@
                                         @enderror
                                     </div>
                                 </div>
-                            </div>
-
-                            <div class="row">
                                 <div class="col-md-6 mt-4">
                                     <div class="input-style-1">
-                                        <label for="system_name">System Name:</label>
-                                        <input type="text" placeholder="System Name" id="system_name"
-                                            class="form-control @error('system_name') is-invalid @enderror" name="system_name"
-                                            value="{{ $setting->system_name ?? '' }}" />
-                                        @error('system_name')
+                                        <label for="phone">phone:</label>
+                                        <input type="phone" placeholder="Enter phone" id="phone"
+                                            class="form-control @error('phone') is-invalid @enderror" name="phone"
+                                            value="{{ $setting->phone ?? '' }}" />
+                                        @error('phone')
+                                            <span class="invalid-feedback" role="alert">
+                                                <strong>{{ $message }}</strong>
+                                            </span>
+                                        @enderror
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mt-4">
+                                    <div class="input-style-1">
+                                        <label for="opening_time_one">Opening Hour One:</label>
+                                        <input type="opening_time_one" placeholder="Opening Hour One" id="phone"
+                                            class="form-control @error('opening_time_one') is-invalid @enderror"
+                                            name="opening_time_one" value="{{ $setting->opening_time_one ?? '' }}" />
+                                        @error('opening_time_one')
+                                            <span class="invalid-feedback" role="alert">
+                                                <strong>{{ $message }}</strong>
+                                            </span>
+                                        @enderror
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mt-4">
+                                    <div class="input-style-1">
+                                        <label for="opening_time_two">Opening Hour Two:</label>
+                                        <input type="opening_time_two" placeholder="Enter Opening Hour Two" id="phone"
+                                            class="form-control @error('opening_time_two') is-invalid @enderror"
+                                            name="opening_time_two" value="{{ $setting->opening_time_two ?? '' }}" />
+                                        @error('opening_time_two')
                                             <span class="invalid-feedback" role="alert">
                                                 <strong>{{ $message }}</strong>
                                             </span>
@@ -85,6 +108,24 @@
                                 </div>
 
                                 <div class="col-md-6 mt-4">
+                                    <div class="input-style-1">
+                                        <label for="system_name">System Name:</label>
+                                        <input type="text" placeholder="System Name" id="system_name"
+                                            class="form-control @error('system_name') is-invalid @enderror"
+                                            name="system_name" value="{{ $setting->system_name ?? '' }}" />
+                                        @error('system_name')
+                                            <span class="invalid-feedback" role="alert">
+                                                <strong>{{ $message }}</strong>
+                                            </span>
+                                        @enderror
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+
+
+                                <div class="col-md-12 mt-4">
                                     <div class="input-style-1">
                                         <label for="copyright_text">Copy Rights Text:</label>
                                         <input type="text" placeholder="Copy Rights Text" id="copyright_text"
@@ -103,8 +144,8 @@
                                 <div class="col-md-6 mt-4">
                                     <div class="input-style-1">
                                         <label for="logo">Logo:</label>
-                                        <input type="file" class="dropify @error('logo') is-invalid @enderror" name="logo"
-                                            id="logo"
+                                        <input type="file" class="dropify @error('logo') is-invalid @enderror"
+                                            name="logo" id="logo"
                                             data-default-file="@isset($setting){{ asset($setting->logo) }}@endisset" />
                                     </div>
                                     @error('logo')
@@ -131,18 +172,17 @@
 
                             <div class="row">
                                 <div class="col-12 mt-4">
-                                    <div class="input-style-1">
-                                        <label for="description">About System:</label>
-                                        <textarea placeholder="Type here..." id="description" name="description"
-                                            class="form-control @error('description') is-invalid @enderror">
-                                            {{ $setting->description ?? '' }}
+
+                                    <label for="address">Address:</label>
+                                    <textarea name="address" class="form-control @error('address') is-invalid @enderror">
+                                            {{ $setting->address ?? '' }}
                                         </textarea>
-                                        @error('description')
-                                            <span class="invalid-feedback" role="alert">
-                                                <strong>{{ $message }}</strong>
-                                            </span>
-                                        @enderror
-                                    </div>
+                                    @error('address')
+                                        <span class="invalid-feedback" role="alert">
+                                            <strong>{{ $message }}</strong>
+                                        </span>
+                                    @enderror
+
                                 </div>
                             </div>
 

@@ -14,6 +14,7 @@ use App\Http\Controllers\Api\ServiceContent\ServiceContentController;
 use App\Http\Controllers\Api\SitesettingController;
 use App\Http\Controllers\Api\SocialAuthController;
 use App\Http\Controllers\Api\SocialLinkController;
+use App\Http\Controllers\Api\SystemSettingController;
 use App\Http\Controllers\Api\Testimonial\TestimonialController;
 use App\Http\Controllers\Api\UserController;
 use Illuminate\Support\Facades\Route;
@@ -83,14 +84,14 @@ Route::group(['middleware' => ['jwt.verify']], function () {
     });
 
     Route::controller(CartController::class)->group(function () {
-        Route::get('/carts','index');
-        Route::post("/add-cart", "store");
-        Route::post("/update-cart/{id}", "update");
-        Route::post("/delete-cart/{id}", "destroy");
+        Route::get('/carts', 'index');
+        Route::post('/add-cart', 'store');
+        Route::post('/update-cart/{id}', 'update');
+        Route::post('/delete-cart/{id}', 'destroy');
     });
 });
 
-Route::get("/cms/home",[HomeController::class,'index']);
+Route::get('/cms/home', [HomeController::class, 'index']);
 
 Route::get('/condition-treats', [ConditionTreatController::class, 'index']);
 Route::get('/sub-condition-treats/{id}', [ConditionTreatController::class, 'getSubConditionTreats']);
@@ -104,5 +105,7 @@ Route::get('/after-before-galleries/{id}', [AfterBeforeGalleryController::class,
 Route::get('/after-before-single-image/{id}', [AfterBeforeGalleryController::class, 'getAfterBeforeSingleImage']);
 Route::get('/testimonials', [TestimonialController::class, 'index']);
 
+Route::post('/contact-us', [ContactController::class, 'contactUs']);
 
-Route::post("/contact-us", [ContactController::class, 'contactUs']);
+Route::get("/system-settings",[SystemSettingController::class,'index']);
+Route::get("/social-media",[SystemSettingController::class,'socialMedia']);

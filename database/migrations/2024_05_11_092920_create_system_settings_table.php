@@ -15,11 +15,15 @@ return new class extends Migration
             $table->id();
             $table->string('title')->nullable();
             $table->string('email')->nullable();
+            $table->string('phone')->nullable();
+            $table->string('opening_time_one')->nullable();
+            $table->string('opening_time_two')->nullable();
             $table->string('system_name')->nullable();
             $table->string('copyright_text')->nullable();
             $table->string('logo')->nullable();
+            $table->string('footer_logo')->nullable();
             $table->string('favicon')->nullable();
-            $table->longText('description')->nullable();
+            $table->longText('address')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });

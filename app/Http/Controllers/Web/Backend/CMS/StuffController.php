@@ -10,15 +10,13 @@ use Illuminate\Http\Request;
 
 class StuffController extends Controller
 {
-     public function index(Request $request)
+    public function index(Request $request)
     {
 
-        $data = CMS::select('id', 'title', 'sub_title', 'description','image_url')->where('page_name', PageEnum::HOME)->where('section_name', SectionEnum::HOME_STUFF)->first();
+        $data = CMS::select('id', 'title', 'sub_title', 'description', 'image_url')->where('page_name', PageEnum::HOME)->where('section_name', SectionEnum::HOME_STUFF)->first();
 
         return view('backend.layouts.cms.stuff.index', compact('data'));
     }
-
-
 
     public function update(Request $request)
     {
@@ -28,9 +26,9 @@ class StuffController extends Controller
             'description' => 'required|string',
             'image_url' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg',
         ]);
-         $data = CMS::select('id', 'title', 'sub_title', 'description','image_url')->where('page_name', PageEnum::HOME)->where('section_name', SectionEnum::HOME_STUFF)->first();
+        $data = CMS::select('id', 'title', 'sub_title', 'description', 'image_url')->where('page_name', PageEnum::HOME)->where('section_name', SectionEnum::HOME_STUFF)->first();
 
-         if ($request->hasFile('image_url')) {
+        if ($request->hasFile('image_url')) {
             if ($data && $data->image_url) {
                 $previousImagePath = public_path($data->image_url);
                 if (file_exists($previousImagePath)) {
@@ -42,15 +40,13 @@ class StuffController extends Controller
             $imageName = $data->image_url;
         }
 
-
-
         CMS::updateOrCreate(
             ['page_name' => PageEnum::HOME, 'section_name' => SectionEnum::HOME_STUFF],
             [
                 'title' => $request->title,
                 'sub_title' => $request->sub_title,
                 'description' => $request->description,
-                'image_url' => $imageName
+                'image_url' => $imageName,
             ]
         );
 

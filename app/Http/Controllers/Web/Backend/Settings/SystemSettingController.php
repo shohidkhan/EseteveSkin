@@ -37,9 +37,13 @@ class SystemSettingController extends Controller
             'email' => 'required|email',
             'system_name' => 'nullable|string',
             'copyright_text' => 'nullable|string',
+            'opening_time_one' => 'nullable|string',
+            'opening_time_two' => 'nullable|string',
+            'phone' => 'nullable',
             'logo' => 'nullable|image|mimes:png,jpg,jpeg,svg|max:2048',
+            'footer_logo' => 'nullable|image|mimes:png,jpg,jpeg,svg|max:2048',
             'favicon' => 'nullable|image|mimes:png,jpg,jpeg,svg|max:2048',
-            'description' => 'nullable|string',
+            'address' => 'nullable|string',
         ]);
 
         if ($validator->fails()) {
@@ -54,7 +58,10 @@ class SystemSettingController extends Controller
             $setting->copyright_text = $request->copyright_text;
             $setting->logo = $request->logo;
             $setting->favicon = $request->favicon;
-            $setting->description = $request->description;
+            $setting->address = $request->address;
+            $setting->phone = $request->phone;
+            $setting->opening_time_one = $request->opening_time_one;
+            $setting->opening_time_two = $request->opening_time_two;
 
             if ($request->hasFile('logo')) {
                 $setting->logo = uploadImage($request->file('logo'), 'logos');
@@ -68,6 +75,21 @@ class SystemSettingController extends Controller
             } else {
                 $setting->logo = $data->logo;
             }
+
+
+            if ($request->hasFile('footer_logo')) {
+                $setting->footer_logo = uploadImage($request->file('footer_logo'), 'logos');
+
+                if ($data->footer_logo) {
+                    $previousImagePath = public_path($data->footer_logo);
+                    if (file_exists($previousImagePath)) {
+                        unlink($previousImagePath);
+                    }
+                }
+            } else {
+                $setting->footer_logo = $data->footer_logo;
+            }
+
 
             if ($request->hasFile('favicon')) {
                 $setting->favicon = uploadImage($request->file('favicon'), 'favicons');

@@ -12,16 +12,16 @@ class ContactController extends Controller
 {
     use ApiResponse;
 
-
-    public function contactUs(Request $request){
-        $validator =  Validator::make($request->all(),[
+    public function contactUs(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
             'name' => 'required|string',
             'email' => 'required|email',
             'number' => 'required|numeric',
             'message' => 'required|string',
         ]);
 
-        if($validator->fails()){
+        if ($validator->fails()) {
             return $this->error($request->errors(), $validator->errors()->first(), 422);
         }
 
@@ -29,9 +29,9 @@ class ContactController extends Controller
             'name' => $request->name,
             'email' => $request->email,
             'number' => $request->number,
-            'message' => $request->message
+            'message' => $request->message,
         ]);
 
-        return $this->success('success', 'Message sent successfully',200);
+        return $this->success('success', 'Message sent successfully', 200);
     }
 }

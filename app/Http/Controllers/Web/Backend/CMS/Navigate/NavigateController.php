@@ -10,15 +10,13 @@ use Illuminate\Http\Request;
 
 class NavigateController extends Controller
 {
-       public function index(Request $request)
+    public function index(Request $request)
     {
 
-        $data = CMS::select('id', 'title', 'sub_title', 'description','image_url')->where('page_name', PageEnum::HOME)->where('section_name', SectionEnum::HOME_NAVIGATE)->first();
+        $data = CMS::select('id', 'title', 'sub_title', 'description', 'image_url')->where('page_name', PageEnum::HOME)->where('section_name', SectionEnum::HOME_NAVIGATE)->first();
 
         return view('backend.layouts.cms.navigate.index', compact('data'));
     }
-
-
 
     public function update(Request $request)
     {
