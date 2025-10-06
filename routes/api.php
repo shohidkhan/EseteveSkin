@@ -96,7 +96,7 @@ Route::get('/cms/home', [HomeController::class, 'index']);
 Route::get('/condition-treats', [ConditionTreatController::class, 'index']);
 Route::get('/sub-condition-treats/{id}', [ConditionTreatController::class, 'getSubConditionTreats']);
 Route::get('/services', [ServiceContentController::class, 'index']);
-Route::get('/sub-service-details/{id}', [ServiceContentController::class, 'getSubServiceDetails']);
+Route::get('/sub-service-details/{slug}', [ServiceContentController::class, 'getSubServiceDetails']);
 Route::get('/blogs', [BlogController::class, 'index']);
 Route::get('/blog-details/{id}', [BlogController::class, 'getBlogDetails']);
 

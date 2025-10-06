@@ -215,12 +215,13 @@
                                                                     </div>
                                                                 @endif
                                                                 @if ($benefit->benefit_icon)
-                                                                    <div class="col-lg-12">
+                                                                    <div class="col-lg-6">
                                                                         <strong class="d-block mb-2">Benefit
                                                                             image:</strong>
                                                                         @if ($benefit->benefit_icon)
                                                                             <img src="{{ asset($benefit->benefit_icon) }}"
-                                                                                style="width: 200px;" alt="">
+                                                                                style="width: 50px; height: 50px;"
+                                                                                alt="">
                                                                         @else
                                                                             N/A
                                                                         @endif
@@ -275,8 +276,8 @@
 
                                         @if ($data->serviceFaqs->isNotEmpty())
                                             <div class="row border-1 p-4 rounded mt-4">
-                                                <div class="col-lg-12">
-                                                    @foreach ($data->serviceFaqs as $faq)
+                                                @foreach ($data->serviceFaqs as $faq)
+                                                    <div class="col-lg-6">
                                                         <div class="card-body border singel-service-feature mt-3">
 
                                                             <a href="{{ route('admin.subservice-details.delete-service-faq', $faq->id) }}"
@@ -318,8 +319,8 @@
                                                             </div>
 
                                                         </div>
-                                                    @endforeach
-                                                </div>
+                                                    </div>
+                                                @endforeach
                                             </div>
                                         @endif
                                     </div>
@@ -507,8 +508,8 @@
 
                                         @if ($data->subServiceCandidates->isNotEmpty())
                                             <div class="row border-1 p-4 rounded mt-4">
-                                                <div class="col-lg-12">
-                                                    @foreach ($data->subServiceCandidates as $candidate)
+                                                @foreach ($data->subServiceCandidates as $candidate)
+                                                    <div class="col-lg-4">
                                                         <div class="card-body border single-service-feature mt-3">
                                                             <div class="d-flex justify-content-end gap-2">
                                                                 <a href="{{ route('admin.subservice-details.delete-candidate', $candidate->id) }}"
@@ -539,12 +540,12 @@
                                                                     </svg> </a>
                                                             </div>
                                                             <div class="">
-                                                                <strong>Candidate name:</strong>
+                                                                <strong class="d-block">Candidate name:</strong>
                                                                 <span>{{ $candidate->candidate_name ?? 'N/A' }}</span>
                                                             </div>
                                                         </div>
-                                                    @endforeach
-                                                </div>
+                                                    </div>
+                                                @endforeach
                                             </div>
                                         @endif
                                     </div>
@@ -925,7 +926,7 @@
                                                     @enderror
                                                 </div>
 
-                                                <div class="col-lg-6 mt-4">
+                                                <div class="col-lg-4 mt-4">
                                                     <div class="input-style-1">
                                                         <label for="after_before_image_1">After Before Image one</label>
                                                         <input type="file"
@@ -939,7 +940,7 @@
                                                         </span>
                                                     @enderror
                                                 </div>
-                                                <div class="col-lg-6 mt-4">
+                                                <div class="col-lg-4 mt-4">
                                                     <div class="input-style-1">
                                                         <label for="after_before_image_2">After Before Image two</label>
                                                         <input type="file"
@@ -953,7 +954,7 @@
                                                         </span>
                                                     @enderror
                                                 </div>
-                                                <div class="col-lg-12 mt-4">
+                                                <div class="col-lg-4 mt-4">
                                                     <div class="input-style-1">
                                                         <label for="after_before_image_3">After Before Image three</label>
                                                         <input type="file"
@@ -1830,6 +1831,33 @@
                                 </span>
                             @enderror
                         </div>
+                        <div class="col-lg-6 mt-4">
+                            <label class="form-label">Descriptions</label>
+                            <textarea name="benefit_descriptions[]"
+                                class="form-control @error('benefit_descriptions.*') is-invalid @enderror"
+                                placeholder="Enter {{ $data->name }} benefit title"
+                                value="{{ old('benefit_descriptions.0') }}" rows="3"></textarea>
+                            @error('benefit_descriptions.*')
+                                <span class="invalid-feedback" role="alert">
+                                    <strong>{{ $message }}</strong>
+                                </span>
+                            @enderror
+                        </div>
+                                                                        <div class="col-lg-6 mt-4">
+                                                    <div class="input-style-1">
+                                                        <label for="benefit_image">Image</label>
+                                                        <input type="file"
+                                                            class="dropify benefit_image @error('benefit_image') is-invalid @enderror"
+                                                            name="benefit_image[]" id="benefit_image"
+                                                            data-default-file="@isset($data->SubServiceDetails->benefit_image){{ asset($data->SubServiceDetails->benefit_image) }}@endisset" />
+                                                            <img src="" class="preview-benefit-img mt-3" width="100px" height="100px">
+                                                    </div>
+                                                    @error('benefit_image')
+                                                        <span class="text-danger" role="alert">
+                                                            <strong>{{ $message }}</strong>
+                                                        </span>
+                                                    @enderror
+                                                </div>
                     </div>
 
                 `;

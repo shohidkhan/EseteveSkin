@@ -110,7 +110,6 @@
                                                 <th>#</th>
                                                 <th>After Image</th>
                                                 <th>Before Image</th>
-                                                <th>Status</th>
                                                 <th class="text-center">Actions</th>
                                             </tr>
                                         </thead>
@@ -190,12 +189,7 @@
                             orderable: true,
                             searchable: true
                         },
-                        {
-                            data: 'status',
-                            name: 'status',
-                            orderable: true,
-                            searchable: true
-                        },
+
                         {
                             data: 'action',
                             name: 'action',
@@ -209,6 +203,57 @@
                 // new DataTable('#example', {
                 //     responsive: true
                 // });
+            }
+
+            
+
+
+            // delete Confirm
+            function showDeleteConfirm(id) {
+                event.preventDefault();
+                Swal.fire({
+                    title: 'Are you sure you want to delete this record?',
+                    text: 'If you delete this, it will be gone forever.',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes, delete it!',
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        deleteItem(id);
+                    }
+                });
+            }
+
+            // Delete Button
+            function deleteItem(id) {
+                let url = '{{ route('admin.blog.destroy', ':id') }}';
+                let csrfToken = '{{ csrf_token() }}';
+                $.ajax({
+                    type: "DELETE",
+                    url: url.replace(':id', id),
+                    headers: {
+                        'X-CSRF-TOKEN': csrfToken
+                    },
+                    success: function(resp) {
+                        console.log(resp);
+                        // Reloade DataTable
+                        $('#data-table').DataTable().ajax.reload();
+                        if (resp.success === true) {
+                            // show toast message
+                            toastr.success(resp.message);
+
+                        } else if (resp.errors) {
+                            toastr.error(resp.errors[0]);
+                        } else {
+                            toastr.error(resp.message);
+                        }
+                    },
+                    error: function(error) {
+                        // location.reload();
+                    }
+                })
             }
         });
     </script>

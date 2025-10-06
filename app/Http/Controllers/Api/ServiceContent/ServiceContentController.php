@@ -13,14 +13,14 @@ class ServiceContentController extends Controller
 
     public function index()
     {
-        $services = Service::select('id', 'title', 'image')->with('SubServices:id,name,service_id')->get();
+        $services = Service::select('id', 'title', 'image')->with('SubServices:id,name,service_id,slug')->get();
 
         return $services;
     }
 
-    public function getSubServiceDetails($id)
+    public function getSubServiceDetails($slug)
     {
-        $subService = SubService::select('id', 'name', 'title', 'sub_title', 'description', 'banner_image', 'banner_text')->with('SubServiceDetails', 'serviceFaqs', 'subServiceBenefits', 'subServiceCandidates', 'subServiceTechnologies', 'subServiceTreatments', 'subServiceTestimonials', 'subServiceOptions', 'subServiceResults', 'subServiceProcedures')->find($id);
+        $subService = SubService::select('id', 'name', 'title', 'sub_title', 'description', 'banner_image', 'banner_text')->with('SubServiceDetails', 'serviceFaqs', 'subServiceBenefits', 'subServiceCandidates', 'subServiceTechnologies', 'subServiceTreatments', 'subServiceTestimonials', 'subServiceOptions', 'subServiceResults', 'subServiceProcedures')->where('slug', $slug)->first();
 
         return $subService;
     }

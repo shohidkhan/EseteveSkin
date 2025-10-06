@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Database\Seeders\CMSSeeder;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -25,5 +26,6 @@ class DatabaseSeeder extends Seeder
         $this->call(ConditionTreatSeeder::class);
         $this->call(AfterBeforeSeeder::class);
         $this->call(TestimonialSeeder::class);
+        $this->call(CMSSeeder::class);
     }
 }

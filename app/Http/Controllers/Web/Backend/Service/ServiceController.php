@@ -8,6 +8,7 @@ use App\Models\SubService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\DataTables;
+ use Illuminate\Support\Str;
 
 class ServiceController extends Controller
 {
@@ -72,6 +73,7 @@ class ServiceController extends Controller
                     if (! empty($subService['name'])) {   // prevent null insert
                         $service->subServices()->create([
                             'name' => $subService['name'],
+                            'slug' => Str::slug($subService['name'],'-'),
                         ]);
                     }
                 }

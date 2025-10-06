@@ -25,27 +25,20 @@ class AfterBeforeController extends Controller
                     return '<img src="'.asset($data->after_image).'" class="img-fluid object-fit-cover" style="width: 70px; height: 70px; " alt="blog Image">';
                 })
 
-                ->addColumn('status', function ($data) {
-                    $status = ' <div class="form-check form-switch">';
-                    $status .= ' <input onclick="showStatusChangeAlert('.$data->id.')" type="checkbox" class="form-check-input" id="customSwitch'.$data->id.'" getAreaid="'.$data->id.'" name="status"';
-                    if ($data->status == 'active') {
-                        $status .= 'checked';
-                    }
-                    $status .= '><label for="customSwitch'.$data->id.'" class="form-check-label" for="customSwitch"></label></div>';
 
-                    return $status;
-                })
                 ->addColumn('action', function ($data) {
                     return '<div class="text-center"><div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
                               <a href="'.route('admin.cms.after-before.edit', ['id' => $data->id]).'" class="text-white btn btn-primary" title="Edit">
                               <i class="bi bi-pencil"></i>
                               </a>
-                              <a href="#" onclick="showDeleteConfirm('.$data->id.')" type="button" class="text-white btn btn-danger" title="Delete">
+                              <a href="'.route('admin.cms.after-before.destroy', ['id' => $data->id]).'" class="text-white btn btn-danger" title="Edit">
                               <i class="bi bi-trash"></i>
+                              </a>
+
                             </a>
                             </div></div>';
                 })
-                ->rawColumns(['action', 'title', 'description', 'status', 'before_image', 'after_image'])
+                ->rawColumns(['action', 'title', 'description',  'before_image', 'after_image'])
                 ->make();
         }
         $data = CMS::select('id', 'title', 'sub_title', 'description')->where('page_name', PageEnum::HOME)->where('section_name', SectionEnum::HOME_AFTER_BEFORE)->first();
@@ -146,5 +139,25 @@ class AfterBeforeController extends Controller
         ]);
 
         return redirect()->route('admin.cms.after-before.index')->with('t-success', 'After Before updated successfully.');
+    }
+
+
+    public function destroy($id){
+        $data = CMS::findOrFail($id);
+        if ($data->before_image) {
+            $previousImagePath = public_path($data->before_image);
+            if (file_exists($previousImagePath)) {
+                unlink($previousImagePath);
+            }
+        }
+        if ($data->after_image) {
+            $previousImagePath = public_path($data->after_image);
+            if (file_exists($previousImagePath)) {
+                unlink($previousImagePath);
+            }
+        }
+        $data->delete();
+
+        return back()->with('t-success', 'Deleted successfully.');
     }
 }

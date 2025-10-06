@@ -64,6 +64,7 @@ class SubServiceController extends Controller
 
     public function update(Request $request, $id)
     {
+        // return $request->all();
         $request->validate([
             'sub_service_id' => 'required|exists:sub_services,id',
             'title' => 'nullable|string|max:255',
@@ -90,7 +91,8 @@ class SubServiceController extends Controller
             'is_faq' => 'nullable|boolean',
         ]);
 
-        $subService = SubService::find($id);
+        try{
+            $subService = SubService::find($id);
 
         $imageName = null;
 
@@ -140,5 +142,10 @@ class SubServiceController extends Controller
         ]);
 
         return redirect()->back()->with('t-success', 'Sub Service updated successfully.');
+        }catch(\Exception $e){
+            return back()->with('t-error', $e->getMessage());
+        }
+
+
     }
 }

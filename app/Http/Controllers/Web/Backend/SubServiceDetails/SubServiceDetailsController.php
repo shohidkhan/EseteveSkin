@@ -390,7 +390,7 @@ class SubServiceDetailsController extends Controller
             // Benefit Section
             $benefit_titles = collect($request->benefit_title);
             $benefit_sub_titles = collect($request->benefit_sub_title);
-            $benefit_descriptions = collect($request->benefit_description);
+            $benefit_descriptions = collect($request->benefit_descriptions);
             $benefit_images = $request->file('benefit_image', []); // safe array
 
             if ($benefit_titles->isNotEmpty()) {

@@ -7,6 +7,7 @@ use App\Http\Controllers\Web\Backend\AfterBeforeGallery\AfterBeforeGalleryContro
 use App\Http\Controllers\Web\Backend\Blog\BlogController;
 use App\Http\Controllers\Web\Backend\Category\CategoryController;
 use App\Http\Controllers\Web\Backend\CMS\BannerController;
+use App\Http\Controllers\Web\Backend\CMS\HomeBannerController;
 use App\Http\Controllers\Web\Backend\CMS\HomeWhyChooseController;
 use App\Http\Controllers\Web\Backend\CMS\Navigate\NavigateController;
 use App\Http\Controllers\Web\Backend\CMS\PotentialController;
@@ -73,7 +74,19 @@ Route::name('admin.cms.')->prefix('/cms')->group(function () {
         Route::post('/store', 'store')->name('store');
         Route::get('/edit/{id}', 'edit')->name('edit');
         Route::post('/update/{id}', 'update')->name('update');
-        Route::delete('/delete/{id}', 'destroy')->name('destroy');
+        Route::get('/delete/{id}', 'destroy')->name('destroy');
+        Route::post('/change_status/{id}', 'changStatus')->name('change_status');
+
+        Route::post('/content', 'content')->name('content');
+    });
+
+     Route::controller(HomeBannerController::class)->prefix('/home/banner')->name('home.banner.')->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/create', 'create')->name('create');
+        Route::post('/store', 'store')->name('store');
+        Route::get('/edit/{id}', 'edit')->name('edit');
+        Route::post('/update/{id}', 'update')->name('update');
+        Route::get('/delete/{id}', 'destroy')->name('destroy');
         Route::post('/change_status/{id}', 'changStatus')->name('change_status');
 
         Route::post('/content', 'content')->name('content');

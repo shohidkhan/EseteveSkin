@@ -17,6 +17,7 @@ return new class extends Migration
             $table->foreign('service_id')->references('id')->on('services')
                 ->cascadeOnDelete()
                 ->cascadeOnUpdate();
+            $table->string('slug')->unique();
             $table->string('name');
             $table->string('banner_image')->nullable();
             $table->text('banner_text')->nullable();

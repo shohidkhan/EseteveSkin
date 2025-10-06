@@ -39,8 +39,7 @@
                             <div class="row">
                                 <div class="mt-4 col-lg-6">
                                     <label for="title" class="form-label">Title</label>
-                                    <input name="" id="title"
-                                        class="form-control @error('title') is-invalid @enderror"
+                                    <input id="title" class="form-control @error('title') is-invalid @enderror"
                                         placeholder="Enter blog title" value="{{ old('title', $data->title) }}">
                                     @error('title')
                                         <span class="invalid-feedback" role="alert">
@@ -50,12 +49,13 @@
                                 </div>
                                 <div class="col-md-6 mt-4">
                                     <label for="feature_title" class="form-label">Sub Services</label>
-                                    <select class="form-control @error('name') is-invalid @enderror" id="SubserviceId"
-                                        name="name">
+                                    <select name="sub_service_id"
+                                        class="form-control @error('sub_service_id') is-invalid @enderror"
+                                        id="SubserviceId">
                                         <option value="">Select Sub Services</option>
                                         @foreach ($data->SubServices as $subService)
                                             <option value="{{ $subService->id }}"
-                                                {{ old('name', $data->name) == $subService->id ? 'selected' : '' }}>
+                                                {{ old('sub_service_id', $data->name) == $subService->id ? 'selected' : '' }}>
                                                 {{ $subService->name }}</option>
                                         @endforeach
                                     </select>
@@ -146,7 +146,7 @@
         $(document).ready(function() {
 
             $(document).on('click', '#submit', function(e) {
-                e.preventDefault();
+                // e.preventDefault();
                 let SubserviceId = $('#SubserviceId');
 
                 if (SubserviceId.val() == '') {
@@ -155,7 +155,7 @@
                     // subConditionTreatId make border red like invalid-feedback
                     return false;
                 }
-                $('#SubServiceForm').submit();
+                // $('#SubServiceForm').submit();
             })
 
             $(document).on('change', '#SubserviceId', function() {

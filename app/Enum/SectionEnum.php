@@ -16,5 +16,7 @@ enum SectionEnum: string
     case HOME_NAVIGATE = 'home_navigate';
     case HOME_WHY_CHOOSE = 'home_why_choose';
     case HOME_STUFF = 'home_stuff';
+    case HOME_BANNERS = 'home_banners';
+    case HOME_BANNER = 'home_banner';
 
 }

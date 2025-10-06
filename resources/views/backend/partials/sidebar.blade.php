@@ -232,7 +232,7 @@
                 </div>
 
                 <div data-kt-menu-trigger="click"
-                    class="menu-item {{ request()->routeIs(['admin.cms.banner.*', 'admin.cms.about.*', 'admin.cms.after-before.*', 'admin.cms.potential.*', 'admin.cms.navigate.*', 'admin.cms.home-why-choose.*', 'admin.cms.stuff.*']) ? 'active show' : '' }} menu-accordion">
+                    class="menu-item {{ request()->routeIs(['admin.cms.banner.*', 'admin.cms.about.*', 'admin.cms.after-before.*', 'admin.cms.potential.*', 'admin.cms.navigate.*', 'admin.cms.home-why-choose.*', 'admin.cms.stuff.*', 'admin.cms.home.banner.*']) ? 'active show' : '' }} menu-accordion">
                     <span class="menu-link">
                         <span class="menu-icon">
                             <i class="fa-brands fa-readme" style="font-size: 20px;"></i>
@@ -248,6 +248,17 @@
                                     <span class="bullet bullet-dot"></span>
                                 </span>
                                 <span class="menu-title">Banner</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="menu-sub menu-sub-accordion">
+                        <div class="menu-item">
+                            <a href="{{ route('admin.cms.home.banner.index') }}"
+                                class="menu-link {{ request()->routeIs(['admin.cms.home.banner.index']) ? 'active show' : '' }}">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">Home Banner</span>
                             </a>
                         </div>
                     </div>
