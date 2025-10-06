@@ -8,6 +8,7 @@ use App\Models\SubConditionTreat;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\DataTables;
+    use Illuminate\Support\Str;
 
 class ConditionTreatController extends Controller
 {
@@ -63,7 +64,10 @@ class ConditionTreatController extends Controller
 
             if (! empty($validated['names'])) {
                 $conditionTreat->subConditionTreats()->createMany(
-                    collect($validated['names'])->map(fn ($name) => ['name' => $name])->toArray()
+                    collect($validated['names'])->map(fn ($name) => [
+                        'name' => $name,
+                        'slug'=> Str::slug($name,'-'),
+                    ])->toArray()
                 );
             }
 

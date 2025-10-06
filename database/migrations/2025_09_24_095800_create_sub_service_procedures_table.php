@@ -14,7 +14,8 @@ return new class extends Migration
         Schema::create('sub_service_procedures', function (Blueprint $table) {
             $table->id();
             $table->foreignId('sub_service_id')->constrained('sub_services')->onDelete('cascade');
-            $table->string('procedure_name');
+            $table->string('procedure_name')->nullable();
+            $table->text('procedure_description')->nullable();
             $table->timestamps();
         });
     }

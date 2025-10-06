@@ -14,7 +14,7 @@ class ConditionTreatController extends Controller
 
     public function index()
     {
-        $conditionTreats = ConditionTreat::select('condition_treat_name', 'id')->with('subConditionTreats:id,condition_treat_id,name')->get();
+        $conditionTreats = ConditionTreat::select('condition_treat_name', 'id')->with('subConditionTreats:id,condition_treat_id,name,slug')->get();
 
         if ($conditionTreats->isEmpty()) {
             return $this->error([], 'No Data Found', 404);

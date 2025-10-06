@@ -386,6 +386,7 @@
                                     </div>
                                 @endif
                                 @if ($data->is_how_works)
+                                    {{-- {{ dd($data) }} --}}
                                     <div class="col-lg-12 card shadow-sm py-5 mt-5">
                                         <h5 class="card-title">How works of {{ $data->name }}</h5>
                                         <div class="card-body p-2">
@@ -644,10 +645,18 @@
                                                                             d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" />
                                                                     </svg> </a>
                                                             </div>
-                                                            <div class="">
-                                                                <strong class="d-block">Procedure name:</strong>
-                                                                <span>{{ $procedure->procedure_name ?? 'N/A' }}</span>
-                                                            </div>
+                                                            @if ($procedure->procedure_name)
+                                                                <div class="">
+                                                                    <strong class="d-block">Procedure name:</strong>
+                                                                    <span>{{ $procedure->procedure_name ?? 'N/A' }}</span>
+                                                                </div>
+                                                            @endif
+                                                            @if ($procedure->procedure_description)
+                                                                <div class="mt-3">
+                                                                    <strong class="d-block">Procedure description:</strong>
+                                                                    <span>{{ $procedure->procedure_description ?? 'N/A' }}</span>
+                                                                </div>
+                                                            @endif
                                                         </div>
                                                     </div>
                                                 @endforeach
@@ -1156,8 +1165,8 @@
 
                                         @if ($data->subServiceTreatments->isNotEmpty())
                                             <div class="row border-1 p-4 rounded mt-1">
-                                                <div class="col-lg-12">
-                                                    @foreach ($data->subServiceTreatments as $treatment)
+                                                @foreach ($data->subServiceTreatments as $treatment)
+                                                    <div class="col-lg-4">
                                                         <div class="card-body border single-service-feature mt-3">
                                                             <div class="d-flex justify-content-end gap-2">
                                                                 <a href="{{ route('admin.subservice-details.edit-treatment', $treatment->id) }}"
@@ -1190,14 +1199,28 @@
                                                             {{-- {{ $treatment }} --}}
                                                             <div class="row">
                                                                 <div class="col-lg-12">
-                                                                    <strong>Treatment area name:</strong>
-                                                                    <span>{{ $treatment->treatment_name ?? 'N/A' }}</span>
+                                                                    @if ($treatment->treatment_name)
+                                                                        <div>
+                                                                            <strong>Treatment area name:</strong>
+                                                                            <span
+                                                                                class="d-block">{{ $treatment->treatment_name ?? 'N/A' }}
+                                                                            </span>
+                                                                        </div>
+                                                                    @endif
+                                                                    @if ($treatment->treatment_description)
+                                                                        <div>
+                                                                            <strong>Treatment Description:</strong>
+                                                                            <span
+                                                                                class="d-block">{{ $treatment->treatment_description ?? 'N/A' }}
+                                                                            </span>
+                                                                        </div>
+                                                                    @endif
                                                                 </div>
 
                                                             </div>
                                                         </div>
-                                                    @endforeach
-                                                </div>
+                                                    </div>
+                                                @endforeach
                                             </div>
                                         @endif
                                     </div>
@@ -1467,8 +1490,8 @@
 
                                         @if ($data->subServiceTestimonials->isNotEmpty())
                                             <div class="row border-1 p-4 rounded mt-1">
-                                                <div class="col-lg-12">
-                                                    @foreach ($data->subServiceTestimonials as $testimonial)
+                                                @foreach ($data->subServiceTestimonials as $testimonial)
+                                                    <div class="col-lg-4">
                                                         <div class="card-body border single-service-feature mt-3">
                                                             <div class="d-flex justify-content-end gap-2">
                                                                 <a href="{{ route('admin.subservice-details.edit-testimonial', $testimonial->id) }}"
@@ -1502,21 +1525,22 @@
                                                             </div>
                                                             <div class="row">
                                                                 <div class="col-lg-6">
-                                                                    <strong>Customer name:</strong>
+                                                                    <strong class="d-block">Customer name:</strong>
                                                                     <span>{{ $testimonial->customer_name ?? 'N/A' }}</span>
                                                                 </div>
                                                                 <div class="col-lg-6">
-                                                                    <strong>Service Name:</strong>
+                                                                    <strong class="d-block">Service Name:</strong>
                                                                     <span>{{ $testimonial->service_name ?? 'N/A' }}</span>
                                                                 </div>
-                                                                <div class="col-lg-12 mt-2">
-                                                                    <strong> Service Testimonial:</strong>
+                                                                <div class="col-lg-12 mt-5 px-4">
+                                                                    <strong class="d-block text-justify"> Service
+                                                                        Testimonial:</strong>
                                                                     <span>{{ $testimonial->testimonial ?? 'N/A' }}</span>
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                    @endforeach
-                                                </div>
+                                                    </div>
+                                                @endforeach
                                             </div>
                                         @endif
                                     </div>
@@ -1796,6 +1820,18 @@
                                 placeholder="Enter {{ $data->name }} candidate"
                                 value="{{ old('procedure_name') }}">
                             @error('procedure_name')
+                                <span class="invalid-feedback" role="alert">
+                                    <strong>{{ $message }}</strong>
+                                </span>
+                            @enderror
+                        </div>
+                        <div class="col-lg-12">
+                            <label class="form-label">Title</label>
+                            <textarea rows="4" name="procedure_descriptions[]"
+                                class="form-control @error('procedure_descriptions') is-invalid @enderror"
+                                placeholder="Enter {{ $data->name }} candidate"
+                                ></textarea>
+                            @error('procedure_descriptions')
                                 <span class="invalid-feedback" role="alert">
                                     <strong>{{ $message }}</strong>
                                 </span>

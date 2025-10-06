@@ -433,11 +433,12 @@ class SubServiceDetailsController extends Controller
 
             // Procedure Section
             $procedure_names = collect($request->procedure_name);
+            $procedure_description = collect($request->procedure_description);
             if ($procedure_names->isNotEmpty()) {
                 foreach ($procedure_names as $index => $procedure_name) {
                     SubServiceProcedure::create([
                         'sub_service_id' => $id,
-                        'procedure_name' => $procedure_name,
+                        'procedure_description' => $procedure_description,
                     ]);
                 }
             }
@@ -486,12 +487,14 @@ class SubServiceDetailsController extends Controller
 
             // treatment Section
             $treatment_names = collect($request->treatment_names);
+            $treatment_descriptions = collect($request->treatment_descriptions);
             // return $treatment_names;
             if ($treatment_names->isNotEmpty()) {
                 foreach ($treatment_names as $index => $treatment_name) {
                     SubServiceTreatment::create([
                         'sub_service_id' => $id,
                         'treatment_name' => $treatment_name,
+                        'treatment_description' => $treatment_descriptions[$index] ?? null,
                     ]);
                 }
             }
@@ -598,12 +601,15 @@ class SubServiceDetailsController extends Controller
         // return $request->all();
         $request->validate([
             'procedure_name' => 'nullable|string|max:255',
+            'procedure_nameprocedure_description' => 'nullable|string',
         ]);
 
+        // dd($request->all());
         $procedure = SubServiceProcedure::find($id);
 
         $procedure->update([
             'procedure_name' => $request->procedure_name,
+            'procedure_description' => $request->procedure_description,
         ]);
 
         return redirect()->route('admin.subservice-details.edit', $procedure->sub_service_id)->with('t-success', 'Service procedure updated successfully.');
@@ -686,12 +692,14 @@ class SubServiceDetailsController extends Controller
         // return $request->all();
         $request->validate([
             'treatment_name' => 'nullable|string|max:255',
+            'treatment_description' => 'nullable|string',
         ]);
 
         $treatment = SubServiceTreatment::find($id);
 
         $treatment->update([
             'treatment_name' => $request->treatment_name,
+            'treatment_description' => $request->treatment_description,
         ]);
 
         return redirect()->route('admin.subservice-details.edit', $treatment->sub_service_id)->with('t-success', 'Service treatment area updated successfully.');

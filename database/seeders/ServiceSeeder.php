@@ -10,7 +10,9 @@ use App\Models\SubServiceCandidate;
 use App\Models\SubServiceDetails;
 use App\Models\SubServiceOption;
 use App\Models\SubServiceProcedure;
+use App\Models\SubServiceTechnology;
 use App\Models\SubServiceTestimonial;
+use App\Models\SubServiceTreatment;
 use Illuminate\Database\Seeder;
 
 class ServiceSeeder extends Seeder
@@ -57,6 +59,7 @@ class ServiceSeeder extends Seeder
                 'sub_title' => 'At Esteves Aesthetics, Botox is more than just a treatment it’s a way to help you look refreshed, confident, and naturally beautiful. Our expert injectors use advanced techniques to smooth fine lines and wrinkles, while preserving your unique facial expressions for results that feel authentically you.',
                 'banner_image' => 'backend/images/botox.jpg',
                 'description' => 'Botox is one of the most popular and effective non-surgical treatments for reducing fine lines and wrinkles, helping you achieve a smoother, more youthful appearance. This FDA-approved injectable works by temporarily relaxing the underlying facial muscles that cause expression lines, such as frown lines, crow’s feet, and forehead creases. The result is a natural, refreshed look without the need for downtime or invasive procedures. The treatment is quick, typically taking just 10–15 minutes, and most patients can return to their normal activities immediately afterward. Botox not only softens existing lines but can also help prevent new wrinkles from forming, making it an excellent choice for both corrective and preventative care. Results generally become noticeable within a few days and can last three to four months, depending on individual factors. With precise application by skilled professionals, Botox delivers subtle, beautiful results that enhance your natural features and boost your confidence.',
+                'banner_text' => 'Turn back the clock with confidence.',
                 'is_definition' => true,
                 'is_benefits' => true,
                 'is_candidate' => true,
@@ -85,8 +88,8 @@ class ServiceSeeder extends Seeder
                 'sub_title' => null,
                 'description' => 'Dysport at Esteves Aesthetics
                 At Esteves Aesthetics, we are proud to offer Dysport, a highly effective injectable treatment designed to smooth fine lines and wrinkles while maintaining a natural look. As one of the most trusted wrinkle relaxers, Dysport works quickly and seamlessly to soften unwanted expression lines—giving you a refreshed and youthful appearance without altering your natural expressions.
-
                 Our expert providers specialize in customizing each Dysport treatment to your unique features, ensuring results that are subtle, balanced, and confidence-boosting. Whether you’re concerned about frown lines, forehead creases, or crow’s feet, Dysport is a proven solution for achieving radiant, natural-looking results.',
+                'banner_text' => 'Smooth away wrinkles with natural, lasting results',
                 'is_definition' => true,
                 'is_benefits' => true,
                 'is_candidate' => true,
@@ -115,6 +118,7 @@ class ServiceSeeder extends Seeder
                 'title' => 'Dermal Fillers at Esteves Aesthetics',
                 'sub_title' => null,
                 'description' => 'Dermal fillers at Esteves Aesthetics are designed to refresh your appearance by restoring lost volume, softening lines, and enhancing your natural features. Our approach is centered on subtle, natural-looking results that highlight your best self. With advanced techniques and high-quality products, our specialists deliver safe, precise treatments that help you feel more confident and radiant.',
+                'banner_text' => 'Restore Youthful Contours and Natural Balance',
                 'is_definition' => true,
                 'is_benefits' => false,
                 'is_candidate' => false,
@@ -143,6 +147,7 @@ class ServiceSeeder extends Seeder
                 'title' => 'The Secret to Luscious Lips',
                 'sub_title' => null,
                 'description' => 'Enhance your natural beauty with smooth and easy-flowing lip fillers designed to give your lips a soft, plump, and youthful appearance. Our advanced lip filler treatments are tailored to create a natural look while ensuring comfort and precision.',
+                 'banner_text' => 'Restore Youthful Contours and Natural Balance',
                 'is_definition' => true,
                 'is_benefits' => true,
                 'is_candidate' => false,
@@ -171,6 +176,7 @@ class ServiceSeeder extends Seeder
                 'title' => 'Sculptra in Lubbock, TX',
                 'sub_title' => null,
                 'description' => 'As we age, our skin loses collagen the essential protein that keeps it firm, smooth, and youthful. This gradual decline often leads to sagging, hollow areas, and deep wrinkles. Sculptra is a collagen-stimulating injectable treatment designed to restore volume and improve skin quality over time, giving you results that are natural-looking and long-lasting. At Glo & Spa-rkle Aesthetics & Med Spa, we’re proud to offer some of the best Sculptra treatments in Lubbock to help you refresh and rejuvenate your look.',
+                 'banner_text' => 'Restore Youthful Contours and Natural Balance',
                 'is_definition' => true,
                 'is_benefits' => true,
                 'is_candidate' => true,
@@ -199,6 +205,7 @@ class ServiceSeeder extends Seeder
                 'title' => 'Award-Winning CO2 Treatment & Technology at Estevez Aesthetics',
                 'sub_title' => null,
                 'description' => 'At Estevez Aesthetics, we understand that today’s patients want transformative skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning Cool Peel treatment and the innovative Move technology for smooth, in-motion application, Tetra PRO sets a new standard in skin renewal. Ideal for all ages, it’s the perfect choice for brighter, smoother skin faster.',
+                 'banner_text' => 'Restore Youthful Contours and Natural Balance',
                 'is_definition' => true,
                 'is_benefits' => true,
                 'is_candidate' => false,
@@ -229,7 +236,7 @@ class ServiceSeeder extends Seeder
                 'description' => 'Soprano ICE is a state-of-the-art laser hair removal system that offers a comprehensive and effective solution for unwanted hair. Available at Estevez Aesthetics Medical Spa in Las Vegas, NV, this advanced technology combines three distinct laser wavelengths in a single handpiece, allowing for the treatment of a wide range of patients and hair types. The system is designed to administer treatments quickly and comfortably, ensuring optimal clinical outcomes. Whether you want to remove hair from your face, arms, legs, or more intimate areas, Soprano ICE has you covered.
 
                 The results of Soprano ICE are both immediate and long-lasting. Most patients see a sign improvement in hair reduction after only a few sessions, with results that can last for months or even years with proper maintenance. Soprano ICE is suitable for all skin types and is especially effective for those with darker skin tones, thanks to its unique combination of laser wavelengths. If you’re tired of the endless chore of shaving, waxing, or plucking, we invite you to book an appointment online at Estevez Aesthetics Medical Spa in Las Vegas, NV, and experience the transformative power of Soprano ICE.',
-
+                'banner_text' => 'Restore Youthful Contours and Natural Balance',
                 'is_definition' => true,
                 'is_benefits' => true,
                 'is_candidate' => false,
@@ -260,7 +267,7 @@ class ServiceSeeder extends Seeder
                 'description' => 'Soprano ICE is a state-of-the-art laser hair removal system that offers a comprehensive and effective solution for unwanted hair. Available at Estevez Aesthetics Medical Spa in Las Vegas, NV, this advanced technology combines three distinct laser wavelengths in a single handpiece, allowing for the treatment of a wide range of patients and hair types. The system is designed to administer treatments quickly and comfortably, ensuring optimal clinical outcomes. Whether you want to remove hair from your face, arms, legs, or more intimate areas, Soprano ICE has you covered.
 
                 The results of Soprano ICE are both immediate and long-lasting. Most patients see a sign improvement in hair reduction after only a few sessions, with results that can last for months or even years with proper maintenance. Soprano ICE is suitable for all skin types and is especially effective for those with darker skin tones, thanks to its unique combination of laser wavelengths. If you’re tired of the endless chore of shaving, waxing, or plucking, we invite you to book an appointment online at Estevez Aesthetics Medical Spa in Las Vegas, NV, and experience the transformative power of Soprano ICE.',
-
+                'banner_text' => 'Restore Youthful Contours and Natural Balance',
                 'is_definition' => true,
                 'is_benefits' => true,
                 'is_candidate' => false,
@@ -291,7 +298,7 @@ class ServiceSeeder extends Seeder
                 'description' => 'At Esteves Aesthetics in Las Vegas, NV, we offer Dye-VL technology — a powerful, non-invasive solution designed to treat a variety of skin pigmentation and vascular issues such as sunspots, age spots, rosacea, facial veins, and broken capillaries. This advanced light-based therapy helps restore a more even, radiant complexion without harsh chemicals or downtime.
 
                 Dye-VL (Dye-Filtered Pulsed Light) is a next-generation treatment that combines the benefits of traditional pulsed light with a precision dye filter to effectively target melanin (pigment) and hemoglobin (blood vessels) in the skin. It delivers intense light energy in a controlled, focused way — making it especially effective for reducing brown spots, redness, and vascular lesions while preserving the surrounding skin. Unlike older IPL treatments, Dye-VL provides enhanced specificity, meaning faster results with less risk of irritation, making it ideal for sensitive skin types and delicate areas such as the face, neck, and chest.',
-
+                'banner_text' => 'Restore Youthful Contours and Natural Balance',
                 'is_definition' => true,
                 'is_benefits' => true,
                 'is_candidate' => false,
@@ -322,7 +329,7 @@ class ServiceSeeder extends Seeder
                 'description' => 'Laser Nail Fungus Therapy is a cutting-edge treatment designed to effectively combat nail fungal infections, which often manifest as discolored or rough-textured nails. At Estevez Aesthetics, we use the state-of-the-art Harmony XL PRO laser device to target and eliminate the underlying fungus, offering a more effective solution than over-the-counter creams. Laser Nail Fungus Therapy is ideal for anyone suffering from persistent nail fungus on their fingers or toes. If you’re experiencing symptoms of a fungal infection, our experienced providers can help.
 
                 Results from Laser Nail Fungus Therapy can be significant even after just one session, although most patients require 3 – 4 treatments to completely eradicate the fungus. Each Laser Nail Fungus session is spaced several weeks apart to ensure optimal results. If you’re tired of dealing with stubborn nail fungus and are looking for a long-lasting solution, schedule an appointment at Estevez Aesthetics in Las Vegas, NV. Our experienced team is here to help you reclaim the health and appearance of your nails!',
-
+                'banner_text' => 'Clearer, Healthier Nails Without the Chemicals or Downtime',
                 'is_definition' => true,
                 'is_benefits' => true,
                 'is_candidate' => false,
@@ -351,7 +358,7 @@ class ServiceSeeder extends Seeder
                 'title' => 'Reveal the Skin You Were Meant to Have',
                 'sub_title' => 'Gentle. Effective. No Downtime.',
                 'description' => ' At Esteves Aesthetics, we combine cutting-edge laser technology with our deep understanding of skin health. We don’t just remove ink; we care for your skin throughout the process, ensuring a result you can feel confident about.',
-
+                'banner_text' => 'Restore Youthful Contours and Natural Balance',
                 'is_definition' => true,
                 'is_benefits' => true,
                 'is_candidate' => true,
@@ -380,7 +387,7 @@ class ServiceSeeder extends Seeder
                 'title' => 'Harmonize Your Natural Beauty',
                 'sub_title' => null,
                 'description' => 'Facial Balancing at Esteves Aesthetics is a refined, artistic approach to enhancing your natural features while restoring harmony and proportion to your face. As we age, volume loss, skin laxity, and changes in facial structure can create imbalance. Our expert practitioners use a combination of advanced injectables and cutting-edge techniques to rejuvenate and rebalance your appearance—helping you look like the best version of yourself, refreshed and radiant.',
-
+                'banner_text' => 'Restore Youthful Contours and Natural Balance',
                 'is_definition' => true,
                 'is_benefits' => true,
                 'is_candidate' => true,
@@ -409,7 +416,7 @@ class ServiceSeeder extends Seeder
                 'title' => 'Reveal Your Skin’s Natural Radiance',
                 'sub_title' => null,
                 'description' => 'Facial Balancing at Esteves Aesthetics is a refined, artistic approach to enhancing your natural features while restoring harmony and proportion to your face. As we age, volume loss, skin laxity, and changes in facial structure can create imbalance. Our expert practitioners use a combination of advanced injectables and cutting-edge techniques to rejuvenate and rebalance your appearance—helping you look like the best version of yourself, refreshed and radiant.',
-
+                'banner_text' => 'Restore Youthful Contours and Natural Balance',
                 'is_definition' => true,
                 'is_benefits' => true,
                 'is_candidate' => true,
@@ -435,12 +442,7 @@ class ServiceSeeder extends Seeder
         ]);
 
 
-
         SubServiceDetails::insert([
-
-
-
-
         [
                 'sub_service_id' => 1,
 
@@ -1069,8 +1071,8 @@ class ServiceSeeder extends Seeder
                 "how_works_description" => null,
 
                 //testimonial
-                "testimonial_title" => null,
-                "testimonial_sub_title" => null,
+                "testimonial_title" => "What People Are Saying",
+                "testimonial_sub_title" => "testimonial",
             ],
             [
                 'sub_service_id' => 7,
@@ -1136,10 +1138,10 @@ class ServiceSeeder extends Seeder
                 "choose_description" => null,
 
                 //treatment
-                "treatment_title" => null,
-                "treatment_sub_title" => null,
-                "treatment_image" => null,
-                "treatment_description" => null,
+                "treatment_title" => "Tailored Hair Removal Coverage",
+                "treatment_sub_title" => "Treatment Areas",
+                "treatment_image" => "backend/images/treatment.png",
+                "treatment_description" => 'Laser Hair Removal is versatile and can be used on most areas of the body, including',
 
                 //difference
                 "difference_title" => null,
@@ -1170,6 +1172,626 @@ class ServiceSeeder extends Seeder
                 "how_works_sub_title" => null,
                 "how_works_image" => null,
                 "how_works_description" => null,
+
+                //testimonial
+                "testimonial_title" => null,
+                "testimonial_sub_title" => null,
+            ],
+            [
+                'sub_service_id' => 8,
+                // definition
+                'definition_title'=>"Powerful. Non-Ablative Skin Rejuvenation",
+                'definition_sub_title'=>"What is ClearLift?",
+                'definition_description'=>"ClearLift™ is a revolutionary non-ablative laser treatment designed to rejuvenate your skin from within — with zero downtime and virtually no discomfort. Unlike traditional ablative lasers that remove layers of skin, ClearLift uses fractional Q-switched laser technology to stimulate collagen deep beneath the surface, tightening the skin and improving tone, texture, and clarity — all without damaging the outer layer of your skin.
+
+                It’s often referred to as the “Lunchtime Facelift” due to its quick, gentle, and effective results.",
+                'definition_image'=>'backend/images/botox_def.png',
+
+                // benefits
+                "benefits_title"=> "Silky to the Touch",
+                "benefits_sub_title"=> "Benefits of Laser I lair Removal",
+                "benefits_description"=> "Laser Hair Removal offers a safe, long-lasting solution for reducing unwanted hair on virtually any area of the body. Unlike shaving or waxing, which provide only temporary results, laser treatments target the hair follicle to significantly reduce regrowth over time. This means smoother skin with fewer ingrown hairs, less irritation, and no more daily maintenance. The treatment is precise, fast, and increasingly comfortable thanks to advanced laser technology — making it ideal even for sensitive areas. With each session, you'll notice your skin becoming softer, more even-toned, and virtually hair-free. Whether you're looking to simplify your beauty routine or enhance your confidence, Laser Hair Removal is a convenient, effective choice that delivers lasting results you can both see and feel.",
+                "benefits_image"=> null,
+
+                //candidate
+                "candidate_title"=> null,
+                "candidate_sub_title"=> null,
+                "candidate_description"=> null,
+                "candidate_image" => null,
+
+
+                //procedure
+                "procedure_title" =>null,
+                "procedure_sub_title" => null,
+                "procedure_description" => null,
+                "procedure_image" =>null,
+
+                //result
+                "result_title" =>null,
+                "result_sub_title" => null,
+                "result_description" => null,
+                "result_image" => null,
+
+                //consultation
+                "consultation_title" => "Schedule Your Botox Consultation",
+                "consultation_sub_title" => null,
+                "consultation_description" => "To schedule your Botox consultation, please visit our website and contact us. We look forward to helping you achieve your aesthetic goals with Botox.",
+                "consultation_image" => null,
+
+                // after before
+                "after_before_title" => null,
+                "after_before_sub_title" => null,
+                "after_before_image_1" => null,
+                "after_before_image_2" =>null,
+                "after_before_image_3" =>null,
+                //option
+                "option_title" => null,
+                "option_sub_title" => null,
+                "option_description" => null,
+                "option_image" => null,
+
+                //recovery
+                "recovery_title" => null,
+                "recovery_sub_title" => null,
+                "recovery_image" => null,
+                "recovery_description" => null,
+
+                // choose
+                "choose_title" =>null,
+                "choose_sub_title" => null,
+                "choose_image" => null,
+                "choose_description" => null,
+
+                //treatment
+                "treatment_title" => "The ClearLift Difference",
+                "treatment_sub_title" => "Treatment Areas of laser hair removal",
+                "treatment_image" => "backend/images/treatment.png",
+                "treatment_description" => 'See how this non-ablative laser technology offers visible, lasting results with no disruption to your routine.',
+
+                //difference
+                "difference_title" => null,
+                "difference_sub_title" => null,
+                "difference_image" => null,
+                "difference_description" => null,
+
+                //versa
+                "versa_title" => null,
+                "versa_sub_title" =>    null,
+                "versa_image" => null,
+                "versa_description" => null,
+
+                //technology
+                "technology_title" => null,
+                "technology_sub_title" => null,
+                "technology_image" => null,
+                "technology_description" => null,
+
+                //process
+                "process_title" => null,
+                "process_sub_title" => null,
+                "process_image" => null,
+                "process_description" => null,
+
+                 //how_works
+                "how_works_title" => "ClearLift Laser Treatment",
+                "how_works_sub_title" => "How Does It Work",
+                "how_works_image" => null,
+                "how_works_description" => "ClearLift delivers short, powerful bursts of light energy into the dermis using a non-ablative Q-switched Nd:YAG laser, which stimulates natural collagen production without harming the top layer of skin. The result is firmer, younger-looking skin with reduced wrinkles, fine lines, pigmentation, and more — all achieved safely and comfortably.",
+
+                //testimonial
+                "testimonial_title" => null,
+                "testimonial_sub_title" => null,
+            ],
+            [
+                'sub_service_id' => 9,
+                // definition
+                'definition_title'=>"Reveal Radiant Skin with Dye-VL",
+                'definition_sub_title'=>"What Is Dye-VL",
+                'definition_description'=>"Dye-VL is an advanced light-based technology used to treat vascular and pigmented skin lesions such as age spots, sunspots, rosacea, spider veins, and more. It works by emitting a specific spectrum of light that is absorbed by unwanted pigmentation and blood vessels, breaking them down without harming the surrounding tissue. The result? Clearer, brighter, and more evenly toned skin with minimal discomfort and downtime.",
+                'definition_image'=>'backend/images/botox_def.png',
+
+                // benefits
+                "benefits_title"=> "Silky to the Touch",
+                "benefits_sub_title"=> "Benefits of Laser I lair Removal",
+                "benefits_description"=> "Laser Hair Removal offers a safe, long-lasting solution for reducing unwanted hair on virtually any area of the body. Unlike shaving or waxing, which provide only temporary results, laser treatments target the hair follicle to significantly reduce regrowth over time. This means smoother skin with fewer ingrown hairs, less irritation, and no more daily maintenance. The treatment is precise, fast, and increasingly comfortable thanks to advanced laser technology — making it ideal even for sensitive areas. With each session, you'll notice your skin becoming softer, more even-toned, and virtually hair-free. Whether you're looking to simplify your beauty routine or enhance your confidence, Laser Hair Removal is a convenient, effective choice that delivers lasting results you can both see and feel.",
+                "benefits_image"=> null,
+
+                //candidate
+                "candidate_title"=> null,
+                "candidate_sub_title"=> null,
+                "candidate_description"=> null,
+                "candidate_image" => null,
+
+
+                //procedure
+                "procedure_title" =>null,
+                "procedure_sub_title" => null,
+                "procedure_description" => null,
+                "procedure_image" =>null,
+
+                //result
+                "result_title" =>null,
+                "result_sub_title" => null,
+                "result_description" => null,
+                "result_image" => null,
+
+                //consultation
+                "consultation_title" => "Schedule Your Botox Consultation",
+                "consultation_sub_title" => null,
+                "consultation_description" => "To schedule your Botox consultation, please visit our website and contact us. We look forward to helping you achieve your aesthetic goals with Botox.",
+                "consultation_image" => null,
+
+                // after before
+                "after_before_title" => null,
+                "after_before_sub_title" => null,
+                "after_before_image_1" => null,
+                "after_before_image_2" =>null,
+                "after_before_image_3" =>null,
+                //option
+                "option_title" => null,
+                "option_sub_title" => null,
+                "option_description" => null,
+                "option_image" => null,
+
+                //recovery
+                "recovery_title" => null,
+                "recovery_sub_title" => null,
+                "recovery_image" => null,
+                "recovery_description" => null,
+
+                // choose
+                "choose_title" =>null,
+                "choose_sub_title" => null,
+                "choose_image" => null,
+                "choose_description" => null,
+
+                //treatment
+                "treatment_title" => "The ClearLift Difference",
+                "treatment_sub_title" => "Treatment Areas of laser hair removal",
+                "treatment_image" => "backend/images/treatment.png",
+                "treatment_description" => 'See how this non-ablative laser technology offers visible, lasting results with no disruption to your routine.',
+
+                //difference
+                "difference_title" => null,
+                "difference_sub_title" => null,
+                "difference_image" => null,
+                "difference_description" => null,
+
+                //versa
+                "versa_title" => null,
+                "versa_sub_title" =>    null,
+                "versa_image" => null,
+                "versa_description" => null,
+
+                //technology
+                "technology_title" => null,
+                "technology_sub_title" => null,
+                "technology_image" => null,
+                "technology_description" => null,
+
+                //process
+                "process_title" => null,
+                "process_sub_title" => null,
+                "process_image" => null,
+                "process_description" => null,
+
+                //how_works
+                "how_works_title" => "ClearLift Laser Treatment",
+                "how_works_sub_title" => "How Does It Work",
+                "how_works_image" => null,
+                "how_works_description" => "ClearLift delivers short, powerful bursts of light energy into the dermis using a non-ablative Q-switched Nd:YAG laser, which stimulates natural collagen production without harming the top layer of skin. The result is firmer, younger-looking skin with reduced wrinkles, fine lines, pigmentation, and more — all achieved safely and comfortably.",
+
+                //testimonial
+                "testimonial_title" => null,
+                "testimonial_sub_title" => null,
+            ],
+            [
+                'sub_service_id' => 10,
+                // definition
+                'definition_title'=>"Painless Solution for Stubborn Nail Fungus",
+                'definition_sub_title'=>"What Is Laser Nail Fungus Therapy?",
+                'definition_description'=>"Laser nail fungus therapy is a non-invasive, FDA-cleared treatment that uses targeted laser light to eliminate fungal infections beneath the nail bed. Unlike topical creams or oral medications, laser therapy penetrates the nail plate to kill the fungus at its source — without side effects or long recovery periods.",
+                'definition_image'=>'backend/images/botox_def.png',
+
+                // benefits
+                "benefits_title"=> "What Makes Laser Therapy So Effective?",
+                "benefits_sub_title"=> "Benefits of Laser Nail Fungus Therapy",
+                "benefits_description"=> "See how this non-ablative laser technology offers visible, lasting results with no disruption to your routine.",
+                "benefits_image"=> "backend/images/benefit.png",
+
+                //candidate
+                "candidate_title"=> null,
+                "candidate_sub_title"=> null,
+                "candidate_description"=> null,
+                "candidate_image" => null,
+
+
+                //procedure
+                "procedure_title" =>null,
+                "procedure_sub_title" => null,
+                "procedure_description" => null,
+                "procedure_image" =>null,
+
+                //result
+                "result_title" =>"Results & Recovery",
+                "result_sub_title" => "Nail-Treatment Results & Care",
+                "result_description" => "Improvement won’t be immediate — as the fungus dies off, your healthy nail will gradually grow in. Most patients see clearer, healthier nails in 3–6 months. Multiple sessions may be recommended for severe cases.",
+                "result_image" => null,
+
+                //consultation
+                "consultation_title" => "Schedule Your Botox Consultation",
+                "consultation_sub_title" => null,
+                "consultation_description" => "To schedule your Botox consultation, please visit our website and contact us. We look forward to helping you achieve your aesthetic goals with Botox.",
+                "consultation_image" => null,
+
+                // after before
+                "after_before_title" => null,
+                "after_before_sub_title" => null,
+                "after_before_image_1" => null,
+                "after_before_image_2" =>null,
+                "after_before_image_3" =>null,
+                //option
+                "option_title" => null,
+                "option_sub_title" => null,
+                "option_description" => null,
+                "option_image" => null,
+
+                //recovery
+                "recovery_title" => null,
+                "recovery_sub_title" => null,
+                "recovery_image" => null,
+                "recovery_description" => null,
+
+                // choose
+                "choose_title" =>"Trusted Care for Healthier, Fungus-Free Nails",
+                "choose_sub_title" => "Why Choose Esteves Aesthetics",
+                "choose_image" => "backend/images/why_choos.png",
+                "choose_description" => "At Esteves Aesthetics, we believe in making your treatment experience as smooth and effective as possible. Your journey begins with a personalized consultation to assess the condition of your nails and determine if laser therapy is the right solution for you. During the treatment, a specialized laser device targets and penetrates the nail bed, destroying the fungus without harming the surrounding skin or tissue. The procedure is quick, comfortable, and requires no downtime, allowing you to return to your day immediately. With each session, you'll be one step closer to healthier, clearer nails — and our expert team will be with you every step of the way to ensure optimal results and care.",
+
+                //treatment
+                "treatment_title" => "Our Laser Nail Therapy",
+                "treatment_sub_title" => "Treatment Process",
+                "treatment_image" => "backend/images/treatment.png",
+                "treatment_description" => 'See how this non-ablative laser technology offers visible, lasting results with no disruption to your routine.',
+
+                //difference
+                "difference_title" => null,
+                "difference_sub_title" => null,
+                "difference_image" => null,
+                "difference_description" => null,
+
+                //versa
+                "versa_title" => null,
+                "versa_sub_title" =>    null,
+                "versa_image" => null,
+                "versa_description" => null,
+
+                //technology
+                "technology_title" => null,
+                "technology_sub_title" => null,
+                "technology_image" => null,
+                "technology_description" => null,
+
+                //process
+                "process_title" => null,
+                "process_sub_title" =>  null,
+                "process_image" => null,
+                "process_description" => null,
+
+                //how_works
+                "how_works_title" => "ClearLift Laser Treatment",
+                "how_works_sub_title" => "How Does It Work",
+                "how_works_image" => null,
+                "how_works_description" => "ClearLift delivers short, powerful bursts of light energy into the dermis using a non-ablative Q-switched Nd:YAG laser, which stimulates natural collagen production without harming the top layer of skin. The result is firmer, younger-looking skin with reduced wrinkles, fine lines, pigmentation, and more — all achieved safely and comfortably.",
+
+                //testimonial
+                "testimonial_title" => null,
+                "testimonial_sub_title" => null,
+            ],
+            [
+                'sub_service_id' => 11,
+                // definition
+                'definition_title'=>"What is Tattoo Removal?",
+                'definition_sub_title'=>"What is Tattoo Removal?",
+                'definition_description'=>"A tattoo is created by depositing ink particles permanently into the dermis layer of the skin. Laser tattoo removal works by targeting these particles with highly concentrated beams of light. The laser energy breaks the ink into tiny fragments, which are then naturally flushed away by your body’s immune system over the following weeks. This process gradually fades the tattoo with each treatment session.",
+                'definition_image'=>'backend/images/botox_def.png',
+
+                // benefits
+                "benefits_title"=> "Benefits of Tattoo Removal",
+                "benefits_sub_title"=> "Benefits",
+                "benefits_description"=> "Choosing to remove a tattoo can be a powerful decision for your self-confidence and lifestyle. Benefits include ",
+                "benefits_image"=> "backend/images/benefit.png",
+
+                //candidate
+                "candidate_title"=> "The Candidates ",
+                "candidate_sub_title"=> "The Candidates ",
+                "candidate_description"=> "Tattoo removal is a great option for many, but the best candidates generally are",
+                "candidate_image" => "backend/images/candidate.png",
+
+
+                //procedure
+                "procedure_title" =>"Consultation and Preparation",
+                "procedure_sub_title" => null,
+                "procedure_description" => null,
+                "procedure_image" =>null,
+
+                //result
+                "result_title" =>"Results & Recovery",
+                "result_sub_title" => "Aftercare & Results",
+                "result_description" => "Right after treatment, the area will be tender. Keep it clean, moisturized, and protected. Avoid sun, soaking, and scratching. Strict sun protection is key once healed. Proper care ensures better results and smoother healing.",
+                "result_image" => null,
+
+                //consultation
+                "consultation_title" => "Schedule Your Botox Consultation",
+                "consultation_sub_title" => null,
+                "consultation_description" => "To schedule your Botox consultation, please visit our website and contact us. We look forward to helping you achieve your aesthetic goals with Botox.",
+                "consultation_image" => null,
+
+                // after before
+                "after_before_title" => null,
+                "after_before_sub_title" => null,
+                "after_before_image_1" => null,
+                "after_before_image_2" =>null,
+                "after_before_image_3" =>null,
+                //option
+                "option_title" => null,
+                "option_sub_title" => null,
+                "option_description" => null,
+                "option_image" => null,
+
+                //recovery
+                "recovery_title" => null,
+                "recovery_sub_title" => null,
+                "recovery_image" => null,
+                "recovery_description" => null,
+
+                // choose
+                "choose_title" =>"Why choose Esteves Aesthetics",
+                "choose_sub_title" => "Why choose US",
+                "choose_image" => "backend/images/why_choos.png",
+                "choose_description" => "If you’re ready to restore youthful fullness and boost your skin’s natural collagen, Sculptra may be the perfect treatment for you. Contact Esteves Aesthetics today to book your consultation and begin your journey toward a naturally refreshed appearance.",
+
+                //treatment
+                "treatment_title" => "Our Laser Nail Therapy",
+                "treatment_sub_title" => "Treatment Process",
+                "treatment_image" => "backend/images/treatment.png",
+                "treatment_description" => 'See how this non-ablative laser technology offers visible, lasting results with no disruption to your routine.',
+
+                //difference
+                "difference_title" => null,
+                "difference_sub_title" => null,
+                "difference_image" => null,
+                "difference_description" => null,
+
+                //versa
+                "versa_title" => null,
+                "versa_sub_title" =>    null,
+                "versa_image" => null,
+                "versa_description" => null,
+
+                //technology
+                "technology_title" => "The Technology Behind the Transformation",
+                "technology_sub_title" => "The Technology",
+                "technology_image" => null,
+                "technology_description" => "At Esteves Aesthetics, we utilize cutting-edge Q-Switched Nd:YAG Laser technology. This system is renowned for its precision and effectiveness across a wide spectrum of ink colors.",
+
+                //process
+                "process_title" => null,
+                "process_sub_title" =>  null,
+                "process_image" => null,
+                "process_description" => null,
+
+                //how_works
+                "how_works_title" => "ClearLift Laser Treatment",
+                "how_works_sub_title" => "How Does It Work",
+                "how_works_image" => null,
+                "how_works_description" => "ClearLift delivers short, powerful bursts of light energy into the dermis using a non-ablative Q-switched Nd:YAG laser, which stimulates natural collagen production without harming the top layer of skin. The result is firmer, younger-looking skin with reduced wrinkles, fine lines, pigmentation, and more — all achieved safely and comfortably.",
+
+                //testimonial
+                "testimonial_title" => null,
+                "testimonial_sub_title" => null,
+            ],
+            [
+                'sub_service_id' => 12,
+                // definition
+                'definition_title'=>"It’s All About Harmony",
+                'definition_sub_title'=>"What is Facial Balancing?",
+                'definition_description'=>"Facial balancing is a customized, non-surgical treatment plan designed to improve facial symmetry, replace lost volume, and create smoother contours. It goes beyond addressing individual wrinkles or lines it takes a holistic view of your face to ensure all your features work in harmony.",
+                'definition_image'=>'backend/images/botox_def.png',
+
+                // benefits
+                "benefits_title"=> "Benefits of Tattoo Removal",
+                "benefits_sub_title"=> "Benefits",
+                "benefits_description"=> "Choosing to remove a tattoo can be a powerful decision for your self-confidence and lifestyle. Benefits include ",
+                "benefits_image"=> "backend/images/benefit.png",
+
+                //candidate
+                "candidate_title"=> "The Candidates ",
+                "candidate_sub_title"=> "The Candidates ",
+                "candidate_description"=> "Tattoo removal is a great option for many, but the best candidates generally are",
+                "candidate_image" => "backend/images/candidate.png",
+
+
+                //procedure
+                "procedure_title" =>"Consultation and Preparation",
+                "procedure_sub_title" => null,
+                "procedure_description" => null,
+                "procedure_image" =>null,
+
+                //result
+                "result_title" =>"Results & Recovery",
+                "result_sub_title" => "Aftercare & Results",
+                "result_description" => "Right after treatment, the area will be tender. Keep it clean, moisturized, and protected. Avoid sun, soaking, and scratching. Strict sun protection is key once healed. Proper care ensures better results and smoother healing.",
+                "result_image" => null,
+
+                //consultation
+                "consultation_title" => "Schedule Your Botox Consultation",
+                "consultation_sub_title" => null,
+                "consultation_description" => "To schedule your Botox consultation, please visit our website and contact us. We look forward to helping you achieve your aesthetic goals with Botox.",
+                "consultation_image" => null,
+
+                // after before
+                "after_before_title" => null,
+                "after_before_sub_title" => null,
+                "after_before_image_1" => null,
+                "after_before_image_2" =>null,
+                "after_before_image_3" =>null,
+                //option
+                "option_title" => null,
+                "option_sub_title" => null,
+                "option_description" => null,
+                "option_image" => null,
+
+                //recovery
+                "recovery_title" => "What to Expect During Your Treatment",
+                "recovery_sub_title" => "Aftercare & Recovery",
+                "recovery_image" => null,
+                "recovery_description" => "Recovery is generally minimal. You may experience mild swelling, redness, or bruising, but these usually resolve within a few days. We’ll provide detailed aftercare instructions, which may include avoiding strenuous exercise, excessive sun exposure, and certain skincare products temporarily. Most clients return to their daily routine right away.",
+
+                // choose
+                "choose_title" =>"Why choose Esteves Aesthetics",
+                "choose_sub_title" => "Why choose US",
+                "choose_image" => "backend/images/why_choos.png",
+                "choose_description" => "If you’re ready to restore youthful fullness and boost your skin’s natural collagen, Sculptra may be the perfect treatment for you. Contact Esteves Aesthetics today to book your consultation and begin your journey toward a naturally refreshed appearance.",
+
+                //treatment
+                "treatment_title" => "Our Facial Balancing Treatments Include",
+                "treatment_sub_title" => null,
+                "treatment_image" => null,
+                "treatment_description" => null,
+
+                //difference
+                "difference_title" => null,
+                "difference_sub_title" => null,
+                "difference_image" => null,
+                "difference_description" => null,
+
+                //versa
+                "versa_title" => null,
+                "versa_sub_title" =>    null,
+                "versa_image" => null,
+                "versa_description" => null,
+
+                //technology
+                "technology_title" => "The Technology Behind the Transformation",
+                "technology_sub_title" => "The Technology",
+                "technology_image" => null,
+                "technology_description" => "At Esteves Aesthetics, we utilize cutting-edge Q-Switched Nd:YAG Laser technology. This system is renowned for its precision and effectiveness across a wide spectrum of ink colors.",
+
+                //process
+                "process_title" => "What to Expect During Your Treatment",
+                "process_sub_title" =>  "The Process",
+                "process_image" => null,
+                "process_description" => "Every facial balancing treatment begins with a thorough consultation. We’ll discuss your concerns and goals, then create a fully customized treatment plan. Most treatments are quick and comfortable, performed right in our office with topical numbing as needed. You’ll be involved throughout the process—we may use a mirror so you can see the transformation in real-time. Treatments typically take 30–60 minutes, with results that can be seen immediately or within days.",
+
+                //how_works
+                "how_works_title" => "ClearLift Laser Treatment",
+                "how_works_sub_title" => "How Does It Work",
+                "how_works_image" => null,
+                "how_works_description" => "ClearLift delivers short, powerful bursts of light energy into the dermis using a non-ablative Q-switched Nd:YAG laser, which stimulates natural collagen production without harming the top layer of skin. The result is firmer, younger-looking skin with reduced wrinkles, fine lines, pigmentation, and more — all achieved safely and comfortably.",
+
+                //testimonial
+                "testimonial_title" => null,
+                "testimonial_sub_title" => null,
+            ],
+            [
+                'sub_service_id' => 13,
+                // definition
+                'definition_title'=>"It’s All About Harmony",
+                'definition_sub_title'=>"What is Facial Balancing?",
+                'definition_description'=>"Facial balancing is a customized, non-surgical treatment plan designed to improve facial symmetry, replace lost volume, and create smoother contours. It goes beyond addressing individual wrinkles or lines it takes a holistic view of your face to ensure all your features work in harmony.",
+                'definition_image'=>'backend/images/botox_def.png',
+
+                // benefits
+                "benefits_title"=> "Benefits of Tattoo Removal",
+                "benefits_sub_title"=> "Benefits",
+                "benefits_description"=> "Choosing to remove a tattoo can be a powerful decision for your self-confidence and lifestyle. Benefits include ",
+                "benefits_image"=> "backend/images/benefit.png",
+
+                //candidate
+                "candidate_title"=> "The Candidates ",
+                "candidate_sub_title"=> "The Candidates ",
+                "candidate_description"=> "Tattoo removal is a great option for many, but the best candidates generally are",
+                "candidate_image" => "backend/images/candidate.png",
+
+
+                //procedure
+                "procedure_title" =>"Consultation and Preparation",
+                "procedure_sub_title" => null,
+                "procedure_description" => null,
+                "procedure_image" =>null,
+
+                //result
+                "result_title" =>"Results & Recovery",
+                "result_sub_title" => "Aftercare & Results",
+                "result_description" => "Right after treatment, the area will be tender. Keep it clean, moisturized, and protected. Avoid sun, soaking, and scratching. Strict sun protection is key once healed. Proper care ensures better results and smoother healing.",
+                "result_image" => null,
+
+                //consultation
+                "consultation_title" => "Schedule Your Botox Consultation",
+                "consultation_sub_title" => null,
+                "consultation_description" => "To schedule your Botox consultation, please visit our website and contact us. We look forward to helping you achieve your aesthetic goals with Botox.",
+                "consultation_image" => null,
+
+                // after before
+                "after_before_title" => null,
+                "after_before_sub_title" => null,
+                "after_before_image_1" => null,
+                "after_before_image_2" =>null,
+                "after_before_image_3" =>null,
+                //option
+                "option_title" => null,
+                "option_sub_title" => null,
+                "option_description" => null,
+                "option_image" => null,
+
+                //recovery
+                "recovery_title" => "What to Expect During Your Treatment",
+                "recovery_sub_title" => "Aftercare & Recovery",
+                "recovery_image" => null,
+                "recovery_description" => "Recovery is generally minimal. You may experience mild swelling, redness, or bruising, but these usually resolve within a few days. We’ll provide detailed aftercare instructions, which may include avoiding strenuous exercise, excessive sun exposure, and certain skincare products temporarily. Most clients return to their daily routine right away.",
+
+                // choose
+                "choose_title" =>"Why choose Esteves Aesthetics",
+                "choose_sub_title" => "Why choose US",
+                "choose_image" => "backend/images/why_choos.png",
+                "choose_description" => "If you’re ready to restore youthful fullness and boost your skin’s natural collagen, Sculptra may be the perfect treatment for you. Contact Esteves Aesthetics today to book your consultation and begin your journey toward a naturally refreshed appearance.",
+
+                //treatment
+                "treatment_title" => "Our Facial Balancing Treatments Include",
+                "treatment_sub_title" => null,
+                "treatment_image" => null,
+                "treatment_description" => null,
+
+                //difference
+                "difference_title" => null,
+                "difference_sub_title" => null,
+                "difference_image" => null,
+                "difference_description" => null,
+
+                //versa
+                "versa_title" => null,
+                "versa_sub_title" =>    null,
+                "versa_image" => null,
+                "versa_description" => null,
+
+                //technology
+                "technology_title" => "The Technology Behind the Transformation",
+                "technology_sub_title" => "The Technology",
+                "technology_image" => null,
+                "technology_description" => "At Esteves Aesthetics, we utilize cutting-edge Q-Switched Nd:YAG Laser technology. This system is renowned for its precision and effectiveness across a wide spectrum of ink colors.",
+
+                //process
+                "process_title" => "What to Expect During Your Treatment",
+                "process_sub_title" =>  "The Process",
+                "process_image" => null,
+                "process_description" => "Every facial balancing treatment begins with a thorough consultation. We’ll discuss your concerns and goals, then create a fully customized treatment plan. Most treatments are quick and comfortable, performed right in our office with topical numbing as needed. You’ll be involved throughout the process—we may use a mirror so you can see the transformation in real-time. Treatments typically take 30–60 minutes, with results that can be seen immediately or within days.",
+
+                //how_works
+                "how_works_title" => "ClearLift Laser Treatment",
+                "how_works_sub_title" => "How Does It Work",
+                "how_works_image" => null,
+                "how_works_description" => "ClearLift delivers short, powerful bursts of light energy into the dermis using a non-ablative Q-switched Nd:YAG laser, which stimulates natural collagen production without harming the top layer of skin. The result is firmer, younger-looking skin with reduced wrinkles, fine lines, pigmentation, and more — all achieved safely and comfortably.",
 
                 //testimonial
                 "testimonial_title" => null,
@@ -1404,6 +2026,147 @@ class ServiceSeeder extends Seeder
 
 
             // for Lip Villers sub service id 5 end
+            // for lip villers sub service id 5 start
+            [
+                'sub_service_id' =>  10,
+                'benefit_title' => 'Non-invasive treatment',
+                'benefit_sub_title' =>null ,
+                'benefit_description' => null,
+                'benefit_icon' =>null ,
+            ],
+            [
+                'sub_service_id' =>  10,
+                'benefit_title' => 'Quick procedure time',
+                'benefit_sub_title' =>null ,
+                'benefit_description' => null,
+                'benefit_icon' =>null ,
+            ],
+            [
+                'sub_service_id' =>  10,
+                'benefit_title' => 'High success rate',
+                'benefit_sub_title' =>null ,
+                'benefit_description' => null,
+                'benefit_icon' =>null ,
+            ],
+            [
+                'sub_service_id' =>  10,
+                'benefit_title' => 'No downtime',
+                'benefit_sub_title' =>null ,
+                'benefit_description' => null,
+                'benefit_icon' =>null ,
+            ],
+            [
+                'sub_service_id' =>  10,
+                'benefit_title' => 'Minimal side effects',
+                'benefit_sub_title' =>null ,
+                'benefit_description' => null,
+                'benefit_icon' =>null ,
+            ],
+            [
+                'sub_service_id' =>  10,
+                'benefit_title' => 'No downtime required',
+                'benefit_sub_title' =>null ,
+                'benefit_description' => null,
+                'benefit_icon' =>null ,
+            ],
+            [
+                'sub_service_id' =>  10,
+                'benefit_title' => 'Targets the root cause of the infection',
+                'benefit_sub_title' =>null ,
+                'benefit_description' => null,
+                'benefit_icon' =>null ,
+            ],
+            [
+                'sub_service_id' =>  10,
+                'benefit_title' => 'Safe for all skin types',
+                'benefit_sub_title' =>null ,
+                'benefit_description' => null,
+                'benefit_icon' =>null ,
+            ],
+            [
+                'sub_service_id' =>  10,
+                'benefit_title' => 'No need for anesthesia',
+                'benefit_sub_title' =>null ,
+                'benefit_description' => null,
+                'benefit_icon' =>null ,
+            ],
+            [
+                'sub_service_id' =>  10,
+                'benefit_title' => 'Long-lasting results',
+                'benefit_sub_title' =>null ,
+                'benefit_description' => null,
+                'benefit_icon' =>null ,
+            ],
+            [
+                'sub_service_id' =>  10,
+                'benefit_title' => 'Improves the appearance of the nail',
+                'benefit_sub_title' =>null ,
+                'benefit_description' => null,
+                'benefit_icon' =>null ,
+            ],
+
+
+
+            // for Lip Villers sub service id 5 end
+
+               [
+                'sub_service_id' =>  11,
+                'benefit_title' => 'Renewed Confidence',
+                'benefit_sub_title' =>null ,
+                'benefit_description' => "Feel comfortable and confident in your own skin, without the reminder of a past regret.",
+                'benefit_icon' =>null ,
+            ],
+            [
+                'sub_service_id' =>  11,
+                'benefit_title' => 'Professional Freedom',
+                'benefit_sub_title' =>null ,
+                'benefit_description' => "Remove visible tattoos for career opportunities that may have strict appearance policies.",
+                'benefit_icon' =>null ,
+            ],
+            [
+                'sub_service_id' =>  11,
+                'benefit_title' => 'A Clean Slate',
+                'benefit_sub_title' =>null ,
+                'benefit_description' => "Make room for new beginnings, whether that’s bare skin or a brand-new cover-up tattoo you’ll love forever.",
+                'benefit_icon' =>null ,
+            ],
+            [
+                'sub_service_id' =>  11,
+                'benefit_title' => 'Skin Rejuvenation',
+                'benefit_sub_title' =>null ,
+                'benefit_description' => "Our laser technology can also stimulate collagen production, potentially improving the texture and tone of the treated area over time.",
+                'benefit_icon' =>null ,
+            ],
+            // for Lip Villers sub service id 5 end
+
+               [
+                'sub_service_id' =>  12,
+                'benefit_title' => 'Renewed Confidence',
+                'benefit_sub_title' =>null ,
+                'benefit_description' => "Feel comfortable and confident in your own skin, without the reminder of a past regret.",
+                'benefit_icon' =>null ,
+            ],
+            [
+                'sub_service_id' =>  12,
+                'benefit_title' => 'Professional Freedom',
+                'benefit_sub_title' =>null ,
+                'benefit_description' => "Remove visible tattoos for career opportunities that may have strict appearance policies.",
+                'benefit_icon' =>null ,
+            ],
+            [
+                'sub_service_id' =>  12,
+                'benefit_title' => 'A Clean Slate',
+                'benefit_sub_title' =>null ,
+                'benefit_description' => "Make room for new beginnings, whether that’s bare skin or a brand-new cover-up tattoo you’ll love forever.",
+                'benefit_icon' =>null ,
+            ],
+            [
+                'sub_service_id' =>  12,
+                'benefit_title' => 'Skin Rejuvenation',
+                'benefit_sub_title' =>null ,
+                'benefit_description' => "Our laser technology can also stimulate collagen production, potentially improving the texture and tone of the treated area over time.",
+                'benefit_icon' =>null ,
+            ],
         ]);
 
 
@@ -1467,7 +2230,7 @@ class ServiceSeeder extends Seeder
                 "answer" => "Depending on the filler type and treatment area, results usually last between 6 and 18 months.",
             ],
             //for dermal sub service id 4 end
-            //for dermal sub service id 4 start
+            //for dermal sub service id 5 start
             [
                 "sub_service_id" =>5,
                 "question" => "What is Sculptra?",
@@ -1478,7 +2241,74 @@ class ServiceSeeder extends Seeder
                 "question" => "How long do dermal fillers last?",
                 "answer" => "Depending on the filler type and treatment area, results usually last between 6 and 18 months.",
             ],
-            //for dermal sub service id 4 end
+            //for dermal sub service id 5 end
+            //for dermal sub service id 7 start
+            [
+                "sub_service_id" =>7,
+                "question" => "Does it hurt?",
+                "answer" => "It offers long-term hair reduction. While not 100% permanent for everyone, many experience significant and lasting results.",
+            ],
+            [
+                "sub_service_id" =>7,
+                "question" => "Does it hurt?",
+                "answer" => "It offers long-term hair reduction. While not 100% permanent for everyone, many experience significant and lasting results.",
+            ],
+
+            //for dermal sub service id 7 end
+            //for dermal sub service id 8 start
+            [
+                "sub_service_id" =>8,
+                "question" => "Is ClearLift safe for darker skin tones?",
+                "answer" => "Yes! ClearLift is safe for all skin tones, including Fitzpatrick types IV–VI.",
+            ],
+            [
+                "sub_service_id" =>8,
+                "question" => "Is ClearLift safe for darker skin tones?",
+                "answer" => "Yes! ClearLift is safe for all skin tones, including Fitzpatrick types IV–VI.",
+            ],
+
+
+            //for dermal sub service id 8 end
+            //for dermal sub service id 8 start
+            [
+                "sub_service_id" =>9,
+                "question" => "Is Dye-VL painful?",
+                "answer" => "Most clients describe it as a mild snapping sensation. A cooling system is used to increase comfort during the procedure.",
+            ],
+            [
+                "sub_service_id" =>9,
+                "question" => "Is Dye-VL painful?",
+                "answer" => "Most clients describe it as a mild snapping sensation. A cooling system is used to increase comfort during the procedure.",
+            ],
+
+
+            //for dermal sub service id 8 end
+            //for dermal sub service id 8 start
+            [
+                "sub_service_id" =>10,
+                "question" => "Is it painful?",
+                "answer" => "Most clients describe it as a mild snapping sensation. A cooling system is used to increase comfort during the procedure.",
+            ],
+            [
+                "sub_service_id" =>10,
+                "question" => "Is it painful?",
+                "answer" => "Most clients describe it as a mild snapping sensation. A cooling system is used to increase comfort during the procedure.",
+            ],
+
+
+            [
+                "sub_service_id" =>11,
+                "question" => "Is tattoo removal painful?",
+                "answer" => "Most patients describe the sensation as a quick, 'sharp' snap similar to a rubber band. We use a topical numbing cream to significantly minimize discomfort.",
+            ],
+            [
+                "sub_service_id" =>12,
+                "question" => "Is facial balancing customizable?",
+                "answer" => "Yes—each treatment plan is designed around your unique facial structure and goals.",
+            ],
+
+
+            //for dermal sub service id 8 end
         ]);
 
         SubServiceOption::insert([
@@ -1535,26 +2365,49 @@ class ServiceSeeder extends Seeder
             [
                 'sub_service_id' => 3,
                 'procedure_name' => "Boosts self-confidence and appearance",
+                'procedure_description' => null
             ],
             [
                 'sub_service_id' => 3,
                 'procedure_name' => "Boosts self-confidence and appearance",
+                 'procedure_description' => null
             ],
             [
                 'sub_service_id' => 3,
                 'procedure_name' => "Prevents wrinkles from forming",
+                 'procedure_description' => null
             ],
             [
                 'sub_service_id' => 3,
                 'procedure_name' => "Suitable for both men and women",
+                 'procedure_description' => null
             ],
             [
                 'sub_service_id' => 3,
                 'procedure_name' => "Effects last up to four months",
+                 'procedure_description' => null
             ],
             [
                 'sub_service_id' => 3,
                 'procedure_name' => "Results appear within a few days",
+                 'procedure_description' => null
+            ],
+
+
+            [
+                'sub_service_id' => 11,
+                'procedure_name' => "Comfort First",
+                'procedure_description' => 'A topical numbing cream is applied to the area to ensure your comfort throughout the session.'
+            ],
+            [
+                'sub_service_id' => 11,
+                'procedure_name' => "Laser Treatment",
+                'procedure_description' => 'Our specialist will use the laser handpiece to deliver precise pulses of light to the tattoo. You may feel a sensation similar to the snapping of a rubber band.'
+            ],
+            [
+                'sub_service_id' => 11,
+                'procedure_name' => "Immediate Aftermath",
+                'procedure_description' => 'The area may appear red and swollen, with possible pinpoint bleeding or whitening of the skin. This is normal and subsides quickly.'
             ],
 
 
@@ -1604,6 +2457,49 @@ class ServiceSeeder extends Seeder
                 'sub_service_id' => 5,
                 'candidate_name' => 'Have noticed volume loss or thinning lips with age',
             ],
+
+
+            [
+                'sub_service_id' => 11,
+                'candidate_name' => 'Have realistic expectations about the number of sessions needed and the gradual fading process.',
+            ],
+            [
+                'sub_service_id' => 11,
+                'candidate_name' => 'Individuals with a history of keloid scarring may require a special consultation.',
+            ],
+            [
+                'sub_service_id' => 11,
+                'candidate_name' => 'Free of active skin infections or conditions in the treatment area.',
+            ],
+            [
+                'sub_service_id' => 11,
+                'candidate_name' => 'In good general health.',
+            ],
+            [
+                'sub_service_id' => 11,
+                'candidate_name' => 'Not pregnant or breastfeeding.',
+            ],
+
+            [
+                'sub_service_id' => 12,
+                'candidate_name' => 'Have realistic expectations about the number of sessions needed and the gradual fading process.',
+            ],
+            [
+                'sub_service_id' => 12,
+                'candidate_name' => 'Individuals with a history of keloid scarring may require a special consultation.',
+            ],
+            [
+                'sub_service_id' => 12,
+                'candidate_name' => 'Free of active skin infections or conditions in the treatment area.',
+            ],
+            [
+                'sub_service_id' => 12,
+                'candidate_name' => 'In good general health.',
+            ],
+            [
+                'sub_service_id' => 12,
+                'candidate_name' => 'Not pregnant or breastfeeding.',
+            ],
         ]);
 
 
@@ -1611,7 +2507,217 @@ class ServiceSeeder extends Seeder
         SubServiceTestimonial::insert([
             [
                 'sub_service_id'  => 6,
-            ]
+                'service_name' => 'Tetra Co2',
+                'customer_name' => 'John Doe',
+                'testimonial' => "I'm amazed at how refreshed and
+                    glowing my skin looks after the C02Lift@ treatment at Estevez
+                    Aesthetics. The results were instant and the whole experience was so
+                    relaxing—highly recommend!"
+            ],
+            [
+                'sub_service_id'  => 6,
+                'service_name' => 'Tetra Co2',
+                'customer_name' => 'John Doe',
+                'testimonial' => "I'm amazed at how refreshed and
+                    glowing my skin looks after the C02Lift@ treatment at Estevez
+                    Aesthetics. The results were instant and the whole experience was so
+                    relaxing—highly recommend!"
+            ],
+            [
+                'sub_service_id'  => 6,
+                'service_name' => 'Tetra Co2',
+                'customer_name' => 'John Doe',
+                'testimonial' => "I'm amazed at how refreshed and
+                    glowing my skin looks after the C02Lift@ treatment at Estevez
+                    Aesthetics. The results were instant and the whole experience was so
+                    relaxing—highly recommend!"
+            ],
+            ]);
+
+
+
+            // sub services treatments
+
+
+            SubServiceTreatment::insert([
+               [
+                'sub_service_id'  => 7,
+                'treatment_name' => 'Face (upper lip, chin, sideburns)',
+                'treatment_description' => null,
+               ],
+               [
+                'sub_service_id'  => 7,
+                'treatment_name' => 'Underarms',
+                'treatment_description' => null,
+               ],
+               [
+                'sub_service_id'  => 7,
+                'treatment_name' => 'Arms and hands',
+                'treatment_description' => null,
+               ],
+               [
+                'sub_service_id'  => 7,
+                'treatment_name' => 'Shoulders & neck',
+                'treatment_description' => null,
+               ],
+               [
+                'sub_service_id'  => 7,
+                'treatment_name' => 'Chest & back',
+                'treatment_description' => null,
+               ],
+               [
+                'sub_service_id'  => 7,
+                'treatment_name' => 'Bikini area & Brazilian',
+                'treatment_description' => null,
+               ],
+               [
+                'sub_service_id'  => 7,
+                'treatment_name' => 'Legs and feet',
+                'treatment_description' => null,
+               ],
+
+
+               [
+                'sub_service_id'  => 8,
+                'treatment_name' => 'Customizable treatment plans',
+                'treatment_description' => null,
+               ],
+               [
+                'sub_service_id'  => 8,
+                'treatment_name' => 'Can treat multiple body areas',
+                'treatment_description' => null,
+               ],
+               [
+                'sub_service_id'  => 8,
+                'treatment_name' => 'Safe and FDA-approved technology',
+                'treatment_description' => null,
+               ],
+               [
+                'sub_service_id'  => 8,
+                'treatment_name' => 'No downtime required',
+                'treatment_description' => null,
+               ],
+               [
+                'sub_service_id'  => 8,
+                'treatment_name' => 'Long-lasting results',
+                'treatment_description' => null,
+               ],
+               [
+                'sub_service_id'  => 8,
+                'treatment_name' => 'Minimal discomfort during the procedure',
+                'treatment_description' => null,
+               ],
+               [
+                'sub_service_id'  => 8,
+                'treatment_name' => 'Quick treatment sessions',
+                'treatment_description' => null,
+               ],
+               [
+                'sub_service_id'  => 8,
+                'treatment_name' => 'Effective on a variety of hair types',
+                'treatment_description' => null,
+               ],
+               [
+                'sub_service_id'  => 8,
+                'treatment_name' => 'Suitable for all skin types',
+                'treatment_description' => null,
+               ],
+
+
+
+               [
+                'sub_service_id'  => 9,
+                'treatment_name' => 'Customizable treatment plans',
+                'treatment_description' => null,
+               ],
+               [
+                'sub_service_id'  => 9,
+                'treatment_name' => 'Can treat multiple body areas',
+                'treatment_description' => null,
+               ],
+               [
+                'sub_service_id'  => 9,
+                'treatment_name' => 'Safe and FDA-approved technology',
+                'treatment_description' => null,
+               ],
+               [
+                'sub_service_id'  => 9,
+                'treatment_name' => 'No downtime required',
+                'treatment_description' => null,
+               ],
+               [
+                'sub_service_id'  => 9,
+                'treatment_name' => 'Long-lasting results',
+                'treatment_description' => null,
+               ],
+               [
+                'sub_service_id'  => 9,
+                'treatment_name' => 'Minimal discomfort during the procedure',
+                'treatment_description' => null,
+               ],
+               [
+                'sub_service_id'  => 9,
+                'treatment_name' => 'Quick treatment sessions',
+                'treatment_description' => null,
+               ],
+               [
+                'sub_service_id'  => 9,
+                'treatment_name' => 'Effective on a variety of hair types',
+                'treatment_description' => null,
+               ],
+               [
+                'sub_service_id'  => 9,
+                'treatment_name' => 'Suitable for all skin types',
+                'treatment_description' => null,
+               ],
+
+
+
+
+               [
+                'sub_service_id'  => 12,
+                'treatment_name' => 'Dermal Fillers',
+                'treatment_description' => "Hyaluronic acid-based fillers replace lost volume, smooth deep lines, and enhance facial contours for a naturally youthful appearance.",
+               ],
+               [
+                'sub_service_id'  => 12,
+                'treatment_name' => 'Neurotoxins',
+                'treatment_description' => "Ideal for reducing the appearance of dynamic wrinkles—such as frown lines and crow's feet—by relaxing overactive facial muscles.",
+               ],
+               [
+                'sub_service_id'  => 12,
+                'treatment_name' => 'Lip Enhancement',
+                'treatment_description' => "Subtly add volume, shape, and definition to lips while maintaining natural movement and expression.",
+               ],
+               [
+                'sub_service_id'  => 12,
+                'treatment_name' => 'Non-Surgical Lifting',
+                'treatment_description' => "Using advanced techniques and products like threads or collagen-stimulating fillers to lift and redefine the jawline, cheeks, and midface.",
+               ],
+               [
+                'sub_service_id'  => 12,
+                'treatment_name' => 'Laser & Energy-Based Treatments',
+                'treatment_description' => "Complementary treatments like laser resurfacing or radiofrequency to improve skin tone, texture, and tightness.",
+               ],
+
+            ]);
+
+            SubServiceTechnology::insert([
+                [
+                    'sub_service_id'=> 11,
+                    'technology_name' => 'Precision Targeting',
+                    'technology_description' => "Our laser emits specific wavelengths of light that are selectively absorbed by the tattoo pigment, leaving the surrounding skin tissue largely unaffected.",
+                ],
+                [
+                    'sub_service_id'=> 11,
+                    'technology_name' => 'Versatility',
+                    'technology_description' => "The technology is effective on both amateur and professional tattoos and can be safely used on a variety of skin tones.",
+                ],
+                [
+                    'sub_service_id'=> 11,
+                    'technology_name' => 'Speed and Comfort',
+                    'technology_description' => "Ultra-short pulse durations shatter ink particles efficiently, making treatments faster and more comfortable compared to older technologies.",
+                ],
             ]);
 
     }

@@ -31,7 +31,8 @@
     <section>
         <div class="container-fluid">
 
-            <form action="{{ route('admin.subservice-details.update-treatment', $data->id) }}" method="POST" enctype="multipart/form-data">
+            <form action="{{ route('admin.subservice-details.update-treatment', $data->id) }}" method="POST"
+                enctype="multipart/form-data">
                 @csrf
                 <div class="row">
                     <div class="col-md-12">
@@ -44,8 +45,19 @@
                                         <label for="treatment_name" class="form-label">Treatment area Name</label>
                                         <input type="text" name="treatment_name" id="treatment_name"
                                             class="form-control @error('treatment_name') is-invalid @enderror"
-                                            placeholder="Enter Feature Title" value="{{ old('treatment_name') ?? $data->treatment_name }}">
+                                            placeholder="Enter Feature Title"
+                                            value="{{ old('treatment_name') ?? $data->treatment_name }}">
                                         @error('treatment_name')
+                                            <span class="invalid-feedback" role="alert">
+                                                <strong>{{ $message }}</strong>
+                                            </span>
+                                        @enderror
+                                    </div>
+                                    <div class="mt-4">
+                                        <label for="treatment_description" class="form-label">Treatment area Name</label>
+                                        <textarea type="text" name="treatment_description" rows="4" id="treatment_description"
+                                            class="form-control @error('treatment_description') is-invalid @enderror" placeholder="Enter Feature Title">{{ old('treatment_description') ?? $data->treatment_description }}</textarea>
+                                        @error('treatment_description')
                                             <span class="invalid-feedback" role="alert">
                                                 <strong>{{ $message }}</strong>
                                             </span>
@@ -54,7 +66,8 @@
 
                                     <div class="mt-4">
                                         <input type="submit" class="btn btn-primary btn-lg" value="Submit">
-                                        <a href="{{ route('admin.subservice-details.edit', $data->sub_service_id) }}" class="btn btn-danger btn-lg">Back</a>
+                                        <a href="{{ route('admin.subservice-details.edit', $data->sub_service_id) }}"
+                                            class="btn btn-danger btn-lg">Back</a>
                                     </div>
 
                                 </div>
@@ -68,5 +81,4 @@
     </section>
 @endsection
 @push('script')
-
 @endpush
