@@ -381,6 +381,59 @@
                                         </div>
                                     </div>
                                 @endif
+                                {{-- {{ $data }} --}}
+                                @if ($data->is_prp_hair_restoration)
+                                    {{-- {{ $data->subConditionTreatDetails }} --}}
+                                    <div class="col-lg-12 card shadow-sm py-5 mt-5">
+                                        <h5 class="card-title">PRP Hair Restoration</h5>
+                                        <div class="card-body p-2">
+                                            <div class="row">
+                                                <div class="col-lg-12 mt-4">
+                                                    <label for="prp_hair_restoration_title"
+                                                        class="form-label">Title</label>
+                                                    <input name="prp_hair_restoration_title" id="title"
+                                                        class="form-control @error('prp_hair_restoration_title') is-invalid @enderror"
+                                                        placeholder="Enter {{ $data->name }} definition"
+                                                        value="{{ old('prp_hair_restoration_title', $data->subConditionTreatDetails->prp_hair_restoration_title ?? '') }}">
+                                                    @error('prp_hair_restoration_title')
+                                                        <span class="invalid-feedback" role="alert">
+                                                            <strong>{{ $message }}</strong>
+                                                        </span>
+                                                    @enderror
+                                                </div>
+
+                                                <div class="col-lg-6 mt-4">
+                                                    <label for="prp_hair_restoration_description"
+                                                        class="form-label">Description</label>
+                                                    <textarea name="prp_hair_restoration_description" id="prp_hair_restoration_description"
+                                                        class="form-control @error('prp_hair_restoration_description') is-invalid @enderror"
+                                                        placeholder="Enter {{ $data->name }} description" rows="8"> {{ old('prp_hair_restoration_description', $data->subConditionTreatDetails->prp_hair_restoration_description ?? '') }}</textarea>
+                                                    @error('prp_hair_restoration_description')
+                                                        <span class="invalid-feedback" role="alert">
+                                                            <strong>{{ $message }}</strong>
+                                                        </span>
+                                                    @enderror
+                                                </div>
+
+                                                <div class="col-lg-6 mt-4">
+                                                    <div class="input-style-1">
+                                                        <label for="prp_hair_restoration_image">Image</label>
+                                                        <input type="file"
+                                                            class="dropify @error('prp_hair_restoration_image') is-invalid @enderror"
+                                                            name="prp_hair_restoration_image"
+                                                            id="prp_hair_restoration_image"
+                                                            data-default-file="@isset($data->subConditionTreatDetails->prp_hair_restoration_image){{ asset($data->subConditionTreatDetails->prp_hair_restoration_image) }}@endisset" />
+                                                    </div>
+                                                    @error('prp_hair_restoration_image')
+                                                        <span class="text-danger" role="alert">
+                                                            <strong>{{ $message }}</strong>
+                                                        </span>
+                                                    @enderror
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endif
                                 @if ($data->is_clear_lift)
                                     <div class="col-lg-12 card shadow-sm py-5 mt-5">
                                         <h5 class="card-title">Clear Lift</h5>

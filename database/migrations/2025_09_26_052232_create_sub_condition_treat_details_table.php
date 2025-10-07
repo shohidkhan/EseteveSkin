@@ -112,6 +112,10 @@ return new class extends Migration
             $table->text('alma_duo_description')->nullable();
             $table->string('alma_duo_image')->nullable();
 
+            $table->string('prp_hair_restoration_title')->nullable();
+            $table->text('prp_hair_restoration_description')->nullable();
+            $table->string('prp_hair_restoration_image')->nullable();
+
             $table->timestamps();
         });
     }

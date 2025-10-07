@@ -230,6 +230,14 @@
                                         </div>
                                         <div class="col-lg-3 mt-5">
                                             <div class="form-check">
+                                                <input class="form-check-input" type="checkbox"  name="is_prp_hair_restoration" value="1" ${resp.is_prp_hair_restoration == 1 ? 'checked' : ''} id="is_prp_hair_restoration">
+                                                <label class="form-check-label" for="is_prp_hair_restoration">
+                                                   Enable PRP Hair Restoration
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 mt-5">
+                                            <div class="form-check">
                                                 <input class="form-check-input" type="checkbox"  name="is_clear_lift" value="1" ${resp.is_clear_lift == 1 ? 'checked' : ''} id="is_clear_lift">
                                                 <label class="form-check-label" for="is_clear_lift">
                                                     Enable Clear Lift

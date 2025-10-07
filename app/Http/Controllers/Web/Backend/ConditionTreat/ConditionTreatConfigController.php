@@ -82,6 +82,7 @@ class ConditionTreatConfigController extends Controller
             'is_laser_tattoo_removal' => 'nullable|boolean',
             'is_nail_fungus_laser_treatment' => 'nullable|boolean',
             'is_hormone_replacement_therapy' => 'nullable|boolean',
+            'is_prp_hair_restoration' => 'nullable|boolean',
         ]);
 
         $subConditionTreat = SubConditionTreat::find($request->sub_condition_treat_id);
@@ -130,6 +131,7 @@ class ConditionTreatConfigController extends Controller
             'is_laser_tattoo_removal' => $request->is_laser_tattoo_removal ?? 0,
             'is_nail_fungus_laser_treatment' => $request->is_nail_fungus_laser_treatment ?? 0,
             'is_hormone_replacement_therapy' => $request->is_hormone_replacement_therapy ?? 0,
+            'is_prp_hair_restoration' => $request->is_prp_hair_restoration ?? 0,
         ]);
 
         return redirect()->back()->with('t-success', 'Condition Treat Updated Successfully');

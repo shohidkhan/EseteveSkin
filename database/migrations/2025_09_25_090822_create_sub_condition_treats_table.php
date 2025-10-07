@@ -44,6 +44,7 @@ return new class extends Migration
             $table->boolean('is_hormone_replacement_therapy')->nullable();
             $table->boolean('is_skin_tag_removal')->nullable();
             $table->boolean('is_alma_duo')->nullable();
+            $table->boolean('is_prp_hair_restoration')->nullable();
             $table->timestamps();
         });
     }

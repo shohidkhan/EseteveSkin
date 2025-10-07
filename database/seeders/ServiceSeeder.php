@@ -143,8 +143,8 @@ class ServiceSeeder extends Seeder
             ],
             [
                 'service_id' => 1,
-                'name' => 'Lip Villers',
-                'slug' => 'lip-villers',
+                'name' => 'Lip Fillers',
+                'slug' => 'lip-fillers',
                 'title' => 'The Secret to Luscious Lips',
                 'sub_title' => null,
                 'description' => 'Enhance your natural beauty with smooth and easy-flowing lip fillers designed to give your lips a soft, plump, and youthful appearance. Our advanced lip filler treatments are tailored to create a natural look while ensuring comfort and precision.',
