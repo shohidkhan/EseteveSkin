@@ -726,8 +726,8 @@
 
                                         @if ($data->subServiceResults->isNotEmpty())
                                             <div class="row border-1 p-4 rounded mt-1">
-                                                <div class="col-lg-12">
-                                                    @foreach ($data->subServiceResults as $result)
+                                                @foreach ($data->subServiceResults as $result)
+                                                    <div class="col-lg-4">
                                                         <div class="card-body border single-service-feature mt-3">
                                                             <div class="d-flex justify-content-end gap-2">
                                                                 <a href="{{ route('admin.subservice-details.edit-result', $result->id) }}"
@@ -768,8 +768,8 @@
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                    @endforeach
-                                                </div>
+                                                    </div>
+                                                @endforeach
                                             </div>
                                         @endif
                                     </div>

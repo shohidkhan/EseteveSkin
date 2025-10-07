@@ -28,6 +28,10 @@ return new class extends Migration
             $table->text('dermal_fillers_description')->nullable();
             $table->string('dermal_fillers_image')->nullable();
 
+            $table->string('co2_treatment_title')->nullable();
+            $table->text('co2_treatment_description')->nullable();
+            $table->string('co2_treatment_image')->nullable();
+
             $table->string('morpheus_title')->nullable();
             $table->text('morpheus_description')->nullable();
             $table->string('morpheus_image')->nullable();

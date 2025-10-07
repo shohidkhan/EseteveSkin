@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\ConditionTreat;
 use App\Models\SubConditionTreat;
+use App\Models\SubConditionTreatDetails;
 use Illuminate\Database\Seeder;
 
 class ConditionTreatSeeder extends Seeder
@@ -59,8 +60,6 @@ class ConditionTreatSeeder extends Seeder
                 'slug' => 'wrinkles-and-fine-lines',
                 'description' => 'Smooth, Firm, and Restore Your Skin’s Youthful Glow',
                 'banner_text' => 'Smooth, Firm, and Restore Your Skin’s Youthful Glow',
-                'banner_image' => 'backend/images/wrinkle.jpg',
-                'is_botox' => true,
                 'banner_image' => 'backend/images/wrinkle.jpg',
                 'is_botox' => true,
                 'is_dysport' => true,
@@ -1177,6 +1176,213 @@ class ConditionTreatSeeder extends Seeder
                 'is_alma_duo' => false,
                 'is_semaglutide' => true,
                 'created_at' => now(),
+            ],
+        ]);
+
+
+
+        SubConditionTreatDetails::insert([
+
+
+
+            [
+                'sub_condition_treat_id' => 1,
+
+                'botox_title' => "Botox Treatments for a Refreshed, Youthful Look",
+                'botox_description' => "Botox is an injectable treatment to temporarily relax muscles in the face, thereby reducing fine lines and wrinkles. By blocking nerve signals, it prevents muscles to contract, smoothing the skin and giving it a more youthful appearance. Commonly treated areas include forehead lines, crow’s feet, and frown lines. Botox is popular for those seeking a more refreshed and youthful look without surgery.",
+                'botox_image' => 'backend/images/con_botox.png',
+
+                'dysport_title' => "nullTarget & Smooth Lines with Dysport",
+                'dysport_description' => "Botox is an injectable treatment to temporarily relax muscles in the face, thereby reducing fine lines and wrinkles. By blocking nerve signals, it prevents muscles to contract, smoothing the skin and giving it a more youthful appearance. Commonly treated areas include forehead lines, crow’s feet, and frown lines. Botox is popular for those seeking a more refreshed and youthful look without surgery.",
+                'dysport_image' => 'backend/images/con_botox.png',
+
+                'dermal_fillers_title' => "Enhance Your Natural Beauty with Dermal Fillers",
+                'dermal_fillers_description' => "Fillers are injectable treatments designed to restore volume, smooth wrinkles, and enhance facial contours. At Estevez Aesthetics Medical Spa in Las Vegas, NV, we offer a range of fillers, including Restylane Contour, Restylane Defyne, and Restylane Lyft. These fillers work by injecting hyaluronic acid...",
+                'dermal_fillers_image' => "backend/images/con_dermal.png",
+
+                'morpheus_title' => "Revive Your Skin with Morpheus8 Technology",
+                'morpheus_description' => "Morpheus8 is a cutting-edge, minimally invasive skin treatment that combines microneedling with radiofrequency energy to repair and tighten the skin. Available at Estevez Aesthetics Medical Spa in Las Vegas, NV, this innovative procedure penetrates deep into the skin and fat to remodel and contour the face and body...",
+                'morpheus_image' => "backend/images/con_morpo.png",
+
+                'opus_plasma_title' => "Opus Plasma",
+                'opus_plasma_description' => "Plasma Skin Tightening is a revolutionary treatment that leverages the power of Alma’s Opus Plasma® technology to rejuvenate and tighten your skin. At Estevez Aesthetics in Las Vegas, NV, we specialize in this cutting-edge procedure that targets sagging skin, fine lines, and wrinkles by converting electrical...",
+                'opus_plasma_image' => "backend/images/con_opus_plasma.png",
+
+                'tetra_co2_title' => "Transform Your Skin with Tetra CO2 Technology",
+                'tetra_co2_description' => "Tetra CO2 is an advanced, minimally invasive skin therapy that utilizes carbon dioxide laser technology to rejuvenate and tighten the skin. Offered at Radiant Glow Aesthetic Clinic in Miami, FL, this state-of-the-art procedure effectively targets the deeper layers of the skin, promoting collagen production and enhancing the overall contour of the face and body.",
+                'tetra_co2_image' => "backend/images/tetra_co2.png",
+
+
+                'co2_treatment_title'=> "CO2 Treatment & Technology at Estevez Aesthetics",
+                'co2_treatment_description'=> "At Estevez Aesthetics, we understand that today’s patients want transformative skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning CoolPeel® treatment and the innovative Moveo technology for smooth, in-motion application",
+                'co2_treatment_image'=> null,
+
+                'clear_lift_title' => null,
+                'clear_lift_description' => null,
+                'clear_lift_image' => null,
+
+                'microneedling_title' => null,
+                'microneedling_description' => null,
+                'microneedling_image' => null,
+
+                'chemical_peels_title' => null,
+                'chemical_peels_description' => null,
+                'chemical_peels_image' => null,
+
+                'custom_facials_title' => null,
+                'custom_facials_description' => null,
+                'custom_facials_image' => null,
+
+                'bodytite_title' => null,
+                'bodytite_description' => null,
+                'bodytite_image' => null,
+
+                'facetite_title' => null,
+                'facetite_description' => null,
+                'facetite_image' => null,
+
+                'accutite_title' => null,
+                'accutite_description' => null,
+                'accutite_image' => null,
+
+                'dyevl_title' => null,
+                'dyevl_description' => null,
+                'dyevl_image' => null,
+
+                'iv_drip_therapy_title' => null,
+                'iv_drip_therapy_description' => null,
+                'iv_drip_therapy_image' => null,
+
+                'hormone_therapy_title' => null,
+                'hormone_therapy_description' => null,
+                'hormone_therapy_image' => null,
+
+                'semaglutide_title' => null,
+                'semaglutide_description' => null,
+                'semaglutide_image' => null,
+
+                'laser_hair_removal_title' => null,
+                'laser_hair_removal_description' => null,
+                'laser_hair_removal_image' => null,
+
+                'laser_tattoo_removal_title' => null,
+                'laser_tattoo_removal_description' => null,
+                'laser_tattoo_removal_image' => null,
+
+                'nail_fungus_laser_treatment_title' => null,
+                'nail_fungus_laser_treatment_description' => null,
+                'nail_fungus_laser_treatment_image' => null,
+
+                'hormone_replacement_therapy_title' => null,
+                'hormone_replacement_therapy_description' => null,
+                'hormone_replacement_therapy_image' => null,
+
+                'skin_tag_removal_title' => null,
+                'skin_tag_removal_description' => null,
+                'skin_tag_removal_image' => null,
+
+                'alma_duo_title' => null,
+                'alma_duo_description' => null,
+                'alma_duo_image' => null,
+            ],
+            [
+                'sub_condition_treat_id' => 1,
+
+                'botox_title' => null,
+                'botox_description' => null,
+                'botox_image' => null,
+
+                'dysport_title' => null,
+                'dysport_description' => null,
+                'dysport_image' => null,
+
+                'dermal_fillers_title' => null,
+                'dermal_fillers_description' => null,
+                'dermal_fillers_image' => null,
+
+                'morpheus_title' => null,
+                'morpheus_description' => null,
+                'morpheus_image' => null,
+
+                'opus_plasma_title' => "Opus Plasma",
+                'opus_plasma_description' => "Plasma Skin Tightening is a revolutionary treatment that leverages the power of Alma’s Opus Plasma® technology to rejuvenate and tighten your skin. At Estevez Aesthetics in Las Vegas, NV, we specialize in this cutting-edge procedure that targets sagging skin, fine lines, and wrinkles by converting electrical.",
+                'opus_plasma_image' => "backend/images/con_opus_plasma.png",
+
+                'tetra_co2_title' => null,
+                'tetra_co2_description' => null,
+                'tetra_co2_image' => null,
+
+                'clear_lift_title' => null,
+                'clear_lift_description' => null,
+                'clear_lift_image' => null,
+
+                'microneedling_title' => "Microneedling improves skin texture for a flawless look.",
+                'microneedling_description' => "Microneedling is an innovative skincare treatment that addresses various skin concerns, including enlarged pores. This procedure involves using tiny needles to create micro-injuries in the skin, stimulating collagen production and promoting skin renewal. Factors like genetics, sun exposure, and aging can lead to enlarged pores, but microneedling can help minimize their appearance. Regular sessions can enhance skin texture and firmness, making it a popular choice for those seeking smoother, more radiant skin.",
+                'microneedling_image' => "backend/images/con_micro.png",
+
+                'chemical_peels_title' => "Revitalize Your Skin with Chemical Peels",
+                'chemical_peels_description' => "Botox is a cosmetic procedure that injects a purified protein into facial muscles for a smoother, youthful look. It temporarily blocks nerve signals, preventing muscle contractions, which diminishes fine lines and wrinkles around the forehead, eyes, and mouth. Many opt for Botox as a non-surgical way to enhance their appearance.",
+                'chemical_peels_image' => "backend/images/con_micro.png",
+
+                'custom_facials_title' => "Revitalize Your Skin with Tailored Facials",
+                'custom_facials_description' => "Custom facials are tailored skincare treatments aimed at rejuvenating your skin, addressing specific concerns, and enhancing your natural glow. At Radiant Skin Spa in Miami, FL, we provide a variety of custom facials, including hydrating, anti-aging, and deep-cleansing options. These facials utilize high-quality ingredients and techniques to nourish your skin and promote a healthy complexion.",
+                'custom_facials_image' => null,
+
+                'bodytite_title' => null,
+                'bodytite_description' => null,
+                'bodytite_image' => null,
+
+                'facetite_title' => null,
+                'facetite_description' => null,
+                'facetite_image' => null,
+
+                'accutite_title' => null,
+                'accutite_description' => null,
+                'accutite_image' => null,
+
+                'dyevl_title' => null,
+                'dyevl_description' => null,
+                'dyevl_image' => null,
+
+                'iv_drip_therapy_title' => null,
+                'iv_drip_therapy_description' => null,
+                'iv_drip_therapy_image' => null,
+
+                'hormone_therapy_title' => null,
+                'hormone_therapy_description' => null,
+                'hormone_therapy_image' => null,
+
+                'semaglutide_title' => null,
+                'semaglutide_description' => null,
+                'semaglutide_image' => null,
+
+                'laser_hair_removal_title' => null,
+                'laser_hair_removal_description' => null,
+                'laser_hair_removal_image' => null,
+
+                'laser_tattoo_removal_title' => null,
+                'laser_tattoo_removal_description' => null,
+                'laser_tattoo_removal_image' => null,
+
+                'nail_fungus_laser_treatment_title' => null,
+                'nail_fungus_laser_treatment_description' => null,
+                'nail_fungus_laser_treatment_image' => null,
+
+                'hormone_replacement_therapy_title' => null,
+                'hormone_replacement_therapy_description' => null,
+                'hormone_replacement_therapy_image' => null,
+
+                'skin_tag_removal_title' => null,
+                'skin_tag_removal_description' => null,
+                'skin_tag_removal_image' => null,
+
+                'alma_duo_title' => null,
+                'alma_duo_description' => null,
+                'alma_duo_image' => null,
+
+                'co2_treatment_title'=> "CO2 Treatment & Technology at Estevez Aesthetics",
+                'co2_treatment_description'=> "At Estevez Aesthetics, we understand that today’s patients want transformative   skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning CoolPeel® treatment and the innovative Moveo technology for smooth, in-motion application",
+                'co2_treatment_image'=> null,
             ],
         ]);
 
