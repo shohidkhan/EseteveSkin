@@ -15,6 +15,6 @@ class SubConditionTreat extends Model
 
     public function subConditionTreatDetails()
     {
-        return $this->hasOne(SubConditionTreatDetails::class);
+        return $this->hasOne(SubConditionTreatDetails::class,'sub_condition_treat_id');
     }
 }

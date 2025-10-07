@@ -332,6 +332,7 @@
                                     </div>
                                 @endif
                                 @if ($data->is_tetra_co2)
+                                    {{-- {{ $data->subConditionTreatDetails }} --}}
                                     <div class="col-lg-12 card shadow-sm py-5 mt-5">
                                         <h5 class="card-title">Tetra CO2</h5>
                                         <div class="card-body p-2">
@@ -1170,6 +1171,39 @@
                                         </div>
                                     </div>
                                 @endif
+
+                                <div class="col-lg-12 card shadow-sm py-5 mt-5">
+                                    <h5 class="card-title">Co2 Treatment</h5>
+                                    <div class="card-body p-2">
+                                        <div class="row">
+                                            <div class="col-lg-12 mt-4">
+                                                <label for="co2_treatment_title" class="form-label">Title</label>
+                                                <input name="co2_treatment_title" id="title"
+                                                    class="form-control @error('co2_treatment_title') is-invalid @enderror"
+                                                    placeholder="Enter {{ $data->name }} definition"
+                                                    value="{{ old('co2_treatment_title', $data->subConditionTreatDetails->co2_treatment_title ?? '') }}">
+                                                @error('co2_treatment_title')
+                                                    <span class="invalid-feedback" role="alert">
+                                                        <strong>{{ $message }}</strong>
+                                                    </span>
+                                                @enderror
+                                            </div>
+
+                                            <div class="col-lg-12 mt-4">
+                                                <label for="co2_treatment_description"
+                                                    class="form-label">Description</label>
+                                                <textarea name="co2_treatment_description" id="dysport_description"
+                                                    class="form-control @error('co2_treatment_description') is-invalid @enderror"
+                                                    placeholder="Enter {{ $data->name }} description" rows="8"> {{ old('co2_treatment_description', $data->subConditionTreatDetails->co2_treatment_description ?? '') }}</textarea>
+                                                @error('co2_treatment_description')
+                                                    <span class="invalid-feedback" role="alert">
+                                                        <strong>{{ $message }}</strong>
+                                                    </span>
+                                                @enderror
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
 
                             </div>
 

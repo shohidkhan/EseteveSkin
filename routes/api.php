@@ -94,7 +94,7 @@ Route::group(['middleware' => ['jwt.verify']], function () {
 Route::get('/cms/home', [HomeController::class, 'index']);
 
 Route::get('/condition-treats', [ConditionTreatController::class, 'index']);
-Route::get('/sub-condition-treats/{id}', [ConditionTreatController::class, 'getSubConditionTreats']);
+Route::get('/sub-condition-treats/{slug}', [ConditionTreatController::class, 'getSubConditionTreats']);
 Route::get('/services', [ServiceContentController::class, 'index']);
 Route::get('/sub-service-details/{slug}', [ServiceContentController::class, 'getSubServiceDetails']);
 Route::get('/blogs', [BlogController::class, 'index']);

@@ -23,13 +23,14 @@ class ConditionTreatController extends Controller
         return $this->success($conditionTreats, 'Data Fetched Successfully', 200);
     }
 
-    public function getSubConditionTreats($id)
+    public function getSubConditionTreats($slug)
     {
-        $subConditionTreats = SubConditionTreat::select('id', 'banner_text', 'banner_image', 'description', 'name', 'title')->with('subConditionTreatDetails')->find($id);
+        // dd($slug);
+        $subConditionTreats = SubConditionTreat::select('id', 'banner_text', 'banner_image', 'description', 'name', 'title')->with('subConditionTreatDetails')->where('slug', $slug)->first();
 
-        // if(!$subConditionTreats){
-        //     return $this->error([],'No Data Found', 404);
-        // }
+        if(!$subConditionTreats){
+            return $this->error([],'No Data Found', 404);
+        }
         $faqs = Faq::all();
         $data = [
             'faqs' => $faqs,
