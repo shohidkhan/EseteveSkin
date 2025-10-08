@@ -353,9 +353,25 @@
                                         </div>
                                         <div class="col-lg-3 mt-5">
                                             <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" ${resp.is_testimonial == 1 ? 'checked' : ''} name="is_testimonial" value="1" id="is_versa">
-                                                <label class="form-check-label" for="is_versa">
+                                                <input class="form-check-input" type="checkbox" ${resp.is_testimonial == 1 ? 'checked' : ''} name="is_testimonial" value="1" id="is_testimonial">
+                                                <label class="form-check-label" for="is_testimonial">
                                                     Enabled Testimonial
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 mt-5">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" ${resp.is_others == 1 ? 'checked' : ''} name="is_others" value="1" id="is_others">
+                                                <label class="form-check-label" for="is_others">
+                                                    Enabled Others
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 mt-5">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" ${resp.is_others2 == 1 ? 'checked' : ''} name="is_others2" value="1" id="is_others2">
+                                                <label class="form-check-label" for="is_others2">
+                                                    Enabled Others Two
                                                 </label>
                                             </div>
                                         </div>

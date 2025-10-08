@@ -366,6 +366,15 @@ class SubServiceDetailsController extends Controller
                     'versa_title' => $request->versa_title ?? null,
                     'versa_sub_title' => $request->versa_sub_title ?? null,
                     'versa_description' => $request->versa_description ?? null,
+
+
+                     'others_title'=> $request->others_title ?? null,
+                     'others_sub_title'=> $request->others_sub_title ?? null,
+                     'others_description'=> $request->others_description ?? null,
+
+                     'others2_title'=> $request->others_title ?? null,
+                     'others2_sub_title'=> $request->others_sub_title ?? null,
+                     'others2_description'=> $request->others_description ?? null,
             ]);
 
             // FAQ Section

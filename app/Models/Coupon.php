@@ -14,14 +14,9 @@ class Coupon extends Model
     public function scopeStatus()
     {
         $today = Carbon::now();
-
-        if (Carbon::parse($this->expires_at)->format('d-m-Y H:i A') < Carbon::parse($today)->format('d-m-Y H:i A')) {
-            return "<span class='badge badge-danger'>Expired</span>";
-        } elseif (Carbon::parse($this->starts_at)->format('d-m-Y H:i A') >= Carbon::parse($today)->format('d-m-Y H:i A')) {
-            return "<span class='badge badge-info'>Upcoming</span>";
-        } else {
-            return "<span class='badge badge-success'>Active</span>";
-        }
+        return Carbon::parse($this->expires_at)->isPast()
+        ? "<span class='badge badge-danger'>Expired</span>"
+        : "<span class='badge badge-success'>Active</span>";
     }
 
     public function scopeType()

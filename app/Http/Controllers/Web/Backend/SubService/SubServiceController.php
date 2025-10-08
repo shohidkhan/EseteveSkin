@@ -89,59 +89,65 @@ class SubServiceController extends Controller
             'is_option' => 'nullable|boolean',
             'is_process' => 'nullable|boolean',
             'is_faq' => 'nullable|boolean',
+            'is_others' => 'nullable|boolean',
+            'is_others2' => 'nullable|boolean',
         ]);
 
         try{
             $subService = SubService::find($id);
 
-        $imageName = null;
+            $imageName = null;
 
-        if ($request->hasFile('banner_image')) {
-            if ($subService->banner_image) {
-                $previousImagePath = public_path($subService->banner_image);
-                if (file_exists($previousImagePath)) {
-                    unlink($previousImagePath);
+            if ($request->hasFile('banner_image')) {
+                if ($subService->banner_image) {
+                    $previousImagePath = public_path($subService->banner_image);
+                    if (file_exists($previousImagePath)) {
+                        unlink($previousImagePath);
+                    }
+                    $imageName = uploadImage($request->file('banner_image'), 'subservice');
+                } else {
+                    $imageName = uploadImage($request->file('banner_image'), 'subservice');
                 }
-                $imageName = uploadImage($request->file('banner_image'), 'subservice');
             } else {
-                $imageName = uploadImage($request->file('banner_image'), 'subservice');
+                if ($subService->banner_image) {
+                    $imageName = $subService->banner_image;
+                } else {
+                    $imageName = null;
+                }
             }
-        } else {
-            if ($subService->banner_image) {
-                $imageName = $subService->banner_image;
-            } else {
-                $imageName = null;
-            }
-        }
 
-        // dd($imageName);
-        $subService->update([
-            'title' => $request->title,
-            'banner_text' => $request->banner_text,
-            'banner_image' => $imageName,
-            'description' => $request->description,
-            'sub_title' => $request->sub_title,
-            'is_definition' => $request->is_definition ?? 0,
-            'is_benefits' => $request->is_benefits ?? 0,
-            'is_candidate' => $request->is_candidate ?? 0,
-            'is_procedure' => $request->is_procedure ?? 0,
-            'is_result' => $request->is_result ?? 0,
-            'is_difference' => $request->is_difference ?? 0,
-            'is_consultation' => $request->is_consultation ?? 0,
-            'is_how_works' => $request->is_how_works ?? 0,
-            'is_recovery' => $request->is_recovery ?? 0,
-            'is_choose' => $request->is_choose ?? 0,
-            'is_treatment' => $request->is_treatment ?? 0,
-            'is_technology' => $request->is_technology ?? 0,
-            'is_option' => $request->is_option ?? 0,
-            'is_after_before' => $request->is_after_before ?? 0,
-            'is_faq' => $request->is_faq ?? 0,
-            'is_process' => $request->is_process ?? 0,
-            'is_versa' => $request->is_versa ?? 0,
-            'is_testimonial' => $request->is_testimonial ?? 0,
-        ]);
+            // dd($request->boolean('is_others'));
 
-        return redirect()->back()->with('t-success', 'Sub Service updated successfully.');
+            // dd($imageName);
+            $subService->update([
+                'title' => $request->title,
+                'banner_text' => $request->banner_text,
+                'banner_image' => $imageName,
+                'description' => $request->description,
+                'sub_title' => $request->sub_title,
+                'is_definition' => $request->is_definition ?? 0,
+                'is_benefits' => $request->is_benefits ?? 0,
+                'is_candidate' => $request->is_candidate ?? 0,
+                'is_procedure' => $request->is_procedure ?? 0,
+                'is_result' => $request->is_result ?? 0,
+                'is_difference' => $request->is_difference ?? 0,
+                'is_consultation' => $request->is_consultation ?? 0,
+                'is_how_works' => $request->is_how_works ?? 0,
+                'is_recovery' => $request->is_recovery ?? 0,
+                'is_choose' => $request->is_choose ?? 0,
+                'is_treatment' => $request->is_treatment ?? 0,
+                'is_technology' => $request->is_technology ?? 0,
+                'is_option' => $request->is_option ?? 0,
+                'is_after_before' => $request->is_after_before ?? 0,
+                'is_faq' => $request->is_faq ?? 0,
+                'is_process' => $request->is_process ?? 0,
+                'is_versa' => $request->is_versa ?? 0,
+                'is_testimonial' => $request->is_testimonial ?? 0,
+                'is_others' => $request->boolean('is_others') ?? 0,
+                'is_others2' => $request->boolean('is_others2') ?? 0,
+            ]);
+
+            return redirect()->back()->with('t-success', 'Sub Service updated successfully.');
         }catch(\Exception $e){
             return back()->with('t-error', $e->getMessage());
         }

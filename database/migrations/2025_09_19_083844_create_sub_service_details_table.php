@@ -100,6 +100,18 @@ return new class extends Migration
             $table->string('how_works_sub_title')->nullable();
             $table->text('how_works_description')->nullable();
             $table->string('how_works_image')->nullable();
+
+            $table->string('others_title')->nullable();
+            $table->string('others_sub_title')->nullable();
+            $table->text('others_description')->nullable();
+            $table->string('others_image')->nullable();
+
+            $table->string('others2_title')->nullable();
+            $table->string('others2_sub_title')->nullable();
+            $table->text('others2_description')->nullable();
+            $table->string('others2_image')->nullable();
+
+
             $table->timestamps();
         });
     }

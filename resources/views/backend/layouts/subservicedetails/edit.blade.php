@@ -1545,7 +1545,102 @@
                                         @endif
                                     </div>
                                 @endif
+                                @if ($data->is_others)
+                                    <div class="col-lg-12 card shadow-sm py-5 mt-5">
+                                        <h5 class="card-title"> <span>Other One</span>
+                                        </h5>
+                                        <div class="card-body p-2" id="testimonialSection">
+                                            <div class="row">
+                                                <div class="col-lg-6 mt-4">
+                                                    <label for="others_title" class="form-label">Title</label>
+                                                    <input name="others_title" id="others_title"
+                                                        class="form-control @error('others_title') is-invalid @enderror"
+                                                        placeholder="Enter {{ $data->name }}  title"
+                                                        value="{{ old('others_title', $data->SubServiceDetails->others_title ?? '') }}">
+                                                    @error('others_title')
+                                                        <span class="invalid-feedback" role="alert">
+                                                            <strong>{{ $message }}</strong>
+                                                        </span>
+                                                    @enderror
+                                                </div>
+                                                <div class="col-lg-6 mt-4">
+                                                    <label for="others_sub_title" class="form-label">Sub
+                                                        Title</label>
+                                                    <input name="others_sub_title" id="others_sub_title"
+                                                        class="form-control @error('others_sub_title') is-invalid @enderror"
+                                                        placeholder="Enter  sub title"
+                                                        value="{{ old('others_sub_title', $data->SubServiceDetails->others_sub_title ?? '') }}">
+                                                    @error('others_sub_title')
+                                                        <span class="invalid-feedback" role="alert">
+                                                            <strong>{{ $message }}</strong>
+                                                        </span>
+                                                    @enderror
+                                                </div>
 
+                                                <div class="col-lg-12 mt-4">
+                                                    <label for="others_description"
+                                                        class="form-label">Description</label>
+                                                    <textarea name="others_description" id="others_description"
+                                                        class="form-control @error('others_description') is-invalid @enderror"
+                                                        placeholder="Enter {{ $data->name }} description" rows="8"> {{ old('others_description', $data->SubServiceDetails->others_description ?? '') }}</textarea>
+                                                    @error('others_description')
+                                                        <span class="invalid-feedback" role="alert">
+                                                            <strong>{{ $message }}</strong>
+                                                        </span>
+                                                    @enderror
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endif
+                                @if ($data->is_others2)
+                                    <div class="col-lg-12 card shadow-sm py-5 mt-5">
+                                        <h5 class="card-title"> <span>Other One</span>
+                                        </h5>
+                                        <div class="card-body p-2" id="testimonialSection">
+                                            <div class="row">
+                                                <div class="col-lg-6 mt-4">
+                                                    <label for="others2_title" class="form-label">Title</label>
+                                                    <input name="others2_title" id="others2_title"
+                                                        class="form-control @error('others2_title') is-invalid @enderror"
+                                                        placeholder="Enter {{ $data->name }}  title"
+                                                        value="{{ old('others2_title', $data->SubServiceDetails->others2_title ?? '') }}">
+                                                    @error('others2_title')
+                                                        <span class="invalid-feedback" role="alert">
+                                                            <strong>{{ $message }}</strong>
+                                                        </span>
+                                                    @enderror
+                                                </div>
+                                                <div class="col-lg-6 mt-4">
+                                                    <label for="others2_sub_title" class="form-label">Sub
+                                                        Title</label>
+                                                    <input name="others2_sub_title" id="others2_sub_title"
+                                                        class="form-control @error('others2_sub_title') is-invalid @enderror"
+                                                        placeholder="Enter  sub title"
+                                                        value="{{ old('others2_sub_title', $data->SubServiceDetails->others2_sub_title ?? '') }}">
+                                                    @error('others2_sub_title')
+                                                        <span class="invalid-feedback" role="alert">
+                                                            <strong>{{ $message }}</strong>
+                                                        </span>
+                                                    @enderror
+                                                </div>
+
+                                                <div class="col-lg-12 mt-4">
+                                                    <label for="others2_description"
+                                                        class="form-label">Description</label>
+                                                    <textarea name="others2_description" id="others2_description"
+                                                        class="form-control @error('others2_description') is-invalid @enderror"
+                                                        placeholder="Enter {{ $data->name }} description" rows="8"> {{ old('others2_description', $data->SubServiceDetails->others2_description ?? '') }}</textarea>
+                                                    @error('others2_description')
+                                                        <span class="invalid-feedback" role="alert">
+                                                            <strong>{{ $message }}</strong>
+                                                        </span>
+                                                    @enderror
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endif
                             </div>
 
                             <div class="mt-4">

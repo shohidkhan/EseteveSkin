@@ -5297,7 +5297,6 @@ class ConditionTreatSeeder extends Seeder
                 'co2_treatment_description'=> "At Estevez Aesthetics, we understand that today’s patients want transformative   skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning CoolPeel® treatment and the innovative Moveo technology for smooth, in-motion application",
                 'co2_treatment_image'=> null,
 
-
                 'prp_hair_restoration_title' => "PRP Hair Restoration",
                 'prp_hair_restoration_description' => "PRP Hair Restoration is a non-surgical procedure that leverages your body's own regenerative capabilities to combat hair loss and thinning. By using a concentrated solution of your own platelet-rich plasma, this innovative treatment stimulates hair follicles, promotes natural ",
                 'prp_hair_restoration_image' => "backend/images/prp.png",
@@ -5400,7 +5399,6 @@ class ConditionTreatSeeder extends Seeder
                 'co2_treatment_title'=> "CO2 Treatment & Technology at Estevez Aesthetics",
                 'co2_treatment_description'=> "At Estevez Aesthetics, we understand that today’s patients want transformative   skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning CoolPeel® treatment and the innovative Moveo technology for smooth, in-motion application",
                 'co2_treatment_image'=> null,
-
 
                 'prp_hair_restoration_title' => "PRP Hair Restoration",
                 'prp_hair_restoration_description' => "PRP Hair Restoration is a non-surgical procedure that leverages your body's own regenerative capabilities to combat hair loss and thinning. By using a concentrated solution of your own platelet-rich plasma, this innovative treatment stimulates hair follicles, promotes natural ",

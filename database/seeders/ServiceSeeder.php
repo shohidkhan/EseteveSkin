@@ -79,6 +79,8 @@ class ServiceSeeder extends Seeder
                 'is_versa' => false,
                 'is_process' => false,
                 'is_how_works' => false,
+                'is_others'=> false,
+                'is_others2' => false,
                 'created_at' => now(),
             ],
             [
@@ -110,6 +112,8 @@ class ServiceSeeder extends Seeder
                 'is_process' => false,
                 'is_how_works' => false,
                 'banner_image' => 'backend/images/dysport.jpg',
+                'is_others'=> false,
+                'is_others2' => false,
                 'created_at' => now(),
             ],
             [
@@ -139,6 +143,8 @@ class ServiceSeeder extends Seeder
                 'is_process' => false,
                 'is_how_works' => false,
                 'banner_image' => 'backend/images/dermal.jpg',
+                'is_others'=> true,
+                'is_others2' => false,
                 'created_at' => now(),
             ],
             [
@@ -168,6 +174,8 @@ class ServiceSeeder extends Seeder
                 'is_process' => false,
                 'is_how_works' => false,
                 'banner_image' => 'backend/images/lip.jpg',
+                'is_others'=> true,
+                'is_others2' => true,
                 'created_at' => now(),
             ],
             [
@@ -197,6 +205,8 @@ class ServiceSeeder extends Seeder
                 'is_process' => false,
                 'is_how_works' => false,
                 'banner_image' => 'backend/images/sculptra.jpg',
+                'is_others'=> false,
+                'is_others2' => false,
                 'created_at' => now(),
             ],
             [
@@ -226,6 +236,8 @@ class ServiceSeeder extends Seeder
                 'is_process' => false,
                 'is_how_works' => false,
                 'banner_image' => 'backend/images/sculptra.jpg',
+                'is_others'=> false,
+                'is_others2' => false,
                 'created_at' => now(),
             ],
             [
@@ -257,6 +269,8 @@ class ServiceSeeder extends Seeder
                 'is_process' => false,
                 'is_how_works' => false,
                 'banner_image' => 'backend/images/laser.jpg',
+                'is_others'=> false,
+                'is_others2' => false,
                 'created_at' => now(),
             ],
             [
@@ -288,6 +302,8 @@ class ServiceSeeder extends Seeder
                 'is_process' => false,
                 'is_how_works' => false,
                 'banner_image' => 'backend/images/lift.jpg',
+                'is_others'=> false,
+                'is_others2' => false,
                 'created_at' => now(),
             ],
             [
@@ -319,6 +335,8 @@ class ServiceSeeder extends Seeder
                 'is_process' => false,
                 'is_how_works' => false,
                 'banner_image' => 'backend/images/dye.jpg',
+                'is_others'=> false,
+                'is_others2' => false,
                 'created_at' => now(),
             ],
             [
@@ -350,6 +368,8 @@ class ServiceSeeder extends Seeder
                 'is_versa' => false,
                 'is_process' => false,
                 'banner_image' => 'backend/images/nail.jpg',
+                'is_others'=> false,
+                'is_others2' => false,
                 'created_at' => now(),
             ],
             [
@@ -379,6 +399,8 @@ class ServiceSeeder extends Seeder
                 'is_versa' => false,
                 'is_process' => true,
                 'banner_image' => 'backend/images/tatto.jpg',
+                'is_others'=> false,
+                'is_others2' => false,
                 'created_at' => now(),
             ],
             [
@@ -408,6 +430,8 @@ class ServiceSeeder extends Seeder
                 'is_versa' => false,
                 'is_process' => true,
                 'banner_image' => 'backend/images/facial.jpg',
+                'is_others'=> false,
+                'is_others2' => false,
                 'created_at' => now(),
             ],
             [
@@ -437,6 +461,8 @@ class ServiceSeeder extends Seeder
                 'is_versa' => false,
                 'is_process' => true,
                 'banner_image' => 'backend/images/facial.jpg',
+                'is_others'=> false,
+                'is_others2' => false,
                 'created_at' => now(),
             ],
             [
@@ -466,6 +492,8 @@ class ServiceSeeder extends Seeder
                 'is_versa' => false,
                 'is_process' => true,
                 'banner_image' => 'backend/images/facial.jpg',
+                'is_others'=> false,
+                'is_others2' => false,
                 'created_at' => now(),
             ],
             [
@@ -495,6 +523,8 @@ class ServiceSeeder extends Seeder
                 'is_versa' => false,
                 'is_process' => true,
                 'banner_image' => 'backend/images/facial.jpg',
+                'is_others'=> false,
+                'is_others2' => false,
                 'created_at' => now(),
             ],
             [
@@ -524,6 +554,8 @@ class ServiceSeeder extends Seeder
                 'is_versa' => false,
                 'is_process' => true,
                 'banner_image' => 'backend/images/facial.jpg',
+                'is_others'=> false,
+                'is_others2' => false,
                 'created_at' => now(),
             ],
             [
@@ -553,6 +585,8 @@ class ServiceSeeder extends Seeder
                 'is_versa' => false,
                 'is_process' => true,
                 'banner_image' => 'backend/images/facial.jpg',
+                'is_others'=> false,
+                'is_others2' => false,
                 'created_at' => now(),
             ],
 
@@ -583,6 +617,8 @@ class ServiceSeeder extends Seeder
                 'is_versa' => false,
                 'is_process' => true,
                 'banner_image' => 'backend/images/facial.jpg',
+                'is_others'=> false,
+                'is_others2' => false,
                 'created_at' => now(),
             ],
             [
@@ -612,6 +648,8 @@ class ServiceSeeder extends Seeder
                 'is_versa' => false,
                 'is_process' => true,
                 'banner_image' => 'backend/images/facial.jpg',
+                'is_others'=> false,
+                'is_others2' => false,
                 'created_at' => now(),
             ],
             [
@@ -641,6 +679,8 @@ class ServiceSeeder extends Seeder
                 'is_versa' => false,
                 'is_process' => true,
                 'banner_image' => 'backend/images/facial.jpg',
+                'is_others'=> false,
+                'is_others2' => false,
                 'created_at' => now(),
             ],
             [
@@ -670,6 +710,8 @@ class ServiceSeeder extends Seeder
                 'is_versa' => false,
                 'is_process' => true,
                 'banner_image' => 'backend/images/facial.jpg',
+                'is_others'=> false,
+                'is_others2' => false,
                 'created_at' => now(),
             ],
             [
@@ -699,6 +741,8 @@ class ServiceSeeder extends Seeder
                 'is_versa' => false,
                 'is_process' => true,
                 'banner_image' => 'backend/images/facial.jpg',
+                'is_others'=> false,
+                'is_others2' => false,
                 'created_at' => now(),
             ],
             [
@@ -727,6 +771,8 @@ class ServiceSeeder extends Seeder
                 'is_technology' => false,
                 'is_versa' => false,
                 'is_process' => true,
+                'is_others'=> false,
+                'is_others2' => false,
                 'banner_image' => 'backend/images/facial.jpg',
                 'created_at' => now(),
             ],
@@ -756,6 +802,8 @@ class ServiceSeeder extends Seeder
                 'is_technology' => false,
                 'is_versa' => false,
                 'is_process' => true,
+                'is_others'=> false,
+                'is_others2' => false,
                 'banner_image' => 'backend/images/facial.jpg',
                 'created_at' => now(),
             ],
@@ -785,6 +833,8 @@ class ServiceSeeder extends Seeder
                 'is_technology' => false,
                 'is_versa' => false,
                 'is_process' => true,
+                'is_others'=> false,
+                'is_others2' => false,
                 'banner_image' => 'backend/images/facial.jpg',
                 'created_at' => now(),
             ],
@@ -813,7 +863,6 @@ class ServiceSeeder extends Seeder
                 "candidate_sub_title"=> null,
                 "candidate_description"=> "Botox is an excellent option for individuals looking to reduce the appearance of fine lines and wrinkles caused by repetitive facial expressions, such as frowning, squinting, or smiling. Ideal candidates are generally healthy adults who wish to achieve a smoother, more refreshed look without surgery or extensive downtime. It is particularly effective for treating crow’s feet, forehead lines, and frown lines between the brows. Botox may also be suitable for those seeking to prevent the early signs of aging before wrinkles become deeply set. However, individuals who are pregnant, breastfeeding, or have certain neurological conditions should avoid Botox.",
                 "candidate_image" => null,
-
 
                 //procedure
                 "procedure_title" => "What to Expect Before Your Botox Treatment",
@@ -893,12 +942,25 @@ class ServiceSeeder extends Seeder
                 "how_works_image" => null,
                 "how_works_description" => null,
 
+
+                //others
+                "others_title" => null,
+                "others_sub_title" => null,
+                "others_image" => null,
+                "others_description" => null,
+
+                // others2
+                "others2_title" => null,
+                "others2_sub_title" => null,
+                "others2_image" => null,
+                "others2_description" => null,
+
                 //testimonial
                 "testimonial_title" => null,
                 "testimonial_sub_title" => null,
         ],
             // dysport
-            [
+        [
                 'sub_service_id' => 2,
                 // definition
                 'definition_title'=>"The Science Behind Smoother Skin",
@@ -1002,6 +1064,18 @@ class ServiceSeeder extends Seeder
                 //testimonial
                 "testimonial_title" => null,
                 "testimonial_sub_title" => null,
+
+                //others
+                "others_title" => null,
+                "others_sub_title" => null,
+                "others_image" => null,
+                "others_description" => null,
+
+                // others2
+                "others2_title" => null,
+                "others2_sub_title" => null,
+                "others2_image" => null,
+                "others2_description" => null,
             ],
             [
                 'sub_service_id' => 3,
@@ -1107,6 +1181,18 @@ class ServiceSeeder extends Seeder
                 //testimonial
                 "testimonial_title" => null,
                 "testimonial_sub_title" => null,
+
+                //others
+                "others_title" => "What is Juvéderm?",
+                "others_sub_title" => null,
+                "others_image" => null,
+                "others_description" => "Juvéderm is a family of dermal fillers made with hyaluronic acid, a substance naturally found in your skin. It’s used to smooth lines, restore volume, and enhance features like lips and cheeks. Known for its smooth consistency and lasting results, Juvéderm is a trusted option for patients who want a refreshed appearance with natural, youthful contours.",
+
+                // others2
+                "others2_title" => null,
+                "others2_sub_title" => null,
+                "others2_image" => null,
+                "others2_description" => null,
             ],
             [
                 'sub_service_id' => 4,
@@ -1211,6 +1297,19 @@ class ServiceSeeder extends Seeder
                 //testimonial
                 "testimonial_title" => null,
                 "testimonial_sub_title" => null,
+
+                //others
+                "others_title" => "The Secret to Plumper Lips",
+                "others_sub_title" => null,
+                "others_image" => null,
+                "others_description" => "nulLip fillers are a non-surgical solution to enhance the fullness, shape, and definition of your lips. Using high-quality, clinically proven products, our skilled practitioners carefully administer each treatment to achieve a natural, youthful appearance. Every session is tailored to your unique facial features, ensuring results that are balanced and harmonious. 
+                At Estevez Aesthetics, we know that lip enhancement is personal. Whether you desire a subtle lift or a more noticeable pout, our specialists use precise techniques to ensure your lips feel soft, natural, and beautifully proportioned. Our goal is to enhance your natural beauty while allowing your lips to reflect your individual style and personality.",
+
+                // others2
+                "others2_title" => "Perfect Your Pout",
+                "others2_sub_title" => null,
+                "others2_image" => null,
+                "others2_description" => "Bring out the beauty of your lips with treatments designed to enhance volume, shape, and symmetry. Using advanced, smooth-flowing fillers, we create a soft, natural look that complements your facial features. Whether you want a subtle boost or a more defined pout, our personalized approach ensures your lips look youthful, balanced, and effortlessly kissable.",
             ],
             [
                 'sub_service_id' => 5,
@@ -1317,6 +1416,18 @@ class ServiceSeeder extends Seeder
                 //testimonial
                 "testimonial_title" => null,
                 "testimonial_sub_title" => null,
+
+                //others
+                "others_title" => null,
+                "others_sub_title" => null,
+                "others_image" => null,
+                "others_description" => null,
+
+                // others2
+                "others2_title" => null,
+                "others2_sub_title" => null,
+                "others2_image" => null,
+                "others2_description" => null,
             ],
             [
                 'sub_service_id' => 6,
@@ -1381,7 +1492,7 @@ class ServiceSeeder extends Seeder
                 // choose
                 "choose_title" => "Why Choose Esteves Aesthetics for Sculptra?",
                 "choose_sub_title" => " Why Choose us",
-                "choose_image" => null,
+                "choose_image" => "backend/images/why_choose.jpg",
                 "choose_description" => "At Esteves Aesthetics, we take pride in delivering personalized, natural-looking results. Our experienced injectors understand the artistry behind facial balance and work with you to create a treatment plan that enhances your beauty without compromising your unique features.",
 
                 //treatment
@@ -1423,6 +1534,19 @@ class ServiceSeeder extends Seeder
                 //testimonial
                 "testimonial_title" => "What People Are Saying",
                 "testimonial_sub_title" => "testimonial",
+
+
+                //others
+                "others_title" => null,
+                "others_sub_title" => null,
+                "others_image" => null,
+                "others_description" => null,
+
+                // others2
+                "others2_title" => null,
+                "others2_sub_title" => null,
+                "others2_image" => null,
+                "others2_description" => null,
             ],
             [
                 'sub_service_id' => 7,
@@ -1526,6 +1650,19 @@ class ServiceSeeder extends Seeder
                 //testimonial
                 "testimonial_title" => null,
                 "testimonial_sub_title" => null,
+
+
+                //others
+                "others_title" => null,
+                "others_sub_title" => null,
+                "others_image" => null,
+                "others_description" => null,
+
+                // others2
+                "others2_title" => null,
+                "others2_sub_title" => null,
+                "others2_image" => null,
+                "others2_description" => null,
             ],
             [
                 'sub_service_id' => 8,
@@ -1631,6 +1768,18 @@ class ServiceSeeder extends Seeder
                 //testimonial
                 "testimonial_title" => null,
                 "testimonial_sub_title" => null,
+
+                //others
+                "others_title" => null,
+                "others_sub_title" => null,
+                "others_image" => null,
+                "others_description" => null,
+
+                // others2
+                "others2_title" => null,
+                "others2_sub_title" => null,
+                "others2_image" => null,
+                "others2_description" => null,
             ],
             [
                 'sub_service_id' => 9,
@@ -1734,6 +1883,19 @@ class ServiceSeeder extends Seeder
                 //testimonial
                 "testimonial_title" => null,
                 "testimonial_sub_title" => null,
+
+
+                //others
+                "others_title" => null,
+                "others_sub_title" => null,
+                "others_image" => null,
+                "others_description" => null,
+
+                // others2
+                "others2_title" => null,
+                "others2_sub_title" => null,
+                "others2_image" => null,
+                "others2_description" => null,
             ],
             [
                 'sub_service_id' => 10,
@@ -1837,6 +1999,18 @@ class ServiceSeeder extends Seeder
                 //testimonial
                 "testimonial_title" => null,
                 "testimonial_sub_title" => null,
+
+                //others
+                "others_title" => null,
+                "others_sub_title" => null,
+                "others_image" => null,
+                "others_description" => null,
+
+                // others2
+                "others2_title" => null,
+                "others2_sub_title" => null,
+                "others2_image" => null,
+                "others2_description" => null,
             ],
             [
                 'sub_service_id' => 11,
@@ -1940,6 +2114,18 @@ class ServiceSeeder extends Seeder
                 //testimonial
                 "testimonial_title" => null,
                 "testimonial_sub_title" => null,
+
+                //others
+                "others_title" => null,
+                "others_sub_title" => null,
+                "others_image" => null,
+                "others_description" => null,
+
+                // others2
+                "others2_title" => null,
+                "others2_sub_title" => null,
+                "others2_image" => null,
+                "others2_description" => null,
             ],
             [
                 'sub_service_id' => 12,
@@ -2043,6 +2229,18 @@ class ServiceSeeder extends Seeder
                 //testimonial
                 "testimonial_title" => null,
                 "testimonial_sub_title" => null,
+
+                //others
+                "others_title" => null,
+                "others_sub_title" => null,
+                "others_image" => null,
+                "others_description" => null,
+
+                // others2
+                "others2_title" => null,
+                "others2_sub_title" => null,
+                "others2_image" => null,
+                "others2_description" => null,
             ],
             [
                 'sub_service_id' => 13,
@@ -2146,6 +2344,18 @@ class ServiceSeeder extends Seeder
                 //testimonial
                 "testimonial_title" => null,
                 "testimonial_sub_title" => null,
+
+                //others
+                "others_title" => null,
+                "others_sub_title" => null,
+                "others_image" => null,
+                "others_description" => null,
+
+                // others2
+                "others2_title" => null,
+                "others2_sub_title" => null,
+                "others2_image" => null,
+                "others2_description" => null,
             ],
         ]);
 
