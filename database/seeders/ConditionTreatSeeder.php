@@ -1452,6 +1452,10 @@ class ConditionTreatSeeder extends Seeder
                 'alma_duo_title' => null,
                 'alma_duo_description' => null,
                 'alma_duo_image' => null,
+
+                'prp_hair_restoration_title' => null,
+                'prp_hair_restoration_description' => null,
+                'prp_hair_restoration_image' => null,
             ],
             [
                 'sub_condition_treat_id' => 3,
@@ -1551,6 +1555,10 @@ class ConditionTreatSeeder extends Seeder
                 'co2_treatment_title'=> "CO2 Treatment & Technology at Estevez Aesthetics",
                 'co2_treatment_description'=> "At Estevez Aesthetics, we understand that today’s patients want transformative   skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning CoolPeel® treatment and the innovative Moveo technology for smooth, in-motion application",
                 'co2_treatment_image'=> null,
+
+                'prp_hair_restoration_title' => null,
+                'prp_hair_restoration_description' => null,
+                'prp_hair_restoration_image' => null,
             ],
             [
                 'sub_condition_treat_id' => 4,
@@ -1650,6 +1658,10 @@ class ConditionTreatSeeder extends Seeder
                 'co2_treatment_title'=> "CO2 Treatment & Technology at Estevez Aesthetics",
                 'co2_treatment_description'=> "At Estevez Aesthetics, we understand that today’s patients want transformative   skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning CoolPeel® treatment and the innovative Moveo technology for smooth, in-motion application",
                 'co2_treatment_image'=> null,
+
+                'prp_hair_restoration_title' => null,
+                'prp_hair_restoration_description' => null,
+                'prp_hair_restoration_image' => null,
             ],
             [
                 'sub_condition_treat_id' => 5,
@@ -1749,6 +1761,11 @@ class ConditionTreatSeeder extends Seeder
                 'co2_treatment_title'=> "CO2 Treatment & Technology at Estevez Aesthetics",
                 'co2_treatment_description'=> "At Estevez Aesthetics, we understand that today’s patients want transformative   skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning CoolPeel® treatment and the innovative Moveo technology for smooth, in-motion application",
                 'co2_treatment_image'=> null,
+
+
+                'prp_hair_restoration_title' => null,
+                'prp_hair_restoration_description' => null,
+                'prp_hair_restoration_image' => null,
             ],
             [
                 'sub_condition_treat_id' => 6,
@@ -1848,6 +1865,10 @@ class ConditionTreatSeeder extends Seeder
                 'co2_treatment_title'=> "CO2 Treatment & Technology at Estevez Aesthetics",
                 'co2_treatment_description'=> "At Estevez Aesthetics, we understand that today’s patients want transformative   skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning CoolPeel® treatment and the innovative Moveo technology for smooth, in-motion application",
                 'co2_treatment_image'=> null,
+
+                'prp_hair_restoration_title' => null,
+                'prp_hair_restoration_description' => null,
+                'prp_hair_restoration_image' => null,
             ],
             [
                 'sub_condition_treat_id' => 2,
@@ -1947,6 +1968,10 @@ class ConditionTreatSeeder extends Seeder
                 'co2_treatment_title'=> "CO2 Treatment & Technology at Estevez Aesthetics",
                 'co2_treatment_description'=> "At Estevez Aesthetics, we understand that today’s patients want transformative   skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning CoolPeel® treatment and the innovative Moveo technology for smooth, in-motion application",
                 'co2_treatment_image'=> null,
+
+                'prp_hair_restoration_title' => null,
+                'prp_hair_restoration_description' => null,
+                'prp_hair_restoration_image' => null,
             ],
             [
                 'sub_condition_treat_id' => 7,
@@ -2046,6 +2071,10 @@ class ConditionTreatSeeder extends Seeder
                 'co2_treatment_title'=> "CO2 Treatment & Technology at Estevez Aesthetics",
                 'co2_treatment_description'=> "At Estevez Aesthetics, we understand that today’s patients want transformative   skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning CoolPeel® treatment and the innovative Moveo technology for smooth, in-motion application",
                 'co2_treatment_image'=> null,
+
+                'prp_hair_restoration_title' => null,
+                'prp_hair_restoration_description' => null,
+                'prp_hair_restoration_image' => null,
             ],
             [
                 'sub_condition_treat_id' => 8,
@@ -2145,6 +2174,10 @@ class ConditionTreatSeeder extends Seeder
                 'co2_treatment_title'=> "CO2 Treatment & Technology at Estevez Aesthetics",
                 'co2_treatment_description'=> "At Estevez Aesthetics, we understand that today’s patients want transformative   skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning CoolPeel® treatment and the innovative Moveo technology for smooth, in-motion application",
                 'co2_treatment_image'=> null,
+
+                'prp_hair_restoration_title' => null,
+                'prp_hair_restoration_description' => null,
+                'prp_hair_restoration_image' => null,
             ],
             [
                 'sub_condition_treat_id' => 9,
@@ -2245,6 +2278,9 @@ class ConditionTreatSeeder extends Seeder
                 'co2_treatment_title'=> "CO2 Treatment & Technology at Estevez Aesthetics",
                 'co2_treatment_description'=> "At Estevez Aesthetics, we understand that today’s patients want transformative   skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning CoolPeel® treatment and the innovative Moveo technology for smooth, in-motion application",
                 'co2_treatment_image'=> null,
+                'prp_hair_restoration_title' => null,
+                'prp_hair_restoration_description' => null,
+                'prp_hair_restoration_image' => null,
             ],
             [
                 'sub_condition_treat_id' => 10,
@@ -2346,6 +2382,10 @@ class ConditionTreatSeeder extends Seeder
                 'co2_treatment_title'=> "CO2 Treatment & Technology at Estevez Aesthetics",
                 'co2_treatment_description'=> "At Estevez Aesthetics, we understand that today’s patients want transformative   skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning CoolPeel® treatment and the innovative Moveo technology for smooth, in-motion application",
                 'co2_treatment_image'=> null,
+
+                'prp_hair_restoration_title' => null,
+                'prp_hair_restoration_description' => null,
+                'prp_hair_restoration_image' => null,
             ],
             [
                 'sub_condition_treat_id' => 11,
@@ -2447,6 +2487,10 @@ class ConditionTreatSeeder extends Seeder
                 'co2_treatment_title'=> "CO2 Treatment & Technology at Estevez Aesthetics",
                 'co2_treatment_description'=> "At Estevez Aesthetics, we understand that today’s patients want transformative   skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning CoolPeel® treatment and the innovative Moveo technology for smooth, in-motion application",
                 'co2_treatment_image'=> null,
+
+                'prp_hair_restoration_title' => null,
+                'prp_hair_restoration_description' => null,
+                'prp_hair_restoration_image' => null,
             ],
             [
                 'sub_condition_treat_id' => 12,
@@ -2548,10 +2592,14 @@ class ConditionTreatSeeder extends Seeder
                 'co2_treatment_title'=> "CO2 Treatment & Technology at Estevez Aesthetics",
                 'co2_treatment_description'=> "At Estevez Aesthetics, we understand that today’s patients want transformative   skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning CoolPeel® treatment and the innovative Moveo technology for smooth, in-motion application",
                 'co2_treatment_image'=> null,
+
+                'prp_hair_restoration_title' => null,
+                'prp_hair_restoration_description' => null,
+                'prp_hair_restoration_image' => null,
             ],
 
 
-                [
+            [
                 'sub_condition_treat_id' => 13,
 
                 'botox_title' => null,
@@ -2651,6 +2699,10 @@ class ConditionTreatSeeder extends Seeder
                 'co2_treatment_title'=> "CO2 Treatment & Technology at Estevez Aesthetics",
                 'co2_treatment_description'=> "At Estevez Aesthetics, we understand that today’s patients want transformative   skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning CoolPeel® treatment and the innovative Moveo technology for smooth, in-motion application",
                 'co2_treatment_image'=> null,
+
+                'prp_hair_restoration_title' => null,
+                'prp_hair_restoration_description' => null,
+                'prp_hair_restoration_image' => null,
             ],
             [
                 'sub_condition_treat_id' => 14,
@@ -2752,6 +2804,11 @@ class ConditionTreatSeeder extends Seeder
                 'co2_treatment_title'=> "CO2 Treatment & Technology at Estevez Aesthetics",
                 'co2_treatment_description'=> "At Estevez Aesthetics, we understand that today’s patients want transformative   skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning CoolPeel® treatment and the innovative Moveo technology for smooth, in-motion application",
                 'co2_treatment_image'=> null,
+
+                'prp_hair_restoration_title' => null,
+                'prp_hair_restoration_description' => null,
+                'prp_hair_restoration_image' => null,
+
             ],
             [
                 'sub_condition_treat_id' => 15,
@@ -2853,6 +2910,10 @@ class ConditionTreatSeeder extends Seeder
                 'co2_treatment_title'=> "CO2 Treatment & Technology at Estevez Aesthetics",
                 'co2_treatment_description'=> "At Estevez Aesthetics, we understand that today’s patients want transformative   skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning CoolPeel® treatment and the innovative Moveo technology for smooth, in-motion application",
                 'co2_treatment_image'=> null,
+
+                'prp_hair_restoration_title' => null,
+                'prp_hair_restoration_description' => null,
+                'prp_hair_restoration_image' => null,
             ],
             [
                 'sub_condition_treat_id' => 16,
@@ -2954,6 +3015,10 @@ class ConditionTreatSeeder extends Seeder
                 'co2_treatment_title'=> "CO2 Treatment & Technology at Estevez Aesthetics",
                 'co2_treatment_description'=> "At Estevez Aesthetics, we understand that today’s patients want transformative   skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning CoolPeel® treatment and the innovative Moveo technology for smooth, in-motion application",
                 'co2_treatment_image'=> null,
+
+                'prp_hair_restoration_title' => null,
+                'prp_hair_restoration_description' => null,
+                'prp_hair_restoration_image' => null,
             ],
             [
                 'sub_condition_treat_id' => 17,
@@ -3055,6 +3120,10 @@ class ConditionTreatSeeder extends Seeder
                 'co2_treatment_title'=> "CO2 Treatment & Technology at Estevez Aesthetics",
                 'co2_treatment_description'=> "At Estevez Aesthetics, we understand that today’s patients want transformative   skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning CoolPeel® treatment and the innovative Moveo technology for smooth, in-motion application",
                 'co2_treatment_image'=> null,
+
+                'prp_hair_restoration_title' => null,
+                'prp_hair_restoration_description' => null,
+                'prp_hair_restoration_image' => null,
             ],
             [
                 'sub_condition_treat_id' => 18,
@@ -3156,6 +3225,10 @@ class ConditionTreatSeeder extends Seeder
                 'co2_treatment_title'=> "CO2 Treatment & Technology at Estevez Aesthetics",
                 'co2_treatment_description'=> "At Estevez Aesthetics, we understand that today’s patients want transformative   skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning CoolPeel® treatment and the innovative Moveo technology for smooth, in-motion application",
                 'co2_treatment_image'=> null,
+
+                'prp_hair_restoration_title' => null,
+                'prp_hair_restoration_description' => null,
+                'prp_hair_restoration_image' => null,
             ],
             [
                 'sub_condition_treat_id' => 19,
@@ -3257,6 +3330,11 @@ class ConditionTreatSeeder extends Seeder
                 'co2_treatment_title'=> "CO2 Treatment & Technology at Estevez Aesthetics",
                 'co2_treatment_description'=> "At Estevez Aesthetics, we understand that today’s patients want transformative   skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning CoolPeel® treatment and the innovative Moveo technology for smooth, in-motion application",
                 'co2_treatment_image'=> null,
+
+
+                'prp_hair_restoration_title' => null,
+                'prp_hair_restoration_description' => null,
+                'prp_hair_restoration_image' => null,
             ],
             [
                 'sub_condition_treat_id' => 20,
@@ -3357,6 +3435,10 @@ class ConditionTreatSeeder extends Seeder
                 'co2_treatment_title'=> "CO2 Treatment & Technology at Estevez Aesthetics",
                 'co2_treatment_description'=> "At Estevez Aesthetics, we understand that today’s patients want transformative   skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning CoolPeel® treatment and the innovative Moveo technology for smooth, in-motion application",
                 'co2_treatment_image'=> null,
+
+                'prp_hair_restoration_title' => null,
+                'prp_hair_restoration_description' => null,
+                'prp_hair_restoration_image' => null,
             ],
 
              [
@@ -3459,6 +3541,10 @@ class ConditionTreatSeeder extends Seeder
                 'co2_treatment_title'=> "CO2 Treatment & Technology at Estevez Aesthetics",
                 'co2_treatment_description'=> "At Estevez Aesthetics, we understand that today’s patients want transformative   skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning CoolPeel® treatment and the innovative Moveo technology for smooth, in-motion application",
                 'co2_treatment_image'=> null,
+
+                'prp_hair_restoration_title' => null,
+                'prp_hair_restoration_description' => null,
+                'prp_hair_restoration_image' => null,
             ],
              [
                 'sub_condition_treat_id' => 22,
@@ -3560,8 +3646,1766 @@ class ConditionTreatSeeder extends Seeder
                 'co2_treatment_title'=> "CO2 Treatment & Technology at Estevez Aesthetics",
                 'co2_treatment_description'=> "At Estevez Aesthetics, we understand that today’s patients want transformative   skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning CoolPeel® treatment and the innovative Moveo technology for smooth, in-motion application",
                 'co2_treatment_image'=> null,
-            ],
 
+                'prp_hair_restoration_title' => null,
+                'prp_hair_restoration_description' => null,
+                'prp_hair_restoration_image' => null,
+            ],
+            [
+                'sub_condition_treat_id' => 23,
+
+                'botox_title' => null,
+                'botox_description' => null,
+                'botox_image' => null,
+
+                'dysport_title' => null,
+                'dysport_description' => null,
+                'dysport_image' => null,
+
+                'dermal_fillers_title' => null,
+                'dermal_fillers_description' => null,
+                'dermal_fillers_image' => null,
+
+                'morpheus_title' => null,
+                'morpheus_description' => null,
+                'morpheus_image' =>null,
+
+                'tetra_co2_title' => null,
+                'tetra_co2_description' => null,
+                'tetra_co2_image' => null,
+
+                'clear_lift_title' =>null,
+                'clear_lift_description' =>null,
+                'clear_lift_image' =>null,
+
+                'microneedling_title' => null,
+                'microneedling_description' => null,
+                'microneedling_image' =>null,
+
+                'opus_plasma_title' => null,
+                'opus_plasma_description' => null,
+                'opus_plasma_image' => null,
+
+                'chemical_peels_title' =>null,
+                'chemical_peels_description' =>null ,
+                'chemical_peels_image' =>null,
+
+                'custom_facials_title' => null,
+                'custom_facials_description' => null,
+                'custom_facials_image' => null,
+
+                'bodytite_title' => null,
+                'bodytite_description' => null,
+                'bodytite_image' => null,
+
+                'facetite_title' => null,
+                'facetite_description' => null,
+                'facetite_image' => null,
+
+                'accutite_title' => null,
+                'accutite_description' => null,
+                'accutite_image' => null,
+
+                'dyevl_title' => null,
+                'dyevl_description' => null,
+                'dyevl_image' => null,
+
+                'iv_drip_therapy_title' => null,
+                'iv_drip_therapy_description' => null,
+                'iv_drip_therapy_image' => null,
+
+                'hormone_therapy_title' => null,
+                'hormone_therapy_description' => null,
+                'hormone_therapy_image' => null,
+
+                'semaglutide_title' => null,
+                'semaglutide_description' => null,
+                'semaglutide_image' => null,
+
+                'laser_hair_removal_title' => null,
+                'laser_hair_removal_description' => null,
+                'laser_hair_removal_image' => null,
+
+                'laser_tattoo_removal_title' => null,
+                'laser_tattoo_removal_description' => null,
+                'laser_tattoo_removal_image' => null,
+
+                'nail_fungus_laser_treatment_title' => null,
+                'nail_fungus_laser_treatment_description' => null,
+                'nail_fungus_laser_treatment_image' => null,
+
+                'hormone_replacement_therapy_title' => null,
+                'hormone_replacement_therapy_description' => null,
+                'hormone_replacement_therapy_image' => null,
+
+                'skin_tag_removal_title' => "Say Goodbye to Skin Tags with Advanced Treatments",
+                'skin_tag_removal_description' => "Skin tags are benign growths on the skin, often where skin rubs together. They can be removed through methods like cryotherapy or laser treatment. For safe removal, visit a local dermatology clinic for advice.",
+                'skin_tag_removal_image' => "backend/images/tag_removal.png",
+
+                'alma_duo_title' => null,
+                'alma_duo_description' => null,
+                'alma_duo_image' => null,
+
+                'co2_treatment_title'=> "CO2 Treatment & Technology at Estevez Aesthetics",
+                'co2_treatment_description'=> "At Estevez Aesthetics, we understand that today’s patients want transformative   skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning CoolPeel® treatment and the innovative Moveo technology for smooth, in-motion application",
+                'co2_treatment_image'=> null,
+
+                'prp_hair_restoration_title' => null,
+                'prp_hair_restoration_description' => null,
+                'prp_hair_restoration_image' => null,
+            ],
+            [
+                'sub_condition_treat_id' => 24,
+
+                'botox_title' => null,
+                'botox_description' => null,
+                'botox_image' => null,
+
+                'dysport_title' => null,
+                'dysport_description' => null,
+                'dysport_image' => null,
+
+                'dermal_fillers_title' => null,
+                'dermal_fillers_description' => null,
+                'dermal_fillers_image' => null,
+
+                'morpheus_title' => null,
+                'morpheus_description' => null,
+                'morpheus_image' =>null,
+
+                'tetra_co2_title' => null,
+                'tetra_co2_description' => null,
+                'tetra_co2_image' => null,
+
+                'clear_lift_title' =>null,
+                'clear_lift_description' =>null,
+                'clear_lift_image' =>null,
+
+                'microneedling_title' => null,
+                'microneedling_description' => null,
+                'microneedling_image' =>null,
+
+                'opus_plasma_title' => null,
+                'opus_plasma_description' => null,
+                'opus_plasma_image' => null,
+
+                'chemical_peels_title' =>null,
+                'chemical_peels_description' =>null ,
+                'chemical_peels_image' =>null,
+
+                'custom_facials_title' => null,
+                'custom_facials_description' => null,
+                'custom_facials_image' => null,
+
+                'bodytite_title' => null,
+                'bodytite_description' => null,
+                'bodytite_image' => null,
+
+                'facetite_title' => null,
+                'facetite_description' => null,
+                'facetite_image' => null,
+
+                'accutite_title' => null,
+                'accutite_description' => null,
+                'accutite_image' => null,
+
+                'dyevl_title' => null,
+                'dyevl_description' => null,
+                'dyevl_image' => null,
+
+                'iv_drip_therapy_title' => null,
+                'iv_drip_therapy_description' => null,
+                'iv_drip_therapy_image' => null,
+
+                'hormone_therapy_title' => null,
+                'hormone_therapy_description' => null,
+                'hormone_therapy_image' => null,
+
+                'semaglutide_title' => null,
+                'semaglutide_description' => null,
+                'semaglutide_image' => null,
+
+                'laser_hair_removal_title' => null,
+                'laser_hair_removal_description' => null,
+                'laser_hair_removal_image' => null,
+
+                'laser_tattoo_removal_title' => null,
+                'laser_tattoo_removal_description' => null,
+                'laser_tattoo_removal_image' => null,
+
+                'nail_fungus_laser_treatment_title' => null,
+                'nail_fungus_laser_treatment_description' => null,
+                'nail_fungus_laser_treatment_image' => null,
+
+                'hormone_replacement_therapy_title' => null,
+                'hormone_replacement_therapy_description' => null,
+                'hormone_replacement_therapy_image' => null,
+
+                'skin_tag_removal_title' => "Say Goodbye to Skin Tags with Advanced Treatments",
+                'skin_tag_removal_description' => "Skin tags are benign growths on the skin, often where skin rubs together. They can be removed through methods like cryotherapy or laser treatment. For safe removal, visit a local dermatology clinic for advice.",
+                'skin_tag_removal_image' => "backend/images/tag_removal.png",
+
+                'alma_duo_title' => null,
+                'alma_duo_description' => null,
+                'alma_duo_image' => null,
+
+                'co2_treatment_title'=> "CO2 Treatment & Technology at Estevez Aesthetics",
+                'co2_treatment_description'=> "At Estevez Aesthetics, we understand that today’s patients want transformative   skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning CoolPeel® treatment and the innovative Moveo technology for smooth, in-motion application",
+                'co2_treatment_image'=> null,
+
+                'prp_hair_restoration_title' => null,
+                'prp_hair_restoration_description' => null,
+                'prp_hair_restoration_image' => null,
+            ],
+            [
+                'sub_condition_treat_id' => 25,
+
+                'botox_title' => null,
+                'botox_description' => null,
+                'botox_image' => null,
+
+                'dysport_title' => null,
+                'dysport_description' => null,
+                'dysport_image' => null,
+
+                'dermal_fillers_title' => null,
+                'dermal_fillers_description' => null,
+                'dermal_fillers_image' => null,
+
+                'morpheus_title' => null,
+                'morpheus_description' => null,
+                'morpheus_image' =>null,
+
+                'clear_lift_title' =>null,
+                'clear_lift_description' =>null,
+                'clear_lift_image' =>null,
+
+                'microneedling_title' => null,
+                'microneedling_description' => null,
+                'microneedling_image' =>null,
+
+                'opus_plasma_title' => "Opus Plasma",
+                'opus_plasma_description' => "Plasma Skin Tightening is a revolutionary treatment that leverages the power of Alma’s Opus Plasma® technology to rejuvenate and tighten your skin. At Estevez Aesthetics in Las Vegas, NV, we specialize in this cutting-edge procedure that targets sagging skin, fine lines, and wrinkles by converting electrical...",
+                'opus_plasma_image' => "backend/images/con_opus_plasma.png",
+
+                'tetra_co2_title' => "Transform Your Skin with Tetra CO2 Technology",
+                'tetra_co2_description' => "Tetra CO2 is an advanced, minimally invasive skin therapy that utilizes carbon dioxide laser technology to rejuvenate and tighten the skin. Offered at Radiant Glow Aesthetic Clinic in Miami, FL, this state-of-the-art procedure effectively targets the deeper layers of the skin, promoting collagen production and enhancing the overall contour of the face and body.",
+                'tetra_co2_image' => "backend/images/tetra_co2.png",
+
+                'chemical_peels_title' =>null,
+                'chemical_peels_description' =>null ,
+                'chemical_peels_image' =>null,
+
+                'custom_facials_title' => null,
+                'custom_facials_description' => null,
+                'custom_facials_image' => null,
+
+                'bodytite_title' => null,
+                'bodytite_description' => null,
+                'bodytite_image' => null,
+
+                'facetite_title' => null,
+                'facetite_description' => null,
+                'facetite_image' => null,
+
+                'accutite_title' => null,
+                'accutite_description' => null,
+                'accutite_image' => null,
+
+                'dyevl_title' => null,
+                'dyevl_description' => null,
+                'dyevl_image' => null,
+
+                'iv_drip_therapy_title' => null,
+                'iv_drip_therapy_description' => null,
+                'iv_drip_therapy_image' => null,
+
+                'hormone_therapy_title' => null,
+                'hormone_therapy_description' => null,
+                'hormone_therapy_image' => null,
+
+                'semaglutide_title' => null,
+                'semaglutide_description' => null,
+                'semaglutide_image' => null,
+
+                'laser_hair_removal_title' => null,
+                'laser_hair_removal_description' => null,
+                'laser_hair_removal_image' => null,
+
+                'laser_tattoo_removal_title' => null,
+                'laser_tattoo_removal_description' => null,
+                'laser_tattoo_removal_image' => null,
+
+                'nail_fungus_laser_treatment_title' => null,
+                'nail_fungus_laser_treatment_description' => null,
+                'nail_fungus_laser_treatment_image' => null,
+
+                'hormone_replacement_therapy_title' => null,
+                'hormone_replacement_therapy_description' => null,
+                'hormone_replacement_therapy_image' => null,
+
+                'skin_tag_removal_title' => null,
+                'skin_tag_removal_description' => null,
+                'skin_tag_removal_image' => null,
+
+                'alma_duo_title' => null,
+                'alma_duo_description' => null,
+                'alma_duo_image' => null,
+
+                'co2_treatment_title'=> "CO2 Treatment & Technology at Estevez Aesthetics",
+                'co2_treatment_description'=> "At Estevez Aesthetics, we understand that today’s patients want transformative   skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning CoolPeel® treatment and the innovative Moveo technology for smooth, in-motion application",
+                'co2_treatment_image'=> null,
+
+                'prp_hair_restoration_title' => null,
+                'prp_hair_restoration_description' => null,
+                'prp_hair_restoration_image' => null,
+            ],
+            [
+                'sub_condition_treat_id' => 26,
+
+                'botox_title' => null,
+                'botox_description' => null,
+                'botox_image' => null,
+
+                'dysport_title' => null,
+                'dysport_description' => null,
+                'dysport_image' => null,
+
+                'dermal_fillers_title' => null,
+                'dermal_fillers_description' => null,
+                'dermal_fillers_image' => null,
+
+                'morpheus_title' => null,
+                'morpheus_description' => null,
+                'morpheus_image' =>null,
+
+                'clear_lift_title' =>null,
+                'clear_lift_description' =>null,
+                'clear_lift_image' =>null,
+
+                'microneedling_title' => null,
+                'microneedling_description' => null,
+                'microneedling_image' =>null,
+
+                'opus_plasma_title' => null,
+                'opus_plasma_description' => null,
+                'opus_plasma_image' => null,
+
+                'tetra_co2_title' => null,
+                'tetra_co2_description' => null,
+                'tetra_co2_image' => null,
+
+                'chemical_peels_title' =>null,
+                'chemical_peels_description' =>null ,
+                'chemical_peels_image' =>null,
+
+                'custom_facials_title' => null,
+                'custom_facials_description' => null,
+                'custom_facials_image' => null,
+
+                'bodytite_title' => null,
+                'bodytite_description' => null,
+                'bodytite_image' => null,
+
+                'facetite_title' => null,
+                'facetite_description' => null,
+                'facetite_image' => null,
+
+                'accutite_title' => null,
+                'accutite_description' => null,
+                'accutite_image' => null,
+
+                'dyevl_title' => null,
+                'dyevl_description' => null,
+                'dyevl_image' => null,
+
+                'iv_drip_therapy_title' => null,
+                'iv_drip_therapy_description' => null,
+                'iv_drip_therapy_image' => null,
+
+                'hormone_therapy_title' => null,
+                'hormone_therapy_description' => null,
+                'hormone_therapy_image' => null,
+
+                'semaglutide_title' => null,
+                'semaglutide_description' => null,
+                'semaglutide_image' => null,
+
+                'laser_hair_removal_title' => "Get Smooth Skin with Laser Hair Removal",
+                'laser_hair_removal_description' => "Laser hair removal is a cutting-edge, non-invasive treatment designed to eliminate unwanted hair with precision. Available at Radiant Glow Aesthetic Clinic in Miami, FL, this innovative procedure uses advanced laser technology to target hair follicles, ensuring long-lasting smoothness while minimizing discomfort. Experience the benefits of reduced hair growth and enjoy a more confident you!",
+                'laser_hair_removal_image' => "backend/images/hair_removal.png",
+
+                'laser_tattoo_removal_title' => null,
+                'laser_tattoo_removal_description' => null,
+                'laser_tattoo_removal_image' => null,
+
+                'nail_fungus_laser_treatment_title' => null,
+                'nail_fungus_laser_treatment_description' => null,
+                'nail_fungus_laser_treatment_image' => null,
+
+                'hormone_replacement_therapy_title' => null,
+                'hormone_replacement_therapy_description' => null,
+                'hormone_replacement_therapy_image' => null,
+
+                'skin_tag_removal_title' => null,
+                'skin_tag_removal_description' => null,
+                'skin_tag_removal_image' => null,
+
+                'alma_duo_title' => null,
+                'alma_duo_description' => null,
+                'alma_duo_image' => null,
+
+                'co2_treatment_title'=> "CO2 Treatment & Technology at Estevez Aesthetics",
+                'co2_treatment_description'=> "At Estevez Aesthetics, we understand that today’s patients want transformative   skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning CoolPeel® treatment and the innovative Moveo technology for smooth, in-motion application",
+                'co2_treatment_image'=> null,
+
+                'prp_hair_restoration_title' => null,
+                'prp_hair_restoration_description' => null,
+                'prp_hair_restoration_image' => null,
+            ],
+            [
+                'sub_condition_treat_id' => 27,
+
+                'botox_title' => null,
+                'botox_description' => null,
+                'botox_image' => null,
+
+                'dysport_title' => null,
+                'dysport_description' => null,
+                'dysport_image' => null,
+
+                'dermal_fillers_title' => null,
+                'dermal_fillers_description' => null,
+                'dermal_fillers_image' => null,
+
+                'morpheus_title' => null,
+                'morpheus_description' => null,
+                'morpheus_image' =>null,
+
+                'clear_lift_title' =>null,
+                'clear_lift_description' =>null,
+                'clear_lift_image' =>null,
+
+                'microneedling_title' => null,
+                'microneedling_description' => null,
+                'microneedling_image' =>null,
+
+                'opus_plasma_title' => null,
+                'opus_plasma_description' => null,
+                'opus_plasma_image' => null,
+
+                'tetra_co2_title' => null,
+                'tetra_co2_description' => null,
+                'tetra_co2_image' => null,
+
+                'chemical_peels_title' =>null,
+                'chemical_peels_description' =>null ,
+                'chemical_peels_image' =>null,
+
+                'custom_facials_title' => null,
+                'custom_facials_description' => null,
+                'custom_facials_image' => null,
+
+                'bodytite_title' => null,
+                'bodytite_description' => null,
+                'bodytite_image' => null,
+
+                'facetite_title' => null,
+                'facetite_description' => null,
+                'facetite_image' => null,
+
+                'accutite_title' => null,
+                'accutite_description' => null,
+                'accutite_image' => null,
+
+                'dyevl_title' => null,
+                'dyevl_description' => null,
+                'dyevl_image' => null,
+
+                'iv_drip_therapy_title' => null,
+                'iv_drip_therapy_description' => null,
+                'iv_drip_therapy_image' => null,
+
+                'hormone_therapy_title' => null,
+                'hormone_therapy_description' => null,
+                'hormone_therapy_image' => null,
+
+                'semaglutide_title' => null,
+                'semaglutide_description' => null,
+                'semaglutide_image' => null,
+
+                'laser_hair_removal_title' => null,
+                'laser_hair_removal_description' => null,
+                'laser_hair_removal_image' => null,
+
+                'laser_tattoo_removal_title' => "Achieve Flawless Skin with Laser Tattoo Removal",
+                'laser_tattoo_removal_description' => "Laser tattoo removal is a non-invasive procedure that effectively erases unwanted tattoos. At Radiant Glow Aesthetic Clinic in Miami, FL, advanced laser technology breaks down ink particles, minimizing discomfort and promoting fading. Embrace a fresh start and regain your skin's natural look!",
+                'laser_tattoo_removal_image' => "backend/images/tatto_removal.png",
+
+                'nail_fungus_laser_treatment_title' => null,
+                'nail_fungus_laser_treatment_description' => null,
+                'nail_fungus_laser_treatment_image' => null,
+
+                'hormone_replacement_therapy_title' => null,
+                'hormone_replacement_therapy_description' => null,
+                'hormone_replacement_therapy_image' => null,
+
+                'skin_tag_removal_title' => null,
+                'skin_tag_removal_description' => null,
+                'skin_tag_removal_image' => null,
+
+                'alma_duo_title' => null,
+                'alma_duo_description' => null,
+                'alma_duo_image' => null,
+
+                'co2_treatment_title'=> "CO2 Treatment & Technology at Estevez Aesthetics",
+                'co2_treatment_description'=> "At Estevez Aesthetics, we understand that today’s patients want transformative   skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning CoolPeel® treatment and the innovative Moveo technology for smooth, in-motion application",
+                'co2_treatment_image'=> null,
+
+                'prp_hair_restoration_title' => null,
+                'prp_hair_restoration_description' => null,
+                'prp_hair_restoration_image' => null,
+            ],
+            [
+                'sub_condition_treat_id' => 28,
+
+                'botox_title' => null,
+                'botox_description' => null,
+                'botox_image' => null,
+
+                'dysport_title' => null,
+                'dysport_description' => null,
+                'dysport_image' => null,
+
+                'dermal_fillers_title' => null,
+                'dermal_fillers_description' => null,
+                'dermal_fillers_image' => null,
+
+                'morpheus_title' => null,
+                'morpheus_description' => null,
+                'morpheus_image' =>null,
+
+                'clear_lift_title' =>null,
+                'clear_lift_description' =>null,
+                'clear_lift_image' =>null,
+
+                'microneedling_title' => null,
+                'microneedling_description' => null,
+                'microneedling_image' =>null,
+
+                'opus_plasma_title' => null,
+                'opus_plasma_description' => null,
+                'opus_plasma_image' => null,
+
+                'tetra_co2_title' => null,
+                'tetra_co2_description' => null,
+                'tetra_co2_image' => null,
+
+                'chemical_peels_title' =>null,
+                'chemical_peels_description' =>null ,
+                'chemical_peels_image' =>null,
+
+                'custom_facials_title' => null,
+                'custom_facials_description' => null,
+                'custom_facials_image' => null,
+
+                'bodytite_title' => null,
+                'bodytite_description' => null,
+                'bodytite_image' => null,
+
+                'facetite_title' => null,
+                'facetite_description' => null,
+                'facetite_image' => null,
+
+                'accutite_title' => null,
+                'accutite_description' => null,
+                'accutite_image' => null,
+
+                'dyevl_title' => null,
+                'dyevl_description' => null,
+                'dyevl_image' => null,
+
+                'iv_drip_therapy_title' => null,
+                'iv_drip_therapy_description' => null,
+                'iv_drip_therapy_image' => null,
+
+                'hormone_therapy_title' => null,
+                'hormone_therapy_description' => null,
+                'hormone_therapy_image' => null,
+
+                'semaglutide_title' => null,
+                'semaglutide_description' => null,
+                'semaglutide_image' => null,
+
+                'laser_hair_removal_title' => null,
+                'laser_hair_removal_description' => null,
+                'laser_hair_removal_image' => null,
+
+                'laser_tattoo_removal_title' => null,
+                'laser_tattoo_removal_description' => null,
+                'laser_tattoo_removal_image' => null,
+
+                'nail_fungus_laser_treatment_title' => "Achieve Healthy Nails with Laser Fungus Treatment",
+                'nail_fungus_laser_treatment_description' => "Laser fungus treatment is a non-invasive solution that effectively eliminates stubborn nail fungus. At Pure Nail Wellness Center in Orlando, FL, cutting-edge laser technology targets and destroys fungal infections, reducing discomfort and promoting healthy nail regrowth. Embrace a new beginning and restore your nails' natural beauty!",
+                'nail_fungus_laser_treatment_image' => "backend/images/nail_fungus.png",
+
+                'hormone_replacement_therapy_title' => null,
+                'hormone_replacement_therapy_description' => null,
+                'hormone_replacement_therapy_image' => null,
+
+                'skin_tag_removal_title' => null,
+                'skin_tag_removal_description' => null,
+                'skin_tag_removal_image' => null,
+
+                'alma_duo_title' => null,
+                'alma_duo_description' => null,
+                'alma_duo_image' => null,
+
+                'co2_treatment_title'=> "CO2 Treatment & Technology at Estevez Aesthetics",
+                'co2_treatment_description'=> "At Estevez Aesthetics, we understand that today’s patients want transformative   skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning CoolPeel® treatment and the innovative Moveo technology for smooth, in-motion application",
+                'co2_treatment_image'=> null,
+
+                'prp_hair_restoration_title' => null,
+                'prp_hair_restoration_description' => null,
+                'prp_hair_restoration_image' => null,
+            ],
+            [
+                'sub_condition_treat_id' => 29,
+
+                'botox_title' => null,
+                'botox_description' => null,
+                'botox_image' => null,
+
+                'dysport_title' => null,
+                'dysport_description' => null,
+                'dysport_image' => null,
+
+                'dermal_fillers_title' => null,
+                'dermal_fillers_description' => null,
+                'dermal_fillers_image' => null,
+
+                'morpheus_title' => null,
+                'morpheus_description' => null,
+                'morpheus_image' =>null,
+
+                'clear_lift_title' =>null,
+                'clear_lift_description' =>null,
+                'clear_lift_image' =>null,
+
+                'microneedling_title' => null,
+                'microneedling_description' => null,
+                'microneedling_image' =>null,
+
+                'opus_plasma_title' => null,
+                'opus_plasma_description' => null,
+                'opus_plasma_image' => null,
+
+                'tetra_co2_title' => null,
+                'tetra_co2_description' => null,
+                'tetra_co2_image' => null,
+
+                'chemical_peels_title' =>null,
+                'chemical_peels_description' =>null ,
+                'chemical_peels_image' =>null,
+
+                'custom_facials_title' => null,
+                'custom_facials_description' => null,
+                'custom_facials_image' => null,
+
+                'bodytite_title' => null,
+                'bodytite_description' => null,
+                'bodytite_image' => null,
+
+                'facetite_title' => null,
+                'facetite_description' => null,
+                'facetite_image' => null,
+
+                'accutite_title' => null,
+                'accutite_description' => null,
+                'accutite_image' => null,
+
+                'dyevl_title' => null,
+                'dyevl_description' => null,
+                'dyevl_image' => null,
+
+                'iv_drip_therapy_title' => "Revitalize Your Health with IV Drip Therapy",
+                'iv_drip_therapy_description' => "IV Drip Therapy is a revolutionary, non-invasive treatment designed to enhance your wellness with precision. Offered at Vitality Wellness Center in San Diego, CA, this cutting-edge procedure utilizes advanced infusion technology to deliver essential nutrients directly into your bloodstream, promoting hydration and overall vitality. Discover the advantages of improved energy levels and embrace a healthier, more vibrant you!",
+                'iv_drip_therapy_image' => "backend/images/iv_dip_therapy.png",
+
+                'hormone_therapy_title' => "Revitalize Your Health with Hormone Therapy",
+                'hormone_therapy_description' => "Hormone Therapy is a groundbreaking, non-invasive treatment aimed at enhancing your wellness with precision. Available at Vitality Wellness Center in San Diego, CA, this innovative procedure employs advanced techniques to restore hormonal balance, promoting vitality and overall well-being. Experience the benefits of increased energy levels and embrace a healthier, more vibrant version of yourself!",
+                'hormone_therapy_image' => "backend/images/hormone_therapy.png",
+
+                'semaglutide_title' => null,
+                'semaglutide_description' => null,
+                'semaglutide_image' => null,
+
+                'laser_hair_removal_title' => null,
+                'laser_hair_removal_description' => null,
+                'laser_hair_removal_image' => null,
+
+                'laser_tattoo_removal_title' => null,
+                'laser_tattoo_removal_description' => null,
+                'laser_tattoo_removal_image' => null,
+
+                'nail_fungus_laser_treatment_title' => null,
+                'nail_fungus_laser_treatment_description' => null,
+                'nail_fungus_laser_treatment_image' => null,
+
+                'hormone_replacement_therapy_title' => null,
+                'hormone_replacement_therapy_description' => null,
+                'hormone_replacement_therapy_image' => null,
+
+                'skin_tag_removal_title' => null,
+                'skin_tag_removal_description' => null,
+                'skin_tag_removal_image' => null,
+
+                'alma_duo_title' => null,
+                'alma_duo_description' => null,
+                'alma_duo_image' => null,
+
+                'co2_treatment_title'=> "CO2 Treatment & Technology at Estevez Aesthetics",
+                'co2_treatment_description'=> "At Estevez Aesthetics, we understand that today’s patients want transformative   skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning CoolPeel® treatment and the innovative Moveo technology for smooth, in-motion application",
+                'co2_treatment_image'=> null,
+
+                'prp_hair_restoration_title' => null,
+                'prp_hair_restoration_description' => null,
+                'prp_hair_restoration_image' => null,
+            ],
+            [
+                'sub_condition_treat_id' => 30,
+
+                'botox_title' => null,
+                'botox_description' => null,
+                'botox_image' => null,
+
+                'dysport_title' => null,
+                'dysport_description' => null,
+                'dysport_image' => null,
+
+                'dermal_fillers_title' => null,
+                'dermal_fillers_description' => null,
+                'dermal_fillers_image' => null,
+
+                'morpheus_title' => null,
+                'morpheus_description' => null,
+                'morpheus_image' =>null,
+
+                'clear_lift_title' =>null,
+                'clear_lift_description' =>null,
+                'clear_lift_image' =>null,
+
+                'microneedling_title' => null,
+                'microneedling_description' => null,
+                'microneedling_image' =>null,
+
+                'opus_plasma_title' => null,
+                'opus_plasma_description' => null,
+                'opus_plasma_image' => null,
+
+                'tetra_co2_title' => null,
+                'tetra_co2_description' => null,
+                'tetra_co2_image' => null,
+
+                'chemical_peels_title' =>null,
+                'chemical_peels_description' =>null ,
+                'chemical_peels_image' =>null,
+
+                'custom_facials_title' => null,
+                'custom_facials_description' => null,
+                'custom_facials_image' => null,
+
+                'bodytite_title' => null,
+                'bodytite_description' => null,
+                'bodytite_image' => null,
+
+                'facetite_title' => null,
+                'facetite_description' => null,
+                'facetite_image' => null,
+
+                'accutite_title' => null,
+                'accutite_description' => null,
+                'accutite_image' => null,
+
+                'dyevl_title' => null,
+                'dyevl_description' => null,
+                'dyevl_image' => null,
+
+                'iv_drip_therapy_title' => null,
+                'iv_drip_therapy_description' => null,
+                'iv_drip_therapy_image' => null,
+
+                'hormone_therapy_title' => null,
+                'hormone_therapy_description' => null,
+                'hormone_therapy_image' => null,
+
+                'semaglutide_title' => null,
+                'semaglutide_description' => null,
+                'semaglutide_image' => null,
+
+                'laser_hair_removal_title' => null,
+                'laser_hair_removal_description' => null,
+                'laser_hair_removal_image' => null,
+
+                'laser_tattoo_removal_title' => null,
+                'laser_tattoo_removal_description' => null,
+                'laser_tattoo_removal_image' => null,
+
+                'nail_fungus_laser_treatment_title' => null,
+                'nail_fungus_laser_treatment_description' => null,
+                'nail_fungus_laser_treatment_image' => null,
+
+                'hormone_replacement_therapy_title' => "Revitalize health with hormone therapy.",
+                'hormone_replacement_therapy_description' => "Hormone Replacement Therapy is a groundbreaking, non-invasive treatment aimed at restoring your hormonal balance with precision. Available at Vitality Wellness Center in San Diego, CA, this innovative procedure employs advanced techniques to deliver essential hormones directly into your system, enhancing mood, energy, and overall well-being. Experience the benefits of renewed vitality and embrace a healthier, more vibrant you!",
+                'hormone_replacement_therapy_image' => "backend/images/hormone_replace.png",
+
+                'skin_tag_removal_title' => null,
+                'skin_tag_removal_description' => null,
+                'skin_tag_removal_image' => null,
+
+                'alma_duo_title' => null,
+                'alma_duo_description' => null,
+                'alma_duo_image' => null,
+
+                'co2_treatment_title'=> "CO2 Treatment & Technology at Estevez Aesthetics",
+                'co2_treatment_description'=> "At Estevez Aesthetics, we understand that today’s patients want transformative   skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning CoolPeel® treatment and the innovative Moveo technology for smooth, in-motion application",
+                'co2_treatment_image'=> null,
+
+                'prp_hair_restoration_title' => null,
+                'prp_hair_restoration_description' => null,
+                'prp_hair_restoration_image' => null,
+            ],
+            [
+                'sub_condition_treat_id' => 31,
+
+                'botox_title' => null,
+                'botox_description' => null,
+                'botox_image' => null,
+
+                'dysport_title' => null,
+                'dysport_description' => null,
+                'dysport_image' => null,
+
+                'dermal_fillers_title' => null,
+                'dermal_fillers_description' => null,
+                'dermal_fillers_image' => null,
+
+                'morpheus_title' => null,
+                'morpheus_description' => null,
+                'morpheus_image' =>null,
+
+                'clear_lift_title' =>null,
+                'clear_lift_description' =>null,
+                'clear_lift_image' =>null,
+
+                'microneedling_title' => null,
+                'microneedling_description' => null,
+                'microneedling_image' =>null,
+
+                'opus_plasma_title' => null,
+                'opus_plasma_description' => null,
+                'opus_plasma_image' => null,
+
+                'tetra_co2_title' => null,
+                'tetra_co2_description' => null,
+                'tetra_co2_image' => null,
+
+                'chemical_peels_title' =>null,
+                'chemical_peels_description' =>null ,
+                'chemical_peels_image' =>null,
+
+                'custom_facials_title' => null,
+                'custom_facials_description' => null,
+                'custom_facials_image' => null,
+
+                'bodytite_title' => null,
+                'bodytite_description' => null,
+                'bodytite_image' => null,
+
+                'facetite_title' => null,
+                'facetite_description' => null,
+                'facetite_image' => null,
+
+                'accutite_title' => null,
+                'accutite_description' => null,
+                'accutite_image' => null,
+
+                'dyevl_title' => null,
+                'dyevl_description' => null,
+                'dyevl_image' => null,
+
+                'iv_drip_therapy_title' => null,
+                'iv_drip_therapy_description' => null,
+                'iv_drip_therapy_image' => null,
+
+                'hormone_therapy_title' => null,
+                'hormone_therapy_description' => null,
+                'hormone_therapy_image' => null,
+
+                'semaglutide_title' => null,
+                'semaglutide_description' => null,
+                'semaglutide_image' => null,
+
+                'laser_hair_removal_title' => null,
+                'laser_hair_removal_description' => null,
+                'laser_hair_removal_image' => null,
+
+                'laser_tattoo_removal_title' => null,
+                'laser_tattoo_removal_description' => null,
+                'laser_tattoo_removal_image' => null,
+
+                'nail_fungus_laser_treatment_title' => null,
+                'nail_fungus_laser_treatment_description' => null,
+                'nail_fungus_laser_treatment_image' => null,
+
+                'hormone_replacement_therapy_title' => "Revitalize health with hormone therapy.",
+                'hormone_replacement_therapy_description' => "Hormone Replacement Therapy is a groundbreaking, non-invasive treatment aimed at restoring your hormonal balance with precision. Available at Vitality Wellness Center in San Diego, CA, this innovative procedure employs advanced techniques to deliver essential hormones directly into your system, enhancing mood, energy, and overall well-being. Experience the benefits of renewed vitality and embrace a healthier, more vibrant you!",
+                'hormone_replacement_therapy_image' => "backend/images/hormone_replace.png",
+
+                'skin_tag_removal_title' => null,
+                'skin_tag_removal_description' => null,
+                'skin_tag_removal_image' => null,
+
+                'alma_duo_title' => null,
+                'alma_duo_description' => null,
+                'alma_duo_image' => null,
+
+                'co2_treatment_title'=> "CO2 Treatment & Technology at Estevez Aesthetics",
+                'co2_treatment_description'=> "At Estevez Aesthetics, we understand that today’s patients want transformative   skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning CoolPeel® treatment and the innovative Moveo technology for smooth, in-motion application",
+                'co2_treatment_image'=> null,
+
+                'prp_hair_restoration_title' => null,
+                'prp_hair_restoration_description' => null,
+                'prp_hair_restoration_image' => null,
+            ],
+            [
+                'sub_condition_treat_id' => 32,
+
+                'botox_title' => null,
+                'botox_description' => null,
+                'botox_image' => null,
+
+                'dysport_title' => null,
+                'dysport_description' => null,
+                'dysport_image' => null,
+
+                'dermal_fillers_title' => null,
+                'dermal_fillers_description' => null,
+                'dermal_fillers_image' => null,
+
+                'morpheus_title' => null,
+                'morpheus_description' => null,
+                'morpheus_image' =>null,
+
+                'clear_lift_title' =>null,
+                'clear_lift_description' =>null,
+                'clear_lift_image' =>null,
+
+                'microneedling_title' => null,
+                'microneedling_description' => null,
+                'microneedling_image' =>null,
+
+                'opus_plasma_title' => null,
+                'opus_plasma_description' => null,
+                'opus_plasma_image' => null,
+
+                'tetra_co2_title' => null,
+                'tetra_co2_description' => null,
+                'tetra_co2_image' => null,
+
+                'chemical_peels_title' =>null,
+                'chemical_peels_description' =>null ,
+                'chemical_peels_image' =>null,
+
+                'custom_facials_title' => null,
+                'custom_facials_description' => null,
+                'custom_facials_image' => null,
+
+                'bodytite_title' => null,
+                'bodytite_description' => null,
+                'bodytite_image' => null,
+
+                'facetite_title' => null,
+                'facetite_description' => null,
+                'facetite_image' => null,
+
+                'accutite_title' => null,
+                'accutite_description' => null,
+                'accutite_image' => null,
+
+                'dyevl_title' => null,
+                'dyevl_description' => null,
+                'dyevl_image' => null,
+
+                'iv_drip_therapy_title' => null,
+                'iv_drip_therapy_description' => null,
+                'iv_drip_therapy_image' => null,
+
+               'hormone_therapy_title' => "Revitalize Your Health with Hormone Therapy",
+                'hormone_therapy_description' => "Hormone Therapy is a groundbreaking, non-invasive treatment aimed at enhancing your wellness with precision. Available at Vitality Wellness Center in San Diego, CA, this innovative procedure employs advanced techniques to restore hormonal balance, promoting vitality and overall well-being. Experience the benefits of increased energy levels and embrace a healthier, more vibrant version of yourself!",
+                'hormone_therapy_image' => "backend/images/hormone_therapy.png",
+
+                'semaglutide_title' => null,
+                'semaglutide_description' => null,
+                'semaglutide_image' => null,
+
+                'laser_hair_removal_title' => null,
+                'laser_hair_removal_description' => null,
+                'laser_hair_removal_image' => null,
+
+                'laser_tattoo_removal_title' => null,
+                'laser_tattoo_removal_description' => null,
+                'laser_tattoo_removal_image' => null,
+
+                'nail_fungus_laser_treatment_title' => null,
+                'nail_fungus_laser_treatment_description' => null,
+                'nail_fungus_laser_treatment_image' => null,
+
+                'hormone_replacement_therapy_title' => null,
+                'hormone_replacement_therapy_description' => null,
+                'hormone_replacement_therapy_image' => null,
+
+                'skin_tag_removal_title' => null,
+                'skin_tag_removal_description' => null,
+                'skin_tag_removal_image' => null,
+
+                'alma_duo_title' => "Transform your wellness with Alma Duo.",
+                'alma_duo_description' => "Alma Duo is a revolutionary, non-invasive treatment designed to enhance your hormonal balance with accuracy. Offered at Vitality Wellness Center in San Diego, CA, this cutting-edge procedure utilizes state-of-the-art techniques to deliver vital hormones directly into your body, boosting mood, energy, and overall health. Discover the advantages of revitalized energy and welcome a healthier, more dynamic version of yourself!",
+                'alma_duo_image' => "backend/images/alma.png",
+
+                'co2_treatment_title'=> "CO2 Treatment & Technology at Estevez Aesthetics",
+                'co2_treatment_description'=> "At Estevez Aesthetics, we understand that today’s patients want transformative   skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning CoolPeel® treatment and the innovative Moveo technology for smooth, in-motion application",
+                'co2_treatment_image'=> null,
+
+                'prp_hair_restoration_title' => null,
+                'prp_hair_restoration_description' => null,
+                'prp_hair_restoration_image' => null,
+            ],
+            [
+                'sub_condition_treat_id' => 33,
+
+                'botox_title' => null,
+                'botox_description' => null,
+                'botox_image' => null,
+
+                'dysport_title' => null,
+                'dysport_description' => null,
+                'dysport_image' => null,
+
+                'dermal_fillers_title' => null,
+                'dermal_fillers_description' => null,
+                'dermal_fillers_image' => null,
+
+                'morpheus_title' => null,
+                'morpheus_description' => null,
+                'morpheus_image' =>null,
+
+                'clear_lift_title' =>null,
+                'clear_lift_description' =>null,
+                'clear_lift_image' =>null,
+
+                'microneedling_title' => null,
+                'microneedling_description' => null,
+                'microneedling_image' =>null,
+
+                'opus_plasma_title' => null,
+                'opus_plasma_description' => null,
+                'opus_plasma_image' => null,
+
+                'tetra_co2_title' => null,
+                'tetra_co2_description' => null,
+                'tetra_co2_image' => null,
+
+                'chemical_peels_title' =>null,
+                'chemical_peels_description' =>null ,
+                'chemical_peels_image' =>null,
+
+                'custom_facials_title' => null,
+                'custom_facials_description' => null,
+                'custom_facials_image' => null,
+
+                'bodytite_title' => null,
+                'bodytite_description' => null,
+                'bodytite_image' => null,
+
+                'facetite_title' => null,
+                'facetite_description' => null,
+                'facetite_image' => null,
+
+                'accutite_title' => null,
+                'accutite_description' => null,
+                'accutite_image' => null,
+
+                'dyevl_title' => null,
+                'dyevl_description' => null,
+                'dyevl_image' => null,
+
+                'iv_drip_therapy_title' => null,
+                'iv_drip_therapy_description' => null,
+                'iv_drip_therapy_image' => null,
+
+               'hormone_therapy_title' => "Revitalize Your Health with Hormone Therapy",
+                'hormone_therapy_description' => "Hormone Therapy is a groundbreaking, non-invasive treatment aimed at enhancing your wellness with precision. Available at Vitality Wellness Center in San Diego, CA, this innovative procedure employs advanced techniques to restore hormonal balance, promoting vitality and overall well-being. Experience the benefits of increased energy levels and embrace a healthier, more vibrant version of yourself!",
+                'hormone_therapy_image' => "backend/images/hormone_therapy.png",
+
+                'semaglutide_title' => null,
+                'semaglutide_description' => null,
+                'semaglutide_image' => null,
+
+                'laser_hair_removal_title' => null,
+                'laser_hair_removal_description' => null,
+                'laser_hair_removal_image' => null,
+
+                'laser_tattoo_removal_title' => null,
+                'laser_tattoo_removal_description' => null,
+                'laser_tattoo_removal_image' => null,
+
+                'nail_fungus_laser_treatment_title' => null,
+                'nail_fungus_laser_treatment_description' => null,
+                'nail_fungus_laser_treatment_image' => null,
+
+                'hormone_replacement_therapy_title' => null,
+                'hormone_replacement_therapy_description' => null,
+                'hormone_replacement_therapy_image' => null,
+
+                'skin_tag_removal_title' => null,
+                'skin_tag_removal_description' => null,
+                'skin_tag_removal_image' => null,
+
+                'alma_duo_title' => "Transform your wellness with Alma Duo.",
+                'alma_duo_description' => "Alma Duo is a revolutionary, non-invasive treatment designed to enhance your hormonal balance with accuracy. Offered at Vitality Wellness Center in San Diego, CA, this cutting-edge procedure utilizes state-of-the-art techniques to deliver vital hormones directly into your body, boosting mood, energy, and overall health. Discover the advantages of revitalized energy and welcome a healthier, more dynamic version of yourself!",
+                'alma_duo_image' => "backend/images/alma.png",
+
+                'co2_treatment_title'=> "CO2 Treatment & Technology at Estevez Aesthetics",
+                'co2_treatment_description'=> "At Estevez Aesthetics, we understand that today’s patients want transformative   skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning CoolPeel® treatment and the innovative Moveo technology for smooth, in-motion application",
+                'co2_treatment_image'=> null,
+
+                'prp_hair_restoration_title' => null,
+                'prp_hair_restoration_description' => null,
+                'prp_hair_restoration_image' => null,
+            ],
+            [
+                'sub_condition_treat_id' => 34,
+
+                'botox_title' => null,
+                'botox_description' => null,
+                'botox_image' => null,
+
+                'dysport_title' => null,
+                'dysport_description' => null,
+                'dysport_image' => null,
+
+                'dermal_fillers_title' => null,
+                'dermal_fillers_description' => null,
+                'dermal_fillers_image' => null,
+
+                'morpheus_title' => null,
+                'morpheus_description' => null,
+                'morpheus_image' =>null,
+
+                'clear_lift_title' =>null,
+                'clear_lift_description' =>null,
+                'clear_lift_image' =>null,
+
+                'microneedling_title' => null,
+                'microneedling_description' => null,
+                'microneedling_image' =>null,
+
+                'opus_plasma_title' => null,
+                'opus_plasma_description' => null,
+                'opus_plasma_image' => null,
+
+                'tetra_co2_title' => null,
+                'tetra_co2_description' => null,
+                'tetra_co2_image' => null,
+
+                'chemical_peels_title' =>null,
+                'chemical_peels_description' =>null ,
+                'chemical_peels_image' =>null,
+
+                'custom_facials_title' => null,
+                'custom_facials_description' => null,
+                'custom_facials_image' => null,
+
+                'bodytite_title' => null,
+                'bodytite_description' => null,
+                'bodytite_image' => null,
+
+                'facetite_title' => null,
+                'facetite_description' => null,
+                'facetite_image' => null,
+
+                'accutite_title' => null,
+                'accutite_description' => null,
+                'accutite_image' => null,
+
+                'dyevl_title' => null,
+                'dyevl_description' => null,
+                'dyevl_image' => null,
+
+                'iv_drip_therapy_title' => null,
+                'iv_drip_therapy_description' => null,
+                'iv_drip_therapy_image' => null,
+
+               'hormone_therapy_title' => "Revitalize Your Health with Hormone Therapy",
+                'hormone_therapy_description' => "Hormone Therapy is a groundbreaking, non-invasive treatment aimed at enhancing your wellness with precision. Available at Vitality Wellness Center in San Diego, CA, this innovative procedure employs advanced techniques to restore hormonal balance, promoting vitality and overall well-being. Experience the benefits of increased energy levels and embrace a healthier, more vibrant version of yourself!",
+                'hormone_therapy_image' => "backend/images/hormone_therapy.png",
+
+                'semaglutide_title' => null,
+                'semaglutide_description' => null,
+                'semaglutide_image' => null,
+
+                'laser_hair_removal_title' => null,
+                'laser_hair_removal_description' => null,
+                'laser_hair_removal_image' => null,
+
+                'laser_tattoo_removal_title' => null,
+                'laser_tattoo_removal_description' => null,
+                'laser_tattoo_removal_image' => null,
+
+                'nail_fungus_laser_treatment_title' => null,
+                'nail_fungus_laser_treatment_description' => null,
+                'nail_fungus_laser_treatment_image' => null,
+
+                'hormone_replacement_therapy_title' => null,
+                'hormone_replacement_therapy_description' => null,
+                'hormone_replacement_therapy_image' => null,
+
+                'skin_tag_removal_title' => null,
+                'skin_tag_removal_description' => null,
+                'skin_tag_removal_image' => null,
+
+                'alma_duo_title' => "Transform your wellness with Alma Duo.",
+                'alma_duo_description' => "Alma Duo is a revolutionary, non-invasive treatment designed to enhance your hormonal balance with accuracy. Offered at Vitality Wellness Center in San Diego, CA, this cutting-edge procedure utilizes state-of-the-art techniques to deliver vital hormones directly into your body, boosting mood, energy, and overall health. Discover the advantages of revitalized energy and welcome a healthier, more dynamic version of yourself!",
+                'alma_duo_image' => "backend/images/alma.png",
+
+                'co2_treatment_title'=> "CO2 Treatment & Technology at Estevez Aesthetics",
+                'co2_treatment_description'=> "At Estevez Aesthetics, we understand that today’s patients want transformative   skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning CoolPeel® treatment and the innovative Moveo technology for smooth, in-motion application",
+                'co2_treatment_image'=> null,
+
+                'prp_hair_restoration_title' => null,
+                'prp_hair_restoration_description' => null,
+                'prp_hair_restoration_image' => null,
+            ],
+            [
+                'sub_condition_treat_id' => 35,
+
+                'botox_title' => null,
+                'botox_description' => null,
+                'botox_image' => null,
+
+                'dysport_title' => null,
+                'dysport_description' => null,
+                'dysport_image' => null,
+
+                'dermal_fillers_title' => null,
+                'dermal_fillers_description' => null,
+                'dermal_fillers_image' => null,
+
+                'morpheus_title' => null,
+                'morpheus_description' => null,
+                'morpheus_image' =>null,
+
+                'clear_lift_title' =>null,
+                'clear_lift_description' =>null,
+                'clear_lift_image' =>null,
+
+                'microneedling_title' => null,
+                'microneedling_description' => null,
+                'microneedling_image' =>null,
+
+                'opus_plasma_title' => null,
+                'opus_plasma_description' => null,
+                'opus_plasma_image' => null,
+
+                'tetra_co2_title' => null,
+                'tetra_co2_description' => null,
+                'tetra_co2_image' => null,
+
+                'chemical_peels_title' =>null,
+                'chemical_peels_description' =>null ,
+                'chemical_peels_image' =>null,
+
+                'custom_facials_title' => null,
+                'custom_facials_description' => null,
+                'custom_facials_image' => null,
+
+                'bodytite_title' => null,
+                'bodytite_description' => null,
+                'bodytite_image' => null,
+
+                'facetite_title' => null,
+                'facetite_description' => null,
+                'facetite_image' => null,
+
+                'accutite_title' => null,
+                'accutite_description' => null,
+                'accutite_image' => null,
+
+                'dyevl_title' => null,
+                'dyevl_description' => null,
+                'dyevl_image' => null,
+
+                'iv_drip_therapy_title' => null,
+                'iv_drip_therapy_description' => null,
+                'iv_drip_therapy_image' => null,
+
+               'hormone_therapy_title' => null,
+                'hormone_therapy_description' => null,
+                'hormone_therapy_image' => null,
+
+                'semaglutide_title' => "Transform your health journey with Semaglutide.",
+                'semaglutide_description' => "Semaglutide is an innovative, non-invasive treatment aimed at improving your metabolic balance with precision. Available at Wellness Hub in Austin, TX, this advanced procedure employs cutting-edge methods to deliver essential hormones directly into your system, enhancing mood, energy levels, and overall well-being. Experience the benefits of renewed vitality and embrace a healthier, more vibrant you!",
+                'semaglutide_image' => "backend/images/semaglutide.png",
+
+                'laser_hair_removal_title' => null,
+                'laser_hair_removal_description' => null,
+                'laser_hair_removal_image' => null,
+
+                'laser_tattoo_removal_title' => null,
+                'laser_tattoo_removal_description' => null,
+                'laser_tattoo_removal_image' => null,
+
+                'nail_fungus_laser_treatment_title' => null,
+                'nail_fungus_laser_treatment_description' => null,
+                'nail_fungus_laser_treatment_image' => null,
+
+                'hormone_replacement_therapy_title' => null,
+                'hormone_replacement_therapy_description' => null,
+                'hormone_replacement_therapy_image' => null,
+
+                'skin_tag_removal_title' => null,
+                'skin_tag_removal_description' => null,
+                'skin_tag_removal_image' => null,
+
+                'alma_duo_title' => null,
+                'alma_duo_description' => null,
+                'alma_duo_image' => null,
+
+                'co2_treatment_title'=> "CO2 Treatment & Technology at Estevez Aesthetics",
+                'co2_treatment_description'=> "At Estevez Aesthetics, we understand that today’s patients want transformative   skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning CoolPeel® treatment and the innovative Moveo technology for smooth, in-motion application",
+                'co2_treatment_image'=> null,
+
+                'prp_hair_restoration_title' => null,
+                'prp_hair_restoration_description' => null,
+                'prp_hair_restoration_image' => null,
+            ],
+            [
+                'sub_condition_treat_id' => 36,
+
+                'botox_title' => null,
+                'botox_description' => null,
+                'botox_image' => null,
+
+                'dysport_title' => null,
+                'dysport_description' => null,
+                'dysport_image' => null,
+
+                'dermal_fillers_title' => null,
+                'dermal_fillers_description' => null,
+                'dermal_fillers_image' => null,
+
+                'morpheus_title' => null,
+                'morpheus_description' => null,
+                'morpheus_image' =>null,
+
+                'clear_lift_title' =>null,
+                'clear_lift_description' =>null,
+                'clear_lift_image' =>null,
+
+                'microneedling_title' => null,
+                'microneedling_description' => null,
+                'microneedling_image' =>null,
+
+                'opus_plasma_title' => null,
+                'opus_plasma_description' => null,
+                'opus_plasma_image' => null,
+
+                'tetra_co2_title' => null,
+                'tetra_co2_description' => null,
+                'tetra_co2_image' => null,
+
+                'chemical_peels_title' =>null,
+                'chemical_peels_description' =>null ,
+                'chemical_peels_image' =>null,
+
+                'custom_facials_title' => null,
+                'custom_facials_description' => null,
+                'custom_facials_image' => null,
+
+                'bodytite_title' => null,
+                'bodytite_description' => null,
+                'bodytite_image' => null,
+
+                'facetite_title' => null,
+                'facetite_description' => null,
+                'facetite_image' => null,
+
+                'accutite_title' => null,
+                'accutite_description' => null,
+                'accutite_image' => null,
+
+                'dyevl_title' => null,
+                'dyevl_description' => null,
+                'dyevl_image' => null,
+
+                'iv_drip_therapy_title' => null,
+                'iv_drip_therapy_description' => null,
+                'iv_drip_therapy_image' => null,
+
+               'hormone_therapy_title' => null,
+                'hormone_therapy_description' => null,
+                'hormone_therapy_image' => null,
+
+                'semaglutide_title' => "Transform your health journey with Semaglutide.",
+                'semaglutide_description' => "Semaglutide is an innovative, non-invasive treatment aimed at improving your metabolic balance with precision. Available at Wellness Hub in Austin, TX, this advanced procedure employs cutting-edge methods to deliver essential hormones directly into your system, enhancing mood, energy levels, and overall well-being. Experience the benefits of renewed vitality and embrace a healthier, more vibrant you!",
+                'semaglutide_image' => "backend/images/semaglutide.png",
+
+                'laser_hair_removal_title' => null,
+                'laser_hair_removal_description' => null,
+                'laser_hair_removal_image' => null,
+
+                'laser_tattoo_removal_title' => null,
+                'laser_tattoo_removal_description' => null,
+                'laser_tattoo_removal_image' => null,
+
+                'nail_fungus_laser_treatment_title' => null,
+                'nail_fungus_laser_treatment_description' => null,
+                'nail_fungus_laser_treatment_image' => null,
+
+                'hormone_replacement_therapy_title' => null,
+                'hormone_replacement_therapy_description' => null,
+                'hormone_replacement_therapy_image' => null,
+
+                'skin_tag_removal_title' => null,
+                'skin_tag_removal_description' => null,
+                'skin_tag_removal_image' => null,
+
+                'alma_duo_title' => "Transform your wellness with Alma Duo.",
+                'alma_duo_description' => "Alma Duo is a revolutionary, non-invasive treatment designed to enhance your hormonal balance with accuracy. Offered at Vitality Wellness Center in San Diego, CA, this cutting-edge procedure utilizes state-of-the-art techniques to deliver vital hormones directly into your body, boosting mood, energy, and overall health. Discover the advantages of revitalized energy and welcome a healthier, more dynamic version of yourself!",
+                'alma_duo_image' => "backend/images/alma.png",
+
+                'co2_treatment_title'=> "CO2 Treatment & Technology at Estevez Aesthetics",
+                'co2_treatment_description'=> "At Estevez Aesthetics, we understand that today’s patients want transformative   skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning CoolPeel® treatment and the innovative Moveo technology for smooth, in-motion application",
+                'co2_treatment_image'=> null,
+
+
+                'prp_hair_restoration_title' => null,
+                'prp_hair_restoration_description' => null,
+                'prp_hair_restoration_image' => null,
+            ],
+            [
+                'sub_condition_treat_id' => 37,
+
+                'botox_title' => null,
+                'botox_description' => null,
+                'botox_image' => null,
+
+                'dysport_title' => null,
+                'dysport_description' => null,
+                'dysport_image' => null,
+
+                'dermal_fillers_title' => null,
+                'dermal_fillers_description' => null,
+                'dermal_fillers_image' => null,
+
+                'morpheus_title' => null,
+                'morpheus_description' => null,
+                'morpheus_image' =>null,
+
+                'clear_lift_title' =>null,
+                'clear_lift_description' =>null,
+                'clear_lift_image' =>null,
+
+                'microneedling_title' => null,
+                'microneedling_description' => null,
+                'microneedling_image' =>null,
+
+                'opus_plasma_title' => null,
+                'opus_plasma_description' => null,
+                'opus_plasma_image' => null,
+
+                'tetra_co2_title' => null,
+                'tetra_co2_description' => null,
+                'tetra_co2_image' => null,
+
+                'chemical_peels_title' =>null,
+                'chemical_peels_description' =>null ,
+                'chemical_peels_image' =>null,
+
+                'custom_facials_title' => null,
+                'custom_facials_description' => null,
+                'custom_facials_image' => null,
+
+                'bodytite_title' => null,
+                'bodytite_description' => null,
+                'bodytite_image' => null,
+
+                'facetite_title' => null,
+                'facetite_description' => null,
+                'facetite_image' => null,
+
+                'accutite_title' => null,
+                'accutite_description' => null,
+                'accutite_image' => null,
+
+                'dyevl_title' => null,
+                'dyevl_description' => null,
+                'dyevl_image' => null,
+
+                'iv_drip_therapy_title' => null,
+                'iv_drip_therapy_description' => null,
+                'iv_drip_therapy_image' => null,
+
+               'hormone_therapy_title' => null,
+                'hormone_therapy_description' => null,
+                'hormone_therapy_image' => null,
+
+                'semaglutide_title' => null,
+                'semaglutide_description' => null,
+                'semaglutide_image' => null,
+
+                'laser_hair_removal_title' => null,
+                'laser_hair_removal_description' => null,
+                'laser_hair_removal_image' => null,
+
+                'laser_tattoo_removal_title' => null,
+                'laser_tattoo_removal_description' => null,
+                'laser_tattoo_removal_image' => null,
+
+                'nail_fungus_laser_treatment_title' => null,
+                'nail_fungus_laser_treatment_description' => null,
+                'nail_fungus_laser_treatment_image' => null,
+
+                'hormone_replacement_therapy_title' => null,
+                'hormone_replacement_therapy_description' => null,
+                'hormone_replacement_therapy_image' => null,
+
+                'skin_tag_removal_title' => null,
+                'skin_tag_removal_description' => null,
+                'skin_tag_removal_image' => null,
+
+                'alma_duo_title' => "Transform your wellness with Alma Duo.",
+                'alma_duo_description' => "Alma Duo is a revolutionary, non-invasive treatment designed to enhance your hormonal balance with accuracy. Offered at Vitality Wellness Center in San Diego, CA, this cutting-edge procedure utilizes state-of-the-art techniques to deliver vital hormones directly into your body, boosting mood, energy, and overall health. Discover the advantages of revitalized energy and welcome a healthier, more dynamic version of yourself!",
+                'alma_duo_image' => "backend/images/alma.png",
+
+                'co2_treatment_title'=> "CO2 Treatment & Technology at Estevez Aesthetics",
+                'co2_treatment_description'=> "At Estevez Aesthetics, we understand that today’s patients want transformative   skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning CoolPeel® treatment and the innovative Moveo technology for smooth, in-motion application",
+                'co2_treatment_image'=> null,
+
+
+                'prp_hair_restoration_title' => "PRP Hair Restoration",
+                'prp_hair_restoration_description' => "PRP Hair Restoration is a non-surgical procedure that leverages your body's own regenerative capabilities to combat hair loss and thinning. By using a concentrated solution of your own platelet-rich plasma, this innovative treatment stimulates hair follicles, promotes natural ",
+                'prp_hair_restoration_image' => "backend/images/prp.png",
+            ],
+            [
+                'sub_condition_treat_id' => 38,
+
+                'botox_title' => null,
+                'botox_description' => null,
+                'botox_image' => null,
+
+                'dysport_title' => null,
+                'dysport_description' => null,
+                'dysport_image' => null,
+
+                'dermal_fillers_title' => null,
+                'dermal_fillers_description' => null,
+                'dermal_fillers_image' => null,
+
+                'morpheus_title' => null,
+                'morpheus_description' => null,
+                'morpheus_image' =>null,
+
+                'clear_lift_title' =>null,
+                'clear_lift_description' =>null,
+                'clear_lift_image' =>null,
+
+                'microneedling_title' => null,
+                'microneedling_description' => null,
+                'microneedling_image' =>null,
+
+                'opus_plasma_title' => null,
+                'opus_plasma_description' => null,
+                'opus_plasma_image' => null,
+
+                'tetra_co2_title' => null,
+                'tetra_co2_description' => null,
+                'tetra_co2_image' => null,
+
+                'chemical_peels_title' =>null,
+                'chemical_peels_description' =>null ,
+                'chemical_peels_image' =>null,
+
+                'custom_facials_title' => null,
+                'custom_facials_description' => null,
+                'custom_facials_image' => null,
+
+                'bodytite_title' => null,
+                'bodytite_description' => null,
+                'bodytite_image' => null,
+
+                'facetite_title' => null,
+                'facetite_description' => null,
+                'facetite_image' => null,
+
+                'accutite_title' => null,
+                'accutite_description' => null,
+                'accutite_image' => null,
+
+                'dyevl_title' => null,
+                'dyevl_description' => null,
+                'dyevl_image' => null,
+
+                'iv_drip_therapy_title' => null,
+                'iv_drip_therapy_description' => null,
+                'iv_drip_therapy_image' => null,
+
+               'hormone_therapy_title' => null,
+                'hormone_therapy_description' => null,
+                'hormone_therapy_image' => null,
+
+                'semaglutide_title' => null,
+                'semaglutide_description' => null,
+                'semaglutide_image' => null,
+
+                'laser_hair_removal_title' => null,
+                'laser_hair_removal_description' => null,
+                'laser_hair_removal_image' => null,
+
+                'laser_tattoo_removal_title' => null,
+                'laser_tattoo_removal_description' => null,
+                'laser_tattoo_removal_image' => null,
+
+                'nail_fungus_laser_treatment_title' => null,
+                'nail_fungus_laser_treatment_description' => null,
+                'nail_fungus_laser_treatment_image' => null,
+
+                'hormone_replacement_therapy_title' => null,
+                'hormone_replacement_therapy_description' => null,
+                'hormone_replacement_therapy_image' => null,
+
+                'skin_tag_removal_title' => null,
+                'skin_tag_removal_description' => null,
+                'skin_tag_removal_image' => null,
+
+                'alma_duo_title' => "Transform your wellness with Alma Duo.",
+                'alma_duo_description' => "Alma Duo is a revolutionary, non-invasive treatment designed to enhance your hormonal balance with accuracy. Offered at Vitality Wellness Center in San Diego, CA, this cutting-edge procedure utilizes state-of-the-art techniques to deliver vital hormones directly into your body, boosting mood, energy, and overall health. Discover the advantages of revitalized energy and welcome a healthier, more dynamic version of yourself!",
+                'alma_duo_image' => "backend/images/alma.png",
+
+                'co2_treatment_title'=> "CO2 Treatment & Technology at Estevez Aesthetics",
+                'co2_treatment_description'=> "At Estevez Aesthetics, we understand that today’s patients want transformative   skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning CoolPeel® treatment and the innovative Moveo technology for smooth, in-motion application",
+                'co2_treatment_image'=> null,
+
+
+                'prp_hair_restoration_title' => "PRP Hair Restoration",
+                'prp_hair_restoration_description' => "PRP Hair Restoration is a non-surgical procedure that leverages your body's own regenerative capabilities to combat hair loss and thinning. By using a concentrated solution of your own platelet-rich plasma, this innovative treatment stimulates hair follicles, promotes natural ",
+                'prp_hair_restoration_image' => "backend/images/prp.png",
+            ],
+            [
+                'sub_condition_treat_id' => 39,
+
+                'botox_title' => null,
+                'botox_description' => null,
+                'botox_image' => null,
+
+                'dysport_title' => null,
+                'dysport_description' => null,
+                'dysport_image' => null,
+
+                'dermal_fillers_title' => null,
+                'dermal_fillers_description' => null,
+                'dermal_fillers_image' => null,
+
+                'morpheus_title' => null,
+                'morpheus_description' => null,
+                'morpheus_image' =>null,
+
+                'clear_lift_title' =>null,
+                'clear_lift_description' =>null,
+                'clear_lift_image' =>null,
+
+                'microneedling_title' => null,
+                'microneedling_description' => null,
+                'microneedling_image' =>null,
+
+                'opus_plasma_title' => null,
+                'opus_plasma_description' => null,
+                'opus_plasma_image' => null,
+
+                'tetra_co2_title' => null,
+                'tetra_co2_description' => null,
+                'tetra_co2_image' => null,
+
+                'chemical_peels_title' =>null,
+                'chemical_peels_description' =>null ,
+                'chemical_peels_image' =>null,
+
+                'custom_facials_title' => null,
+                'custom_facials_description' => null,
+                'custom_facials_image' => null,
+
+                'bodytite_title' => null,
+                'bodytite_description' => null,
+                'bodytite_image' => null,
+
+                'facetite_title' => null,
+                'facetite_description' => null,
+                'facetite_image' => null,
+
+                'accutite_title' => null,
+                'accutite_description' => null,
+                'accutite_image' => null,
+
+                'dyevl_title' => null,
+                'dyevl_description' => null,
+                'dyevl_image' => null,
+
+                'iv_drip_therapy_title' => null,
+                'iv_drip_therapy_description' => null,
+                'iv_drip_therapy_image' => null,
+
+               'hormone_therapy_title' => null,
+                'hormone_therapy_description' => null,
+                'hormone_therapy_image' => null,
+
+                'semaglutide_title' => null,
+                'semaglutide_description' => null,
+                'semaglutide_image' => null,
+
+                'laser_hair_removal_title' => null,
+                'laser_hair_removal_description' => null,
+                'laser_hair_removal_image' => null,
+
+                'laser_tattoo_removal_title' => null,
+                'laser_tattoo_removal_description' => null,
+                'laser_tattoo_removal_image' => null,
+
+                'nail_fungus_laser_treatment_title' => null,
+                'nail_fungus_laser_treatment_description' => null,
+                'nail_fungus_laser_treatment_image' => null,
+
+                'hormone_replacement_therapy_title' => null,
+                'hormone_replacement_therapy_description' => null,
+                'hormone_replacement_therapy_image' => null,
+
+                'skin_tag_removal_title' => null,
+                'skin_tag_removal_description' => null,
+                'skin_tag_removal_image' => null,
+
+                'alma_duo_title' => "Transform your wellness with Alma Duo.",
+                'alma_duo_description' => "Alma Duo is a revolutionary, non-invasive treatment designed to enhance your hormonal balance with accuracy. Offered at Vitality Wellness Center in San Diego, CA, this cutting-edge procedure utilizes state-of-the-art techniques to deliver vital hormones directly into your body, boosting mood, energy, and overall health. Discover the advantages of revitalized energy and welcome a healthier, more dynamic version of yourself!",
+                'alma_duo_image' => "backend/images/alma.png",
+
+                'co2_treatment_title'=> "CO2 Treatment & Technology at Estevez Aesthetics",
+                'co2_treatment_description'=> "At Estevez Aesthetics, we understand that today’s patients want transformative   skin rejuvenation without the extended downtime. That’s why we offer the Tetra PRO CO2 laser, an advanced device delivering powerful 40W fractional resurfacing with precision and versatility. Featuring the award-winning CoolPeel® treatment and the innovative Moveo technology for smooth, in-motion application",
+                'co2_treatment_image'=> null,
+
+
+                'prp_hair_restoration_title' => "PRP Hair Restoration",
+                'prp_hair_restoration_description' => "PRP Hair Restoration is a non-surgical procedure that leverages your body's own regenerative capabilities to combat hair loss and thinning. By using a concentrated solution of your own platelet-rich plasma, this innovative treatment stimulates hair follicles, promotes natural ",
+                'prp_hair_restoration_image' => "backend/images/prp.png",
+            ],
         ]);
 
     }
