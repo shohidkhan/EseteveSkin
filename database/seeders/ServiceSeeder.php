@@ -269,7 +269,7 @@ class ServiceSeeder extends Seeder
                 'is_process' => false,
                 'is_how_works' => false,
                 'banner_image' => 'backend/images/laser.jpg',
-                'is_others'=> false,
+                'is_others'=> true,
                 'is_others2' => false,
                 'created_at' => now(),
             ],
@@ -1653,10 +1653,10 @@ class ServiceSeeder extends Seeder
 
 
                 //others
-                "others_title" => null,
-                "others_sub_title" => null,
-                "others_image" => null,
-                "others_description" => null,
+                "others_title" => "Let’s Get You Laser-Ready!",
+                "others_sub_title" => "Your First Step Toward Hair-Free Confidence",
+                "others_image" => "backend/images/others.jpg",
+                "others_description" => " Before your first laser hair removal session, we’ll start with a personalized consultation to assess your skin type, hair color, and treatment goals. This ensures the safest, most effective results tailored just for you. You’ll also receive detailed prep instructions — like avoiding sun exposure, shaving the treatment area, and pausing certain skincare products. Our expert team is here to guide you through every step, so you feel informed, confident, and completely ready for your smooth skin journey.",
 
                 // others2
                 "others2_title" => null,

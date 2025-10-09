@@ -371,10 +371,12 @@ class SubServiceDetailsController extends Controller
                      'others_title'=> $request->others_title ?? null,
                      'others_sub_title'=> $request->others_sub_title ?? null,
                      'others_description'=> $request->others_description ?? null,
+                     'others_image'=> $request->hasFile('others_image') ? uploadImage($request->file('others_image'), 'subservice') : (SubServiceDetails::where('sub_service_id', $id)->first()->others_image ?? null),
 
                      'others2_title'=> $request->others_title ?? null,
                      'others2_sub_title'=> $request->others_sub_title ?? null,
                      'others2_description'=> $request->others_description ?? null,
+                     'others2_image'=> $request->hasFile('others_image') ? uploadImage($request->file('others_image'), 'subservice') : (SubServiceDetails::where('sub_service_id', $id)->first()->others2_image ?? null),
             ]);
 
             // FAQ Section

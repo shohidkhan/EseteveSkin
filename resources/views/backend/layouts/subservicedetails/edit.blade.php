@@ -1577,7 +1577,7 @@
                                                     @enderror
                                                 </div>
 
-                                                <div class="col-lg-12 mt-4">
+                                                <div class="col-lg-6 mt-4">
                                                     <label for="others_description"
                                                         class="form-label">Description</label>
                                                     <textarea name="others_description" id="others_description"
@@ -1585,6 +1585,20 @@
                                                         placeholder="Enter {{ $data->name }} description" rows="8"> {{ old('others_description', $data->SubServiceDetails->others_description ?? '') }}</textarea>
                                                     @error('others_description')
                                                         <span class="invalid-feedback" role="alert">
+                                                            <strong>{{ $message }}</strong>
+                                                        </span>
+                                                    @enderror
+                                                </div>
+                                                <div class="col-lg-6 mt-4">
+                                                    <div class="input-style-1">
+                                                        <label for="others_image">Image</label>
+                                                        <input type="file"
+                                                            class="dropify @error('others_image') is-invalid @enderror"
+                                                            name="others_image" id="others_image"
+                                                            data-default-file="@isset($data->SubServiceDetails->others_image){{ asset($data->SubServiceDetails->others_image) }}@endisset" />
+                                                    </div>
+                                                    @error('others_image')
+                                                        <span class="text-danger" role="alert">
                                                             <strong>{{ $message }}</strong>
                                                         </span>
                                                     @enderror
@@ -1625,7 +1639,7 @@
                                                     @enderror
                                                 </div>
 
-                                                <div class="col-lg-12 mt-4">
+                                                <div class="col-lg-6 mt-4">
                                                     <label for="others2_description"
                                                         class="form-label">Description</label>
                                                     <textarea name="others2_description" id="others2_description"
@@ -1633,6 +1647,21 @@
                                                         placeholder="Enter {{ $data->name }} description" rows="8"> {{ old('others2_description', $data->SubServiceDetails->others2_description ?? '') }}</textarea>
                                                     @error('others2_description')
                                                         <span class="invalid-feedback" role="alert">
+                                                            <strong>{{ $message }}</strong>
+                                                        </span>
+                                                    @enderror
+                                                </div>
+
+                                                <div class="col-lg-6 mt-4">
+                                                    <div class="input-style-1">
+                                                        <label for="others2_image">Image</label>
+                                                        <input type="file"
+                                                            class="dropify @error('others2_image') is-invalid @enderror"
+                                                            name="others2_image" id="others2_image"
+                                                            data-default-file="@isset($data->SubServiceDetails->others2_image){{ asset($data->SubServiceDetails->others2_image) }}@endisset" />
+                                                    </div>
+                                                    @error('others2_image')
+                                                        <span class="text-danger" role="alert">
                                                             <strong>{{ $message }}</strong>
                                                         </span>
                                                     @enderror
