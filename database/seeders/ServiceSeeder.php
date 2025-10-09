@@ -254,14 +254,14 @@ class ServiceSeeder extends Seeder
                 'is_benefits' => true,
                 'is_candidate' => false,
                 'is_procedure' => false,
-                'is_result' => false,
+                'is_result' => true,
                 'is_faq' => true,
                 'is_difference' => false,
                 'is_consultation' => false,
                 'is_option' => false,
                 'is_after_before' => false,
                 'is_recovery' => false,
-                'is_choose' => false,
+                'is_choose' => true,
                 'is_testimonial' => false,
                 'is_treatment' => true,
                 'is_technology' => false,
@@ -287,20 +287,20 @@ class ServiceSeeder extends Seeder
                 'is_benefits' => true,
                 'is_candidate' => false,
                 'is_procedure' => false,
-                'is_result' => false,
+                'is_result' => true,
                 'is_faq' => true,
                 'is_difference' => false,
                 'is_consultation' => false,
                 'is_option' => false,
                 'is_after_before' => false,
                 'is_recovery' => false,
-                'is_choose' => false,
+                'is_choose' => true,
                 'is_testimonial' => false,
                 'is_treatment' => true,
                 'is_technology' => false,
                 'is_versa' => false,
                 'is_process' => false,
-                'is_how_works' => false,
+                'is_how_works' => true,
                 'banner_image' => 'backend/images/lift.jpg',
                 'is_others'=> false,
                 'is_others2' => false,
@@ -320,20 +320,20 @@ class ServiceSeeder extends Seeder
                 'is_benefits' => true,
                 'is_candidate' => false,
                 'is_procedure' => false,
-                'is_result' => false,
+                'is_result' => true,
                 'is_faq' => true,
                 'is_difference' => false,
                 'is_consultation' => false,
                 'is_option' => false,
                 'is_after_before' => false,
                 'is_recovery' => false,
-                'is_choose' => false,
+                'is_choose' => true,
                 'is_testimonial' => false,
                 'is_treatment' => true,
                 'is_technology' => false,
                 'is_versa' => false,
                 'is_process' => false,
-                'is_how_works' => false,
+                'is_how_works' => true,
                 'banner_image' => 'backend/images/dye.jpg',
                 'is_others'=> false,
                 'is_others2' => false,
@@ -1576,9 +1576,9 @@ class ServiceSeeder extends Seeder
                 "procedure_image" =>null,
 
                 //result
-                "result_title" =>null,
-                "result_sub_title" => null,
-                "result_description" => null,
+                "result_title" =>"Results That Speak for Themselves",
+                "result_sub_title" => "nullPost-Treatment Results & Care",
+                "result_description" => "At Esteves Aesthetics & Med Spa, our clients enjoy real, visible transformations — smoother skin, reduced hair growth, and long-lasting confidence with every session. Backed by advanced laser technology and a personalized approach, our results are not only seen but truly felt.",
                 "result_image" => null,
 
                 //consultation
@@ -1606,10 +1606,12 @@ class ServiceSeeder extends Seeder
                 "recovery_description" => null,
 
                 // choose
-                "choose_title" =>null,
-                "choose_sub_title" => null,
-                "choose_image" => null,
-                "choose_description" => null,
+                "choose_title" =>"Advanced Technology. Real Results.",
+                "choose_sub_title" => "Why Choose Esteves Aesthetics",
+                "choose_image" => "backend/images/why_choose.jpg",
+                "choose_description" => "At Esteves Aesthetics & Med Spa, we combine medical-grade technology with personalized care to deliver laser hair removal treatments that are safe, effective, and tailored to your unique needs. Our licensed professionals have advanced training in laser treatments, ensuring you receive optimal results with minimal discomfort and downtime.
+
+                We don’t believe in one-size-fits-all beauty. That’s why every treatment begins with a thorough consultation, so we can assess your skin type, hair density, and goals to create a plan that works for you. Whether you're treating a small area or going full body, you'll experience precision, comfort, and professionalism from start to finish.",
 
                 //treatment
                 "treatment_title" => "Tailored Hair Removal Coverage",
@@ -1694,9 +1696,9 @@ class ServiceSeeder extends Seeder
                 "procedure_image" =>null,
 
                 //result
-                "result_title" =>null,
-                "result_sub_title" => null,
-                "result_description" => null,
+                "result_title" =>"Results That Speak for Themselves",
+                "result_sub_title" => "nullPost-Treatment Results & Care",
+                "result_description" => "At Esteves Aesthetics & Med Spa, our clients enjoy real, visible transformations — smoother skin, reduced hair growth, and long-lasting confidence with every session. Backed by advanced laser technology and a personalized approach, our results are not only seen but truly felt.",
                 "result_image" => null,
 
                 //consultation
@@ -1724,10 +1726,12 @@ class ServiceSeeder extends Seeder
                 "recovery_description" => null,
 
                 // choose
-                "choose_title" =>null,
-                "choose_sub_title" => null,
-                "choose_image" => null,
-                "choose_description" => null,
+                "choose_title" =>"Advanced Technology. Real Results.",
+                "choose_sub_title" => "Why Choose Esteves Aesthetics",
+                "choose_image" => "backend/images/why_choose.jpg",
+                "choose_description" => "At Esteves Aesthetics & Med Spa, we combine medical-grade technology with personalized care to deliver laser hair removal treatments that are safe, effective, and tailored to your unique needs. Our licensed professionals have advanced training in laser treatments, ensuring you receive optimal results with minimal discomfort and downtime.
+
+                We don’t believe in one-size-fits-all beauty. That’s why every treatment begins with a thorough consultation, so we can assess your skin type, hair density, and goals to create a plan that works for you. Whether you're treating a small area or going full body, you'll experience precision, comfort, and professionalism from start to finish.",
 
                 //treatment
                 "treatment_title" => "The ClearLift Difference",
@@ -1762,7 +1766,7 @@ class ServiceSeeder extends Seeder
                  //how_works
                 "how_works_title" => "ClearLift Laser Treatment",
                 "how_works_sub_title" => "How Does It Work",
-                "how_works_image" => null,
+                "how_works_image" => "backend/images/others.jpg",
                 "how_works_description" => "ClearLift delivers short, powerful bursts of light energy into the dermis using a non-ablative Q-switched Nd:YAG laser, which stimulates natural collagen production without harming the top layer of skin. The result is firmer, younger-looking skin with reduced wrinkles, fine lines, pigmentation, and more — all achieved safely and comfortably.",
 
                 //testimonial
@@ -1773,7 +1777,7 @@ class ServiceSeeder extends Seeder
                 "others_title" => null,
                 "others_sub_title" => null,
                 "others_image" => null,
-                "others_description" => null,
+                "others_description" =>null,
 
                 // others2
                 "others2_title" => null,
@@ -1809,9 +1813,9 @@ class ServiceSeeder extends Seeder
                 "procedure_image" =>null,
 
                 //result
-                "result_title" =>null,
-                "result_sub_title" => null,
-                "result_description" => null,
+                "result_title" =>"Results That Speak for Themselves",
+                "result_sub_title" => "nullPost-Treatment Results & Care",
+                "result_description" => "At Esteves Aesthetics & Med Spa, our clients enjoy real, visible transformations — smoother skin, reduced hair growth, and long-lasting confidence with every session. Backed by advanced laser technology and a personalized approach, our results are not only seen but truly felt.",
                 "result_image" => null,
 
                 //consultation
@@ -1839,10 +1843,12 @@ class ServiceSeeder extends Seeder
                 "recovery_description" => null,
 
                 // choose
-                "choose_title" =>null,
-                "choose_sub_title" => null,
-                "choose_image" => null,
-                "choose_description" => null,
+                "choose_title" =>"Advanced Technology. Real Results.",
+                "choose_sub_title" => "Why Choose Esteves Aesthetics",
+                "choose_image" => "backend/images/why_choose.jpg",
+                "choose_description" => "At Esteves Aesthetics & Med Spa, we combine medical-grade technology with personalized care to deliver laser hair removal treatments that are safe, effective, and tailored to your unique needs. Our licensed professionals have advanced training in laser treatments, ensuring you receive optimal results with minimal discomfort and downtime.
+
+                We don’t believe in one-size-fits-all beauty. That’s why every treatment begins with a thorough consultation, so we can assess your skin type, hair density, and goals to create a plan that works for you. Whether you're treating a small area or going full body, you'll experience precision, comfort, and professionalism from start to finish.",
 
                 //treatment
                 "treatment_title" => "The ClearLift Difference",
@@ -1877,7 +1883,7 @@ class ServiceSeeder extends Seeder
                 //how_works
                 "how_works_title" => "ClearLift Laser Treatment",
                 "how_works_sub_title" => "How Does It Work",
-                "how_works_image" => null,
+                "how_works_image" => "backend/images/others.jpg",
                 "how_works_description" => "ClearLift delivers short, powerful bursts of light energy into the dermis using a non-ablative Q-switched Nd:YAG laser, which stimulates natural collagen production without harming the top layer of skin. The result is firmer, younger-looking skin with reduced wrinkles, fine lines, pigmentation, and more — all achieved safely and comfortably.",
 
                 //testimonial
@@ -1885,9 +1891,9 @@ class ServiceSeeder extends Seeder
                 "testimonial_sub_title" => null,
 
 
-                //others
+               //others
                 "others_title" => null,
-                "others_sub_title" => null,
+                "others_sub_title" =>null,
                 "others_image" => null,
                 "others_description" => null,
 
@@ -1985,15 +1991,15 @@ class ServiceSeeder extends Seeder
                 "technology_description" => null,
 
                 //process
-                "process_title" => null,
-                "process_sub_title" =>  null,
-                "process_image" => null,
-                "process_description" => null,
+                "process_title" => "Our Laser Nail Therapy ",
+                "process_sub_title" =>  "Treatment Process",
+                "process_image" => "backend/images/process.png",
+                "process_description" => "At Esteves Aesthetics, we believe in making your treatment experience as smooth and effective as possible. Your journey begins with a personalized consultation to assess the condition of your nails and determine if laser therapy is the right solution for you. During the treatment, a specialized laser device targets and penetrates the nail bed, destroying the fungus without harming the surrounding skin or tissue. The procedure is quick, comfortable, and requires no downtime, allowing you to return to your day immediately. With each session, you'll be one step closer to healthier, clearer nails — and our expert team will be with you every step of the way to ensure optimal results and care.",
 
                 //how_works
                 "how_works_title" => "ClearLift Laser Treatment",
                 "how_works_sub_title" => "How Does It Work",
-                "how_works_image" => null,
+                "how_works_image" => "backend/images/others.jpg",
                 "how_works_description" => "ClearLift delivers short, powerful bursts of light energy into the dermis using a non-ablative Q-switched Nd:YAG laser, which stimulates natural collagen production without harming the top layer of skin. The result is firmer, younger-looking skin with reduced wrinkles, fine lines, pigmentation, and more — all achieved safely and comfortably.",
 
                 //testimonial
@@ -2001,10 +2007,10 @@ class ServiceSeeder extends Seeder
                 "testimonial_sub_title" => null,
 
                 //others
-                "others_title" => null,
-                "others_sub_title" => null,
-                "others_image" => null,
-                "others_description" => null,
+                "others_title" => "Let’s Get You Laser-Ready!",
+                "others_sub_title" => "Your First Step Toward Hair-Free Confidence",
+                "others_image" => "backend/images/others.jpg",
+                "others_description" => " Before your first laser hair removal session, we’ll start with a personalized consultation to assess your skin type, hair color, and treatment goals. This ensures the safest, most effective results tailored just for you. You’ll also receive detailed prep instructions — like avoiding sun exposure, shaving the treatment area, and pausing certain skincare products. Our expert team is here to guide you through every step, so you feel informed, confident, and completely ready for your smooth skin journey.",
 
                 // others2
                 "others2_title" => null,
