@@ -4,7 +4,10 @@ namespace App\Http\Controllers\Api\Cart;
 
 use App\Http\Controllers\Controller;
 use App\Models\Cart;
+use App\Models\Coupon;
+use App\Models\Order;
 use App\Traits\ApiResponse;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 
@@ -73,5 +76,39 @@ class CartController extends Controller
         $cart->delete();
 
         return $this->success([], 'Product cart deleted successfully.', 200);
+    }
+
+    public function applyCoupon(Request $request){
+        $validator = Validator::make($request->all(), [
+            'coupon_code' => 'required',
+            'sub_total' => 'required|numeric',
+        ]);
+
+        if ($validator->fails()) {
+            return $this->error($validator->errors(), $validator->errors()->first(), 404);
+        }
+
+        $alreadyAppliedCoupon = Order::where('user_id',auth()->user()->id)->where('coupon_code', $request->coupon_code)->exists();
+
+        if($alreadyAppliedCoupon) return $this->error([], 'Coupon code already applied', 422);
+
+        $coupon = Coupon::where('code', $request->coupon_code)->first();
+
+        if (!$coupon) return $this->error([], 'Coupon code in invalid', 404);
+
+        if(Carbon::parse($coupon->expires_at)->isPast()) return $this->error([], 'Coupon code is expired', 422);
+
+
+
+        $code =  $request->string('coupon_code');
+        $sub_total = $request->integer('sub_total');
+        $discount = 0;
+        if($coupon->type == 'fixed'){
+            $discount = $coupon->amount;
+        }else{
+            $discount = $sub_total * $coupon->amount / 100;
+        }
+
+        return $this->success(['code' => $code, 'sub_total' => $sub_total, 'discount' => (int) $discount], 'Coupon code applied successfully.', 200);
     }
 }

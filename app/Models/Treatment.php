@@ -12,4 +12,14 @@ class Treatment extends Model
     {
         return $this->belongsTo(Category::class, 'category_id');
     }
+
+    public function packages()
+    {
+        return $this->hasMany(Package::class, 'treatment_id');
+    }
+
+    public function bookItems()
+    {
+        return $this->hasMany(BookItem::class, 'treatment_id');
+    }
 }

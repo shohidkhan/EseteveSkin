@@ -4,18 +4,22 @@ use App\Http\Controllers\Api\AfterBefore\AfterBeforeGalleryController;
 use App\Http\Controllers\Api\Auth\LoginController;
 use App\Http\Controllers\Api\Auth\RegisterController;
 use App\Http\Controllers\Api\Blo\BlogController;
+use App\Http\Controllers\Api\BookingController;
 use App\Http\Controllers\Api\Cart\CartController;
 use App\Http\Controllers\Api\CMS\HomeController;
 use App\Http\Controllers\Api\ConditionTreat\ConditionTreatController;
 use App\Http\Controllers\Api\ContactController;
 use App\Http\Controllers\Api\DynamicPageController;
 use App\Http\Controllers\Api\FaqController;
+use App\Http\Controllers\Api\PackageController;
+use App\Http\Controllers\Api\ProductCheckoutController;
 use App\Http\Controllers\Api\ServiceContent\ServiceContentController;
 use App\Http\Controllers\Api\SitesettingController;
 use App\Http\Controllers\Api\SocialAuthController;
 use App\Http\Controllers\Api\SocialLinkController;
 use App\Http\Controllers\Api\SystemSettingController;
 use App\Http\Controllers\Api\Testimonial\TestimonialController;
+use App\Http\Controllers\Api\TreatmentController;
 use App\Http\Controllers\Api\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -88,6 +92,17 @@ Route::group(['middleware' => ['jwt.verify']], function () {
         Route::post('/add-cart', 'store');
         Route::post('/update-cart/{id}', 'update');
         Route::post('/delete-cart/{id}', 'destroy');
+        Route::post("/coupon-apply", "applyCoupon");
+    });
+
+
+    Route::controller(ProductCheckoutController::class)->group(function () {
+       Route::post("/product/checkout", "productCheckout");
+    });
+
+
+    Route::controller(BookingController::class)->group(function () {
+        Route::post('/booking', 'booking');
     });
 });
 
@@ -109,3 +124,7 @@ Route::post('/contact-us', [ContactController::class, 'contactUs']);
 
 Route::get("/system-settings",[SystemSettingController::class,'index']);
 Route::get("/social-media",[SystemSettingController::class,'socialMedia']);
+Route::get("/categories",[TreatmentController::class,'index']);
+Route::get("/treatments",[TreatmentController::class,'treatments']);
+Route::get("/packages",[PackageController::class,'index']);
+Route::get("/package/{id}/details",[PackageController::class,'getDetails']);

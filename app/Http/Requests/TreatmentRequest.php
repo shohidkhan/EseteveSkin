@@ -21,13 +21,22 @@ class TreatmentRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
+        $rules = [
             'treatment_name' => 'required|string|max:255',
             'treatment_description' => 'nullable|string',
-            'treatment_image' => 'required|image|mimes:jpeg,png,jpg,gif,svg',
             'category_id' => 'required|exists:categories,id',
-            'price' =>  'required|numeric',
-            'duration' =>  'required|numeric',
+            'price' => 'required|numeric',
+            'duration' => 'required|numeric',
         ];
+
+        // Make image required only on create
+        if ($this->isMethod('post')) {
+            $rules['treatment_image'] = 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048';
+        } else {
+            $rules['treatment_image'] = 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048';
+        }
+
+        return $rules;
     }
+
 }

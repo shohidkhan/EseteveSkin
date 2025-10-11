@@ -23,8 +23,8 @@ class TreatmentController extends Controller
             return DataTables::of($data)
                 ->addIndexColumn()
                 ->addColumn('treatment_image', function ($data) {
-                    dd($data->treatment_image);
-                    return '<img src="'.asset($data->treatment_image).'" class="img-fluid object-fit-cover" style="width: 70px; " alt="blog Image">';
+                    $image  = $data->treatment_image;
+                    return $image ?'<img src="'.asset($image).'" class="img-fluid object-fit-cover" style="width: 70px; " alt="blog Image">': 'Image Not Found.';
                 })
                 ->addColumn('treatment_description', function ($data) {
                     $page_content = $data->treatment_description;
@@ -48,7 +48,7 @@ class TreatmentController extends Controller
                 })
                 ->addColumn('action', function ($data) {
                     return '<div class="text-center"><div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
-                                <a href="'.route('admin.blog.edit', ['blog' => $data->id]).'" class="text-white btn btn-primary" title="Edit">
+                                <a href="'.route('admin.treatment.edit', ['id' => $data->id]).'" class="text-white btn btn-primary" title="Edit">
                                     <i class="bi bi-pencil"></i>
                                 </a>
                                 <a href="#" onclick="showDeleteConfirm('.$data->id.')" type="button" class="text-white btn btn-danger" title="Delete">
@@ -89,6 +89,85 @@ class TreatmentController extends Controller
         ]);
 
         return redirect()->route('admin.treatment.index')->with('t-success', 'Treatment created successfully.');
+    }
+
+    public function edit($id){
+        $data = Treatment::findOrFail($id);
+        $categories  = Category::all();
+        return view('backend.layouts.treatment.edit',compact('data','categories'));
+    }
+
+
+    public function update(TreatmentRequest $request, $id){
+        $validated = $request->validated();
+
+        $data = Treatment::find($id);
+
+        $imageName = null;
+
+        if($request->hasFile('treatment_image')) {
+            if($data->treatment_image){
+                $previousImagePath = public_path($data->treatment_image);
+                if(file_exists($previousImagePath)){
+                    unlink($previousImagePath);
+                }
+            }
+            $imageName = uploadImage($request->file('treatment_image'), 'treatments');
+        } else {
+            $imageName = $data->treatment_image;
+        }
+
+        $data->update([
+            'category_id' => $validated['category_id'],
+            'treatment_name' => $validated['treatment_name'],
+            'treatment_description' => $validated['treatment_description'],
+            'price' => $validated['price'],
+            'duration' => $validated['duration'],
+            'treatment_image' => $imageName,
+        ]);
+
+        return redirect()->route('admin.treatment.index')->with('t-success', 'Treatment updated successfully.');
+    }
+
+      public function destroy($id){
+        $data = Treatment::findOrFail($id);
+        if($data->treatment_image){
+            $previousImagePath = public_path($data->treatment_image);
+            if(file_exists($previousImagePath)){
+                unlink($previousImagePath);
+            }
+        }
+        $data->delete();
+        return response()->json([
+                'success' => true,
+                'message' => 'Deleted Successfully.',
+                'data' => $data,
+            ]);
+    }
+
+
+    public function statusChange(int $id)
+    {
+        $data = Treatment::findOrFail($id);
+        if ($data->status == 'inactive') {
+            $data->status = 'active';
+            $data->save();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Published Successfully.',
+                'data' => $data,
+            ]);
+        } else {
+            $data->status = 'inactive';
+            $data->save();
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Unpublished Successfully.',
+                'data' => $data,
+            ]);
+        }
     }
 
 }

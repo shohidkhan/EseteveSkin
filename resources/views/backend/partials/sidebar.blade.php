@@ -197,6 +197,23 @@
                     </a>
                 </div>
                 <div class="menu-item">
+                    <a class="menu-link {{ request()->routeIs('admin.package.*') ? 'active' : '' }}"
+                        href="{{ route('admin.package.index') }}">
+                        <span class="menu-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" width="24"
+                                height="24" stroke-width="2">
+                                <path
+                                    d="M19.875 6.27c.7 .398 1.13 1.143 1.125 1.948v7.284c0 .809 -.443 1.555 -1.158 1.948l-6.75 4.27a2.269 2.269 0 0 1 -2.184 0l-6.75 -4.27a2.225 2.225 0 0 1 -1.158 -1.948v-7.285c0 -.809 .443 -1.554 1.158 -1.947l6.75 -3.98a2.33 2.33 0 0 1 2.25 0l6.75 3.98h-.033z">
+                                </path>
+                                <path d="M12 16v.01"></path>
+                                <path d="M12 13a2 2 0 0 0 .914 -3.782a1.98 1.98 0 0 0 -2.414 .483"></path>
+                            </svg>
+                        </span>
+                        <span class="menu-title">Packages</span>
+                    </a>
+                </div>
+                <div class="menu-item">
                     <a class="menu-link {{ request()->routeIs('admin.coupon.*') ? 'active' : '' }}"
                         href="{{ route('admin.coupon.index') }}">
                         <span class="menu-icon">
@@ -213,6 +230,33 @@
                         <span class="menu-title">COUPON</span>
                     </a>
                 </div>
+                <div class="menu-item">
+                    <a class="menu-link {{ request()->routeIs('admin.product-order.*') ? 'active' : '' }}"
+                        href="{{ route('admin.product-order.index') }}">
+                        <span class="menu-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" width="24"
+                                height="24" stroke-width="2">
+                                <path
+                                    d="M19.875 6.27c.7 .398 1.13 1.143 1.125 1.948v7.284c0 .809 -.443 1.555 -1.158 1.948l-6.75 4.27a2.269 2.269 0 0 1 -2.184 0l-6.75 -4.27a2.225 2.225 0 0 1 -1.158 -1.948v-7.285c0 -.809 .443 -1.554 1.158 -1.947l6.75 -3.98a2.33 2.33 0 0 1 2.25 0l6.75 3.98h-.033z">
+                                </path>
+                                <path d="M12 16v.01"></path>
+                                <path d="M12 13a2 2 0 0 0 .914 -3.782a1.98 1.98 0 0 0 -2.414 .483"></path>
+                            </svg>
+                        </span>
+                        <span class="menu-title">
+                            Product Order
+                            @php
+                                $newOrders = App\Models\Order::where('is_read', '=', '0')->count();
+                            @endphp
+                            @if ($newOrders > 0)
+                                <span id="order-badge" class="badge bg-danger ms-2 text-white"
+                                    style="font-size: 0.75rem;">{{ $newOrders }}</span>
+                            @endif
+                        </span>
+                    </a>
+                </div>
+
                 <div class="menu-item">
                     <a class="menu-link {{ request()->routeIs('admin.contact.*') ? 'active' : '' }}"
                         href="{{ route('admin.contact.index') }}">

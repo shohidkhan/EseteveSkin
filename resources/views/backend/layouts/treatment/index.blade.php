@@ -110,26 +110,26 @@
                             {
                                 data: 'treatment_name',
                                 name: 'treatment_name',
-                                orderable: true,
+                                orderable: false,
                                 searchable: true
                             },
                             {
                                 data: 'category_id',
                                 name: 'category_id',
-                                orderable: true,
+                                orderable: false,
                                 searchable: true
                             },
                             {
-                                data: 'image',
-                                name: 'image',
-                                orderable: true,
-                                searchable: true
+                                data: 'treatment_image',
+                                name: 'treatment_image',
+                                orderable: false,
+                                searchable: false
                             },
                             {
                                 data: 'treatment_description',
                                 name: 'treatment_description',
-                                orderable: true,
-                                searchable: true
+                                orderable: false,
+                                searchable: false
                             },
                             {
                                 data: 'price',

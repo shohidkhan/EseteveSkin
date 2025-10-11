@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\ProductCheckoutController;
 use App\Http\Controllers\Web\Frontend\HomeController;
 use App\Http\Controllers\Web\Frontend\PageController;
 use App\Http\Controllers\Web\Frontend\ResetController;
@@ -16,3 +17,8 @@ Route::get('/', [HomeController::class, 'index'])->name('welcome');
 
 // Dynamic Page
 Route::get('/page/privacy-and-policy', [PageController::class, 'privacyAndPolicy'])->name('dynamicPage.privacyAndPolicy');
+
+// product
+
+Route::get('/product-checkout-success',[ProductCheckoutController::class,'productCheckoutSuccess'])->name('product.checkout.success');
+Route::get('/product-checkout-cancel',[ProductCheckoutController::class,'productCheckoutCancel'])->name('product.checkout.cancel');

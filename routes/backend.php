@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\ProductCheckoutController;
 use App\Http\Controllers\Web\Backend\About\AboutController;
 use App\Http\Controllers\Web\Backend\AfterBeforeCategory\AfterBeforeCategoryController;
 use App\Http\Controllers\Web\Backend\AfterBeforeController;
@@ -19,7 +20,9 @@ use App\Http\Controllers\Web\Backend\Contact\ContactController;
 use App\Http\Controllers\Web\Backend\CouponController;
 use App\Http\Controllers\Web\Backend\DashboardController;
 use App\Http\Controllers\Web\Backend\FaqController;
+use App\Http\Controllers\Web\Backend\Package\PackageController;
 use App\Http\Controllers\Web\Backend\ProductController;
+use App\Http\Controllers\Web\Backend\ProductOrder\ProductOrderController;
 use App\Http\Controllers\Web\Backend\Service\ServiceController;
 use App\Http\Controllers\Web\Backend\SubService\SubServiceController;
 use App\Http\Controllers\Web\Backend\SubServiceDetails\SubServiceDetailsController;
@@ -254,7 +257,19 @@ Route::controller(TreatmentController::class)->prefix('/treatment')->name('admin
     Route::get('/create', 'create')->name('create');
     Route::post('/store', 'store')->name('store');
     Route::get('/edit/{id}', 'edit')->name('edit');
-    Route::post('/update/{id}', 'update')->name('update');
+    Route::put('/update/{id}', 'update')->name('update');
     Route::post('/status/{id}', 'statusChange')->name('status_change');
     Route::delete('/destroy/{id}', 'destroy')->name('destroy');
+});
+
+
+Route::resource('package', PackageController::class)->names('admin.package');
+Route::post('/package/status_change/{id}', [PackageController::class, 'change_status'])->name('admin.package.status_change');
+Route::get("/package/treatment/{id}",[PackageController::class,'getTreatment'])->name('admin.package.treatment');
+
+Route::controller(ProductOrderController::class)->prefix('/product-order')->name('admin.product-order.')->group(function () {
+   Route::get('/', 'index')->name('index');
+   Route::get("/edit/{id}",'edit')->name('edit');
+   Route::put("/update/{id}",'update')->name('update');
+   Route::delete("/destroy/{id}",'destroy')->name('destroy');
 });

@@ -20,6 +20,9 @@
     width: 100%;
     border-radius: 50%;
 }
+.unread-order {
+    background-color: #fff8e1 !important; /* light yellow */
+}
 
 .settings-card-1 .profile-info .profile-image .update-image {
     position: absolute;

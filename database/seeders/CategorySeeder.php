@@ -14,7 +14,11 @@ class CategorySeeder extends Seeder
     {
         Category::insert([
             [
-                'name' => 'Health & Wellness',
+                'name' => 'CONSULTATION',
+                'created_at' => now(),
+            ],
+            [
+                'name' => 'COSMETIC PROCEDURES',
                 'created_at' => now(),
             ],
             [
@@ -22,11 +26,7 @@ class CategorySeeder extends Seeder
                 'created_at' => now(),
             ],
             [
-                'name' => 'SKINCARE TREATMENTS',
-                'created_at' => now(),
-            ],
-            [
-                'name' => 'WELLNESS SERVICES',
+                'name' => 'IV INFUSIONS',
                 'created_at' => now(),
             ],
             [
@@ -34,15 +34,29 @@ class CategorySeeder extends Seeder
                 'created_at' => now(),
             ],
             [
-                'name' => 'Iv infusions',
+                'name' => 'LASER TREATMENTS',
                 'created_at' => now(),
             ],
+             [
+                'name' => 'RADIO FREQUENCY MICRONEEDLING',
+                'created_at' => now(),
+            ],
+            [
+                'name' => 'SKIN RESURFACING TIGHTENING',
+                'created_at' => now(),
+            ],
+
+            [
+                'name' => 'SKINCARE TREATMENTS',
+                'created_at' => now(),
+            ],
+
             [
                 'name' => 'TATTOO REMOVAL',
                 'created_at' => now(),
             ],
             [
-                'name' => 'RADIO FREQUENCY',
+                'name' => 'WELLNESS SERVICES',
                 'created_at' => now(),
             ],
         ]);
