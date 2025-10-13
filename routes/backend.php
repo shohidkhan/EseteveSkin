@@ -27,6 +27,7 @@ use App\Http\Controllers\Web\Backend\Service\ServiceController;
 use App\Http\Controllers\Web\Backend\SubService\SubServiceController;
 use App\Http\Controllers\Web\Backend\SubServiceDetails\SubServiceDetailsController;
 use App\Http\Controllers\Web\Backend\Testimonial\TestimonialController;
+use App\Http\Controllers\Web\Backend\TimeSlot\TimeSlotController;
 use App\Http\Controllers\Web\Backend\Treatment\TreatmentController;
 use Illuminate\Support\Facades\Route;
 
@@ -273,3 +274,6 @@ Route::controller(ProductOrderController::class)->prefix('/product-order')->name
    Route::put("/update/{id}",'update')->name('update');
    Route::delete("/destroy/{id}",'destroy')->name('destroy');
 });
+
+
+Route::resource('/time-slot', TimeSlotController::class)->names('admin.time-slot');

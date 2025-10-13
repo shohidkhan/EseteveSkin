@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Database\Seeders\CMSSeeder;
+use Database\Seeders\TimeSlotSeeder;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -29,5 +30,6 @@ class DatabaseSeeder extends Seeder
         $this->call(CMSSeeder::class);
         $this->call(TreatmentSeeder::class);
         $this->call(ProductSeeder::class);
+        $this->call(TimeSlotSeeder::class);
     }
 }
