@@ -105,7 +105,8 @@ class TimeSlotController extends Controller
      */
     public function destroy(string $id)
     {
-        $data = TimeSlot::find($id);
+        $data = TimeSlot::with('availabilities')->find($id);
+        $data->availabilities()->detach();
         $data->delete();
 
         return response()->json([

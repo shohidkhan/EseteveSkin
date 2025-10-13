@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\ProductCheckoutController;
+use App\Http\Controllers\Api\ServiceBookingController;
 use App\Http\Controllers\Web\Frontend\HomeController;
 use App\Http\Controllers\Web\Frontend\PageController;
 use App\Http\Controllers\Web\Frontend\ResetController;
@@ -22,3 +23,6 @@ Route::get('/page/privacy-and-policy', [PageController::class, 'privacyAndPolicy
 
 Route::get('/product-checkout-success',[ProductCheckoutController::class,'productCheckoutSuccess'])->name('product.checkout.success');
 Route::get('/product-checkout-cancel',[ProductCheckoutController::class,'productCheckoutCancel'])->name('product.checkout.cancel');
+
+Route::get('/service-checkout-success',[ServiceBookingController::class,'serviceCheckoutSuccess'])->name('service.checkout.success');
+Route::get('/service-checkout-cancel',[ServiceBookingController::class,'serviceCheckoutCancel'])->name('service.checkout.cancel');

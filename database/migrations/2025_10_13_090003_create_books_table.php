@@ -16,7 +16,10 @@ return new class extends Migration
             $table->unsignedBigInteger('user_id');
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
             $table->string('payment_method');
+            $table->decimal('sub_total_amount', 10, 2);
+            $table->decimal('discount_amount', 10, 2);
             $table->decimal('total_amount', 10, 2);
+            $table->string('coupon_code')->nullable();
             $table->enum('payment_status',['paid', 'unpaid'])->default('unpaid');
             $table->boolean('is_read')->default(false);
             $table->enum('status',['pending', 'booked', 'canceled','completed','running'])->default('pending');

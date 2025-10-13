@@ -31,5 +31,7 @@ class DatabaseSeeder extends Seeder
         $this->call(TreatmentSeeder::class);
         $this->call(ProductSeeder::class);
         $this->call(TimeSlotSeeder::class);
+        $this->call(AvailabilitySeeder::class);
+        $this->call(AvailabilitySlotSeeder::class);
     }
 }

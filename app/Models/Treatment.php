@@ -22,4 +22,9 @@ class Treatment extends Model
     {
         return $this->hasMany(BookItem::class, 'treatment_id');
     }
+
+    public function availabilities()
+    {
+        return $this->hasMany(Availability::class, 'treatment_id');
+    }
 }

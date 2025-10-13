@@ -17,8 +17,14 @@ return new class extends Migration
             $table->foreign('book_id')->references('id')->on('books')->onDelete('cascade');
             $table->unsignedBigInteger('treatment_id');
             $table->foreign('treatment_id')->references('id')->on('treatments')->onDelete('cascade');
-            $table->date('booking_date');
-            $table->time('booking_time');
+            $table->unsignedBigInteger('availability_id');
+            $table->foreign('availability_id')->references('id')->on('availabilities')->onDelete('cascade');
+            $table->unsignedBigInteger('time_slot_id');
+            $table->foreign('time_slot_id')->references('id')->on('time_slots')->onDelete('cascade');
+            $table->text('details')->nullable();
+            $table->integer('duration');
+            $table->time('start_time');
+            $table->time('end_time');
             $table->timestamps();
         });
     }

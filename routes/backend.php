@@ -5,6 +5,7 @@ use App\Http\Controllers\Web\Backend\About\AboutController;
 use App\Http\Controllers\Web\Backend\AfterBeforeCategory\AfterBeforeCategoryController;
 use App\Http\Controllers\Web\Backend\AfterBeforeController;
 use App\Http\Controllers\Web\Backend\AfterBeforeGallery\AfterBeforeGalleryController;
+use App\Http\Controllers\Web\Backend\Availability\AvailabilityController;
 use App\Http\Controllers\Web\Backend\Blog\BlogController;
 use App\Http\Controllers\Web\Backend\Category\CategoryController;
 use App\Http\Controllers\Web\Backend\CMS\BannerController;
@@ -277,3 +278,4 @@ Route::controller(ProductOrderController::class)->prefix('/product-order')->name
 
 
 Route::resource('/time-slot', TimeSlotController::class)->names('admin.time-slot');
+Route::resource('/availability', AvailabilityController::class)->names('admin.availability');
