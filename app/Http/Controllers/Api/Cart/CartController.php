@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\Cart;
 
 use App\Http\Controllers\Controller;
+use App\Models\Book;
 use App\Models\Cart;
 use App\Models\Coupon;
 use App\Models\Order;
@@ -88,9 +89,11 @@ class CartController extends Controller
             return $this->error($validator->errors(), $validator->errors()->first(), 404);
         }
 
-        $alreadyAppliedCoupon = Order::where('user_id',auth()->user()->id)->where('coupon_code', $request->coupon_code)->exists();
+        $alreadyAppliedCouponProduct = Order::where('user_id',auth()->user()->id)->where('coupon_code', $request->coupon_code)->exists();
+        $alreadyAppliedCouponService = Book::where('user_id',auth()->user()->id)->where('coupon_code', $request->coupon_code)->exists();
 
-        if($alreadyAppliedCoupon) return $this->error([], 'Coupon code already applied', 422);
+
+        if($alreadyAppliedCouponProduct || $alreadyAppliedCouponService) return $this->error([], 'Coupon code already applied', 422);
 
         $coupon = Coupon::where('code', $request->coupon_code)->first();
 

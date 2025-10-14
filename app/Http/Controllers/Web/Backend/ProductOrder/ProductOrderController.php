@@ -68,6 +68,7 @@ class ProductOrderController extends Controller
     public function edit($id)
     {
         $data = Order::with('user','orderItems','user.billingAddress','orderItems.product')->find($id);
+        // return $data;
         $data->update(['is_read' => 1]);
         return view('backend.layouts.product-order.edit', compact('data'));
     }

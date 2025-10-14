@@ -23,8 +23,6 @@ class ProductCheckoutController extends Controller
     }
 
     public function productCheckout(Request $request){
-
-
         $validator = Validator::make($request->all(), [
             'total_amount' => 'required|numeric',
             'sub_total_amount' => 'required|numeric',
@@ -45,6 +43,12 @@ class ProductCheckoutController extends Controller
             return $this->error($validator->errors(), $validator->errors()->first(), 422);
         }
         // Billing Address
+
+        $carts = Cart::with('product')->where('user_id', auth()->user()->id)->get();
+
+        if($carts->isEmpty()){
+            return $this->error([], 'Cart is empty', 200);
+        }
 
         // return $request->success_redirect_url;
 

@@ -17,4 +17,14 @@ class BookItem extends Model
     {
         return $this->belongsTo(Treatment::class,'treatment_id','id');
     }
+
+    public function availability()
+    {
+        return $this->belongsTo(Availability::class,'availability_id','id');
+    }
+
+    public function timeSlot()
+    {
+        return $this->belongsTo(TimeSlot::class,'time_slot_id','id');
+    }
 }
