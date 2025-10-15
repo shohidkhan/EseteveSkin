@@ -1,5 +1,5 @@
 @extends('backend.app')
-@section('title', 'Order Details')
+@section('title', 'Service Details')
 
 @section('content')
     <div class="container my-5">
