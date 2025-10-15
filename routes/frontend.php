@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\BookPackageController;
 use App\Http\Controllers\Api\ProductCheckoutController;
 use App\Http\Controllers\Api\ServiceBookingController;
 use App\Http\Controllers\Web\Frontend\HomeController;
@@ -26,3 +27,6 @@ Route::get('/product-checkout-cancel',[ProductCheckoutController::class,'product
 
 Route::get('/service-checkout-success',[ServiceBookingController::class,'serviceCheckoutSuccess'])->name('service.checkout.success');
 Route::get('/service-checkout-cancel',[ServiceBookingController::class,'serviceCheckoutCancel'])->name('service.checkout.cancel');
+
+Route::get('/package-checkout-success',[BookPackageController::class,'packageCheckoutSuccess'])->name('package.checkout.success');
+Route::get('/package-checkout-cancel',[BookPackageController::class,'packageCheckoutCancel'])->name('package.checkout.cancel');

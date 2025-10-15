@@ -12,6 +12,10 @@ class Package extends Model
         return $this->belongsTo(Treatment::class);
     }
 
+    public function bookPackageItems(){
+        return $this->hasMany(BookPackageItem::class);
+    }
+
     protected $casts =[
         'package_price' => 'float',
     ];

@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\Auth\LoginController;
 use App\Http\Controllers\Api\Auth\RegisterController;
 use App\Http\Controllers\Api\Blo\BlogController;
 use App\Http\Controllers\Api\BookingController;
+use App\Http\Controllers\Api\BookPackageController;
 use App\Http\Controllers\Api\Cart\CartController;
 use App\Http\Controllers\Api\CMS\HomeController;
 use App\Http\Controllers\Api\ConditionTreat\ConditionTreatController;
@@ -108,6 +109,10 @@ Route::group(['middleware' => ['jwt.verify']], function () {
 
     Route::controller(ServiceBookingController::class)->group(function () {
         Route::post("/checkout-service", "serviceCheckout");
+    });
+
+    Route::controller(BookPackageController::class)->group(function(){
+        Route::post("/checkout-package", "packageCheckout");
     });
 });
 
