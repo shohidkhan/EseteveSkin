@@ -12,7 +12,7 @@ class BlogController extends Controller
 
     public function index()
     {
-        $blog = Blog::select('id', 'title', 'image')->get();
+        $blog = Blog::select('id', 'title', 'image','created_at')->get();
 
         return $this->success($blog, 'Blog fetch Successful!', 200);
     }
@@ -21,6 +21,6 @@ class BlogController extends Controller
     {
         $blog = Blog::with('category')->find($id);
 
-        return $this->success($blog, 'Blog fetch Successful!', 200);
+        return $this->success($blog, 'Blog details Successful!', 200);
     }
 }
