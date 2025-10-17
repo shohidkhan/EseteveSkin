@@ -139,6 +139,10 @@ Route::controller(SubServiceDetailsController::class)->prefix('/subservice-detai
     Route::post('/update-service-faq/{id}', 'updateServiceFaq')->name('update-service-faq');
     Route::get('/delete-service-faq/{id}', 'deleteServiceFaq')->name('delete-service-faq');
 
+    Route::get('/edit-service-type/{id}', 'editServiceType')->name('edit-service-type');
+    Route::post('/update-service-type/{id}', 'updateServiceType')->name('update-service-type');
+    Route::get('/delete-service-type/{id}', 'deleteServiceType')->name('delete-service-type');
+
     Route::get('/edit-benefit/{id}', 'editBenefit')->name('edit-benefit');
     Route::post('/update-benefit/{id}', 'updateBenefit')->name('update-benefit');
     Route::get('/delete-benefit/{id}', 'deleteBenefit')->name('delete-benefit');

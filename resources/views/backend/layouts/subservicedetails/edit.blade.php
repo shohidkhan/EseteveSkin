@@ -1670,6 +1670,95 @@
                                         </div>
                                     </div>
                                 @endif
+
+
+                                @if ($data->is_type)
+                                    <div class="col-lg-12 card shadow-sm py-5 mt-5">
+                                        <h5 class="card-title d-flex justify-content-between"> <span> Types
+                                                {{ $data->name }} </span> <span class="btn btn-primary btn-sm"
+                                                id="addType">Add +</span> </h5>
+                                        <div class="card-body p-2" id="typeSection">
+                                            <div class="row border p-4 rounded types">
+                                                <div class="col-lg-12 mt-4">
+                                                    <label for="type_titles" class="form-label">Title</label>
+                                                    <input name="type_titles[]" id="type_titles"
+                                                        class="form-control @error('type_titles') is-invalid @enderror"
+                                                        placeholder="Enter type title"
+                                                        value="{{ old('type_titles') }}">
+                                                    @error('type_titles')
+                                                        <span class="invalid-feedback" role="alert">
+                                                            <strong>{{ $message }}</strong>
+                                                        </span>
+                                                    @enderror
+                                                </div>
+                                                <div class="col-lg-12 mt-4">
+                                                    <label for="type_descriptions"
+                                                        class="form-label">Description</label>
+                                                    <textarea name="type_descriptions[]" id="type_descriptions"
+                                                        class="form-control @error('type_descriptions') is-invalid @enderror"
+                                                        placeholder="Enter {{ $data->name }} description" rows="2"> {{ old('type_descriptions') }}</textarea>
+                                                    @error('type_descriptions')
+                                                        <span class="invalid-feedback" role="alert">
+                                                            <strong>{{ $message }}</strong>
+                                                        </span>
+                                                    @enderror
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        @if ($data->subServiceTypes->isNotEmpty())
+                                            <div class="row border-1 p-4 rounded mt-4">
+                                                @foreach ($data->subServiceTypes as $type)
+                                                    <div class="col-lg-6">
+                                                        <div class="card-body border singel-service-feature mt-3">
+
+                                                            <a href="{{ route('admin.subservice-details.delete-service-type', $type->id) }}"
+                                                                class="border-0 bg-transparent btn-sm float-end">
+
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="20"
+                                                                    height="20" viewBox="0 0 24 24" fill="none"
+                                                                    stroke="#dc3545" stroke-width="2"
+                                                                    stroke-linecap="round" stroke-linejoin="round">
+                                                                    <path d="M4 7l16 0" />
+                                                                    <path d="M10 11l0 6" />
+                                                                    <path d="M14 11l0 6" />
+                                                                    <path
+                                                                        d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" />
+                                                                    <path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" />
+                                                                </svg>
+                                                            </a>
+                                                            <a href="{{ route('admin.subservice-details.edit-service-type', $type->id) }}"
+                                                                class="border-0 bg-transparent btn-sm float-end">
+
+                                                                <svg xmlns="http://www.w3.org/2000/svg" width="20"
+                                                                    height="20" viewBox="0 0 24 24" fill="none"
+                                                                    stroke="#dc3545" stroke-width="2.25"
+                                                                    stroke-linecap="round" stroke-linejoin="round">
+                                                                    <path
+                                                                        d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1" />
+                                                                    <path
+                                                                        d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z" />
+                                                                    <path d="M16 5l3 3" />
+                                                                </svg>
+                                                            </a>
+                                                            <div class="mt-4">
+                                                                <h4>Title:</h4>
+                                                                <h6 for="feature_title" class="form-label mb-3">
+                                                                    {{ $type->type_title }}</h6>
+
+                                                                <h4>Description: </h4>
+                                                                <p>{{ $type->type_description }}</p>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+                                                @endforeach
+                                            </div>
+                                        @endif
+                                    </div>
+                                @endif
+
+
                             </div>
 
                             <div class="mt-4">
@@ -1731,6 +1820,7 @@
                 `;
                 optionSection.append(optionNewInput);
             });
+
             $(document).on('click', '#addTestimonial', function() {
                 let testimonialSection = $('#testimonialSection');
                 let testimonialNewInput = `
@@ -1823,6 +1913,9 @@
                 `;
                 technologySection.append(technologyNewInput);
             });
+
+
+
             $(document).on('click', '#addTreatment', function() {
                 let treatmentSection = $('#treatmentSection');
                 let treatmentNewInput = `
@@ -2076,8 +2169,63 @@
                 faqSection.append(faqsNewInput);
             });
 
+            $(document).on('click', '#addType', function() {
+
+                let typeSection = $('#typeSection');
+                let typesNewInput = `
+                    <div class="row border p-4 rounded types mt-4" >
+                        <div class="col-lg-12 mt-4">
+                            <label for="question" class="form-label d-flex justify-content-between">
+                                <span>Title</span>
+                                <span class="typeRemove">
+                                    <button type="button" class="border-0 bg-transparent  btn-sm float-end" id="removeServiceFeature">
+                                        <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="20"
+                                        height="20"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="#dc3545"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        >
+                                        <path d="M4 7l16 0" />
+                                        <path d="M10 11l0 6" />
+                                        <path d="M14 11l0 6" />
+                                        <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" />
+                                        <path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" />
+                                        </svg>
+                                    </button>
+                                </span>
+                            </label>
+                            <input name="type_titles[]" id="type_titles" class="form-control @error('type_titles') is-invalid @enderror"
+                            placeholder="Enter type titles" value="{{ old('type_titles') }}">
+                            @error('type_titles')
+                                <span class="invalid-feedback" role="alert">
+                                    <strong>{{ $message }}</strong>
+                                </span>
+                            @enderror
+                        </div>
+                        <div class="col-lg-12 mt-4">
+                            <label for="type_descriptions" class="form-label">Description</label>
+                            <textarea name="type_descriptions[]" id="type_descriptions" class="form-control @error('type_descriptions') is-invalid @enderror" placeholder="Enter {{ $data->name }} description" rows="2" > {{ old('type_descriptions') }}</textarea>
+                            @error('type_descriptions')
+                                <span class="invalid-feedback" role="alert">
+                                    <strong>{{ $message }}</strong>
+                                </span>
+                            @enderror
+                        </div>
+                    </div>
+                `;
+                typeSection.append(typesNewInput);
+            });
+
             $(document).on('click', '.faqRemove button', function() {
                 $(this).closest('.faqs').remove();
+            });
+            $(document).on('click', '.typeRemove button', function() {
+                $(this).closest('.types').remove();
             });
             $(document).on('click', '.benefit-remove', function() {
                 $(this).closest('.benefits').remove();

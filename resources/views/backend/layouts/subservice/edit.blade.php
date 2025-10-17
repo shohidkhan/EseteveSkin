@@ -375,6 +375,14 @@
                                                 </label>
                                             </div>
                                         </div>
+                                        <div class="col-lg-3 mt-5">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" ${resp.is_type == 1 ? 'checked' : ''} name="is_type" value="1" id="is_type">
+                                                <label class="form-check-label" for="is_type">
+                                                    Enabled Types
+                                                </label>
+                                            </div>
+                                        </div>
                             `;
 
                             // console.log(newInputGroup);

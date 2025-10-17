@@ -14,6 +14,7 @@ use App\Models\SubServiceResult;
 use App\Models\SubServiceTechnology;
 use App\Models\SubServiceTestimonial;
 use App\Models\SubServiceTreatment;
+use App\Models\SubServiceType;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\DataTables;
@@ -199,6 +200,12 @@ class SubServiceDetailsController extends Controller
             'technology_names.*' => 'nullable|string|max:255',
             'technology_descriptions' => 'nullable|array',
             'technology_descriptions.*' => 'nullable|string|max:255',
+
+
+            'type_titles' => 'nullable|array',
+            'type_titles.*' => 'nullable|string|max:255',
+            'type_descriptions' => 'nullable|array',
+            'type_descriptions.*' => 'nullable|string|max:255',
 
         ]);
 
@@ -398,6 +405,25 @@ class SubServiceDetailsController extends Controller
                 }
             }
 
+            //type Section
+            $titles = collect($request->type_titles);
+            $descriptions = $request->type_descriptions;
+
+            if ($titles->isNotEmpty()) {
+                foreach ($titles as $index => $type) {
+                    // Skip if question or answer is empty
+                    if (empty($type) && empty($descriptions[$index])) {
+                        continue;
+                    }
+
+                    SubServiceType::create([
+                        'sub_service_id' => $id,
+                        'type_title' => $type,
+                        'type_description' => $descriptions[$index] ?? null,
+                    ]);
+                }
+            }
+
             // Benefit Section
             $benefit_titles = collect($request->benefit_title);
             $benefit_sub_titles = collect($request->benefit_sub_title);
@@ -538,6 +564,12 @@ class SubServiceDetailsController extends Controller
         $data = ServiceFaq::find($id);
 
         return view('backend.layouts.subservicedetails.editServiceFaq', compact('data'));
+    }
+    public function editServiceType($id)
+    {
+        $data = SubServiceType::find($id);
+
+        return view('backend.layouts.subservicedetails.edit_type', compact('data'));
     }
 
     public function editResult($id)
@@ -880,6 +912,18 @@ class SubServiceDetailsController extends Controller
         return redirect()->route('admin.subservice-details.edit', $subServiceId)->with('t-success', 'Service option deleted successfully.');
     }
 
+    public function deleteServiceType($id){
+        $serviceType = SubServiceType::find($id);
+
+        if (! $serviceType) {
+            return redirect()->back()->with('t-error', 'Service type not found.');
+        }
+
+        $serviceType->delete();
+
+        return redirect()->back()->with('t-success', 'Service type deleted successfully.');
+    }
+
     public function deleteTreatment($id)
     {
         $treatment = SubServiceTreatment::find($id);
@@ -906,5 +950,21 @@ class SubServiceDetailsController extends Controller
         $testimonial->delete();
 
         return redirect()->route('admin.subservice-details.edit', $subServiceId)->with('t-success', 'Service testimonial deleted successfully.');
+    }
+
+
+    public function updateServiceType(Request $request, $id){
+        $request->validate([
+            'type_title' => 'required|string|max:255',
+            'type_description' => 'nullable|string',
+        ]);
+
+        $data  = SubServiceType::find($id);
+        $data->update([
+            'type_title' => $request->type_title,
+            'type_description' => $request->type_description,
+        ]);
+
+        return redirect()->route('admin.subservice-details.edit', $data->sub_service_id)->with('t-success', 'Service type updated successfully.');
     }
 }

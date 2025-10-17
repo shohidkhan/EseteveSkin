@@ -62,4 +62,9 @@ class SubService extends Model
     {
         return $this->hasMany(SubServiceTechnology::class, 'sub_service_id', 'id');
     }
+
+    public function subServiceTypes()
+    {
+        return $this->hasMany(SubServiceType::class, 'sub_service_id', 'id');
+    }
 }

@@ -91,6 +91,7 @@ class SubServiceController extends Controller
             'is_faq' => 'nullable|boolean',
             'is_others' => 'nullable|boolean',
             'is_others2' => 'nullable|boolean',
+            'is_type' => 'nullable|boolean',
         ]);
 
         try{
@@ -145,6 +146,7 @@ class SubServiceController extends Controller
                 'is_testimonial' => $request->is_testimonial ?? 0,
                 'is_others' => $request->boolean('is_others') ?? 0,
                 'is_others2' => $request->boolean('is_others2') ?? 0,
+                'is_type' => $request->boolean('is_type') ?? 0,
             ]);
 
             return redirect()->back()->with('t-success', 'Sub Service updated successfully.');

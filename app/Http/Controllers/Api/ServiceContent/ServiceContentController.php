@@ -20,7 +20,7 @@ class ServiceContentController extends Controller
 
     public function getSubServiceDetails($slug)
     {
-        $subService = SubService::select('id', 'name', 'title', 'sub_title', 'description', 'banner_image', 'banner_text')->with('SubServiceDetails', 'serviceFaqs', 'subServiceBenefits', 'subServiceCandidates', 'subServiceTechnologies', 'subServiceTreatments', 'subServiceTestimonials', 'subServiceOptions', 'subServiceResults', 'subServiceProcedures')->where('slug', $slug)->first();
+        $subService = SubService::select('id', 'name', 'title', 'sub_title', 'description', 'banner_image', 'banner_text')->with('SubServiceDetails', 'serviceFaqs', 'subServiceBenefits', 'subServiceCandidates', 'subServiceTechnologies', 'subServiceTreatments', 'subServiceTestimonials', 'subServiceOptions', 'subServiceResults', 'subServiceProcedures','subServiceTypes')->where('slug', $slug)->first();
 
         return $subService;
     }

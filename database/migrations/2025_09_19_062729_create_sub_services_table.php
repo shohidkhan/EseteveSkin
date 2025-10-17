@@ -44,6 +44,7 @@ return new class extends Migration
             $table->boolean('is_versa')->default(0);
             $table->boolean('is_others')->default(0);
             $table->boolean('is_others2')->default(0);
+            $table->boolean('is_type')->default(0);
             $table->enum('status', ['active', 'inactive'])->default('active');
             $table->timestamps();
         });
