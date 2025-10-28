@@ -96,11 +96,16 @@ class TreatmentController extends Controller
                 ->orderBy('availability_slots.created_at', 'desc');
             }
         ])->where('date', $date)->where('treatment_id', $treatment_id)->first();
-            $availabilitySlots->timeSlots->transform(function ($slot) {
+        // return $availabilitySlots;
+        if(!$availabilitySlots){
+            return $this->error([],'Treatments not found', 404);
+        }
+        $availabilitySlots->timeSlots->transform(function ($slot) {
                     // Format the time as 12-hour format with AM/PM
                     $slot->time = date('h:i A', strtotime($slot->time));
                     return $slot;
-            });
+        });
+
         if($availabilitySlots){
             return $this->success($availabilitySlots, 'Treatments Fetched Successfully', 200);
         }else{
