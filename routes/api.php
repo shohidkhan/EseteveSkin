@@ -14,6 +14,7 @@ use App\Http\Controllers\Api\DynamicPageController;
 use App\Http\Controllers\Api\FaqController;
 use App\Http\Controllers\Api\PackageController;
 use App\Http\Controllers\Api\ProductCheckoutController;
+use App\Http\Controllers\Api\ProductController;
 use App\Http\Controllers\Api\ServiceBookingController;
 use App\Http\Controllers\Api\ServiceContent\ServiceContentController;
 use App\Http\Controllers\Api\SitesettingController;
@@ -103,6 +104,8 @@ Route::group(['middleware' => ['jwt.verify']], function () {
     });
 
 
+
+
     Route::controller(BookingController::class)->group(function () {
         Route::post('/booking', 'booking');
     });
@@ -140,3 +143,6 @@ Route::get("/treatment/{id}",[TreatmentController::class,'singleTreatment']);
 Route::get("/availability-slot/{treatment_id}/{date}",[TreatmentController::class,'availabilitySlot']);
 Route::get("/packages",[PackageController::class,'index']);
 Route::get("/package/{id}/details",[PackageController::class,'getDetails']);
+
+
+ Route::get("/product",[ProductController::class,'index']);
