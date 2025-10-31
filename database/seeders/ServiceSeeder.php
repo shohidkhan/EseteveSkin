@@ -841,7 +841,7 @@ class ServiceSeeder extends Seeder
                 'is_benefits'     => 1,
                 'is_candidate'    => 1,
                 'is_choose'       => 1,
-                'is_consultation' => 0,
+                'is_consultation' => 1,
                 'is_definition'   => 1,
                 'is_difference'   => 0,
                 'is_faq'          => 1,
@@ -856,7 +856,7 @@ class ServiceSeeder extends Seeder
                 'is_technology'   => 0,
                 'is_testimonial'  => 0,
                 'is_treatment'    => 0,
-                'is_type'         => 0,
+                'is_type'         => 1,
                 'is_versa'        => 0,
                 'name'            => 'Alma Duo (Sexual Wellness)',
                 'service_id'      => 4,
@@ -875,23 +875,23 @@ class ServiceSeeder extends Seeder
                 'is_after_before' => 0,
                 'is_benefits'     => 1,
                 'is_candidate'    => 1,
-                'is_choose'       => 1,
+                'is_choose'       => 0,
                 'is_consultation' => 0,
                 'is_definition'   => 1,
                 'is_difference'   => 0,
                 'is_faq'          => 1,
                 'is_how_works'    => 0,
                 'is_option'       => 0,
-                'is_others'       => 0,
+                'is_others'       => 1,
                 'is_others2'      => 0,
                 'is_procedure'    => 0,
-                'is_process'      => 1,
+                'is_process'      => 0,
                 'is_recovery'     => 0,
-                'is_result'       => 1,
+                'is_result'       => 0,
                 'is_technology'   => 0,
                 'is_testimonial'  => 0,
                 'is_treatment'    => 0,
-                'is_type'         => 0,
+                'is_type'         => 1,
                 'is_versa'        => 0,
                 'name'            => 'IV Drip Therapy',
                 'service_id'      => 4,
@@ -3150,6 +3150,237 @@ class ServiceSeeder extends Seeder
                 "others2_image" => null,
                 "others2_description" => null,
             ],
+
+            [
+                'sub_service_id' => 23,
+                // definition
+                'definition_title'=>"It’s All About Harmony",
+                'definition_sub_title'=>"What Are Morpheus8?",
+                'definition_description'=>"A chemical peel is a professional skin-resurfacing treatment that uses a carefully formulated solution to exfoliate the skin. As the outer layers peel away, they reveal healthier, more even-toned skin underneath. This process stimulates collagen production, improving skin texture, tone, and clarity over time.",
+                'definition_image'=>'backend/images/botox_def.png',
+
+                // benefits
+                "benefits_title"=> "What Makes Morpheus8 Worth It",
+                "benefits_sub_title"=> "Benefits of Morpheus8",
+                "benefits_description"=> "Removing a tattoo doesn’t just change your skin—it can change how you feel. Laser tattoo removal at Esteves Aesthetics offers:",
+                "benefits_image"=> "backend/images/benefit.png",
+
+                //candidate
+                "candidate_title"=> "Is This Morpheus8 Right for You?",
+                "candidate_sub_title"=> "Ideal Morpheus8",
+                "candidate_description"=> "If you're generally healthy and ready to part ways with your tattoo, you're likely a candidate. Ideal individuals include those who:",
+                "candidate_image" => "backend/images/candidate.png",
+
+
+                //procedure
+                "procedure_title" =>null,
+                "procedure_sub_title" => null,
+                "procedure_description" => null,
+                "procedure_image" =>null,
+
+                //result
+                "result_title" =>"Recovery varies based on peel depth",
+                "result_sub_title" => "Aftercare & Recovery",
+                "result_description" => null,
+                "result_image" => null,
+
+                //consultation
+                "consultation_title" => "Ready for Renewed Skin?",
+                "consultation_sub_title" => null,
+                "consultation_description" => "Uncover a brighter, smoother, and more youthful complexion with a professional chemical peel at Esteves Aesthetics. Schedule a consultation today to find the perfect peel for your skin.",
+                "consultation_image" => "backend/images/consultation.jpg",
+
+                // after before
+                "after_before_title" => null,
+                "after_before_sub_title" => null,
+                "after_before_image_1" => null,
+                "after_before_image_2" =>null,
+                "after_before_image_3" =>null,
+                //option
+                "option_title" => null,
+                "option_sub_title" => null,
+                "option_description" => null,
+                "option_image" => null,
+
+                //recovery
+                "recovery_title" => null,
+                "recovery_sub_title" => null,
+                "recovery_image" => null,
+                "recovery_description" => null,
+
+                // choose
+                "choose_title" =>"Why choose Esteves Aesthetics",
+                "choose_sub_title" => "Why choose US",
+                "choose_image" => null,
+                "choose_description" => "We combine clinical expertise with a personalized approach. Our trained professionals ensure your treatment is safe, effective, and tailored to help you achieve your skin goals. We use only medical-grade solutions and advanced techniques to deliver visible, lasting results.",
+
+                //treatment
+                "treatment_title" => null,
+                "treatment_sub_title" => null,
+                "treatment_image" => null,
+                "treatment_description" => null,
+
+                //difference
+                "difference_title" => null,
+                "difference_sub_title" => null,
+                "difference_image" => null,
+                "difference_description" => null,
+
+                //versa
+                "versa_title" => null,
+                "versa_sub_title" =>    null,
+                "versa_image" => null,
+                "versa_description" => null,
+
+                //technology
+                "technology_title" => null,
+                "technology_sub_title" => null,
+                "technology_image" => null,
+                "technology_description" => null,
+
+                //process
+                "process_title" => "What to Expect During Treatment",
+                "process_sub_title" => "The Process",
+                "process_image" => null,
+                "process_description" => "Your treatment will begin with a thorough skin cleanse. The chemical solution is then applied evenly to your skin. You may feel a mild tingling or warming sensation during the process. Depending on the peel depth, the procedure can take between 15–45 minutes. Once the solution is removed, a soothing cream or serum is applied to calm the skin.",
+
+                //how_works
+                "how_works_title" => null,
+                "how_works_sub_title" => null,
+                "how_works_image" => null,
+                "how_works_description" => null,
+
+                //testimonial
+                "testimonial_title" => null,
+                "testimonial_sub_title" => null,
+
+                //others
+                "others_title" => null,
+                "others_sub_title" => null,
+                "others_image" => null,
+                "others_description" => null,
+
+                // others2
+                "others2_title" => null,
+                "others2_sub_title" => null,
+                "others2_image" => null,
+                "others2_description" => null,
+            ],
+            [
+                'sub_service_id' => 24,
+                // definition
+                'definition_title'=>"It’s All About Harmony",
+                'definition_sub_title'=>"What Are Morpheus8?",
+                'definition_description'=>"A chemical peel is a professional skin-resurfacing treatment that uses a carefully formulated solution to exfoliate the skin. As the outer layers peel away, they reveal healthier, more even-toned skin underneath. This process stimulates collagen production, improving skin texture, tone, and clarity over time.",
+                'definition_image'=>'backend/images/botox_def.png',
+
+                // benefits
+                "benefits_title"=> "What Makes Morpheus8 Worth It",
+                "benefits_sub_title"=> "Benefits of Morpheus8",
+                "benefits_description"=> "Removing a tattoo doesn’t just change your skin—it can change how you feel. Laser tattoo removal at Esteves Aesthetics offers:",
+                "benefits_image"=> "backend/images/benefit.png",
+
+                //candidate
+                "candidate_title"=> "Is This Morpheus8 Right for You?",
+                "candidate_sub_title"=> "Ideal Morpheus8",
+                "candidate_description"=> "If you're generally healthy and ready to part ways with your tattoo, you're likely a candidate. Ideal individuals include those who:",
+                "candidate_image" => "backend/images/candidate.png",
+
+
+                //procedure
+                "procedure_title" =>null,
+                "procedure_sub_title" => null,
+                "procedure_description" => null,
+                "procedure_image" =>null,
+
+                //result
+                "result_title" =>null,
+                "result_sub_title" => null,
+                "result_description" => null,
+                "result_image" => null,
+
+                //consultation
+                "consultation_title" => "Ready for Renewed Skin?",
+                "consultation_sub_title" => null,
+                "consultation_description" => "Uncover a brighter, smoother, and more youthful complexion with a professional chemical peel at Esteves Aesthetics. Schedule a consultation today to find the perfect peel for your skin.",
+                "consultation_image" => "backend/images/consultation.jpg",
+
+                // after before
+                "after_before_title" => null,
+                "after_before_sub_title" => null,
+                "after_before_image_1" => null,
+                "after_before_image_2" =>null,
+                "after_before_image_3" =>null,
+                //option
+                "option_title" => null,
+                "option_sub_title" => null,
+                "option_description" => null,
+                "option_image" => null,
+
+                //recovery
+                "recovery_title" => null,
+                "recovery_sub_title" => null,
+                "recovery_image" => null,
+                "recovery_description" => null,
+
+                // choose
+                "choose_title" =>null,
+                "choose_sub_title" => null,
+                "choose_image" => null,
+                "choose_description" => null,
+
+                //treatment
+                "treatment_title" => null,
+                "treatment_sub_title" => null,
+                "treatment_image" => null,
+                "treatment_description" => null,
+
+                //difference
+                "difference_title" => null,
+                "difference_sub_title" => null,
+                "difference_image" => null,
+                "difference_description" => null,
+
+                //versa
+                "versa_title" => null,
+                "versa_sub_title" =>    null,
+                "versa_image" => null,
+                "versa_description" => null,
+
+                //technology
+                "technology_title" => null,
+                "technology_sub_title" => null,
+                "technology_image" => null,
+                "technology_description" => null,
+
+                //process
+                "process_title" => null,
+                "process_sub_title" => null,
+                "process_image" => null,
+                "process_description" => null,
+
+                //how_works
+                "how_works_title" => null,
+                "how_works_sub_title" => null,
+                "how_works_image" => null,
+                "how_works_description" => null,
+
+                //testimonial
+                "testimonial_title" => null,
+                "testimonial_sub_title" => null,
+
+                //others
+                "others_title" => "Take the First Step Toward Clearer Skin",
+                "others_sub_title" => "Say Goodbye to the Past — Start Fresh Today",
+                "others_image" => null,
+                "others_description" => "Ready to remove the ink and rediscover your skin? At Esteves Aesthetics, we’re here to help you feel more confident in your appearance with results you can see and feel. Schedule your consultation today and begin the journey toward a tattoo-free future—on your terms.",
+
+                // others2
+                "others2_title" => null,
+                "others2_sub_title" => null,
+                "others2_image" => null,
+                "others2_description" => null,
+            ],
         ]);
 
 
@@ -3825,7 +4056,77 @@ class ServiceSeeder extends Seeder
                 'benefit_icon' =>null ,
             ],
             [
-                'sub_service_id' =>  21,
+                'sub_service_id' =>  22,
+                'benefit_title' => null,
+                'benefit_sub_title' =>null ,
+                'benefit_description' => "Detoxification",
+                'benefit_icon' =>null ,
+            ],
+            [
+                'sub_service_id' =>  23,
+                'benefit_title' => null,
+                'benefit_sub_title' =>null ,
+                'benefit_description' => "Minimized Pores",
+                'benefit_icon' =>null ,
+            ],
+               [
+                'sub_service_id' =>  23,
+                'benefit_title' => null,
+                'benefit_sub_title' =>null ,
+                'benefit_description' => "Anti-Aging Benefits",
+                'benefit_icon' =>null ,
+            ],
+            [
+                'sub_service_id' =>  23,
+                'benefit_title' => null,
+                'benefit_sub_title' =>null ,
+                'benefit_description' => "Improved Blood Circulation",
+                'benefit_icon' =>null ,
+            ],
+            [
+                'sub_service_id' =>  23,
+                'benefit_title' => null,
+                'benefit_sub_title' =>null ,
+                'benefit_description' => "Stress Reduction",
+                'benefit_icon' =>null ,
+            ],
+            [
+                'sub_service_id' =>  23,
+                'benefit_title' => null,
+                'benefit_sub_title' =>null ,
+                'benefit_description' => "Detoxification",
+                'benefit_icon' =>null ,
+            ],
+            [
+                'sub_service_id' =>  24,
+                'benefit_title' => null,
+                'benefit_sub_title' =>null ,
+                'benefit_description' => "Minimized Pores",
+                'benefit_icon' =>null ,
+            ],
+               [
+                'sub_service_id' =>  24,
+                'benefit_title' => null,
+                'benefit_sub_title' =>null ,
+                'benefit_description' => "Anti-Aging Benefits",
+                'benefit_icon' =>null ,
+            ],
+            [
+                'sub_service_id' =>  24,
+                'benefit_title' => null,
+                'benefit_sub_title' =>null ,
+                'benefit_description' => "Improved Blood Circulation",
+                'benefit_icon' =>null ,
+            ],
+            [
+                'sub_service_id' =>  24,
+                'benefit_title' => null,
+                'benefit_sub_title' =>null ,
+                'benefit_description' => "Stress Reduction",
+                'benefit_icon' =>null ,
+            ],
+            [
+                'sub_service_id' =>  24,
                 'benefit_title' => null,
                 'benefit_sub_title' =>null ,
                 'benefit_description' => "Detoxification",
@@ -3872,6 +4173,26 @@ class ServiceSeeder extends Seeder
            ],
            [
             'sub_service_id' => 15,
+            'result_name' => 'Light Peels',
+            'result_description' => 'Several days of recovery with more significant peeling; less common and carefully planned.',
+           ],
+           [
+            'sub_service_id' => 23,
+            'result_name' => 'Light Peels',
+            'result_description' => 'No downtime. Slight flaking or dryness may occur for a few days.',
+           ],
+           [
+            'sub_service_id' => 23,
+            'result_name' => 'Medium Peels',
+            'result_description' => 'Redness and peeling for 5–7 days.',
+           ],
+           [
+            'sub_service_id' => 23,
+            'result_name' => 'Deep Peels',
+            'result_description' => 'No downtime. Slight flaking or dryness may occur for a few days.',
+           ],
+           [
+            'sub_service_id' => 23,
             'result_name' => 'Light Peels',
             'result_description' => 'Several days of recovery with more significant peeling; less common and carefully planned.',
            ],
@@ -4134,6 +4455,46 @@ class ServiceSeeder extends Seeder
             ],
             [
                 "sub_service_id" =>22,
+                "question" => "Is facial balancing customizable?",
+                "answer" => "Yes—each treatment plan is designed around your unique facial structure and goals.",
+            ],
+            [
+                "sub_service_id" =>23,
+                "question" => "Is tattoo removal painful?",
+                "answer" => "Most patients describe the sensation as a quick, 'sharp' snap similar to a rubber band. We use a topical numbing cream to significantly minimize discomfort.",
+            ],
+            [
+                "sub_service_id" =>23,
+                "question" => "Is facial balancing customizable?",
+                "answer" => "Yes—each treatment plan is designed around your unique facial structure and goals.",
+            ],
+            [
+                "sub_service_id" =>23,
+                "question" => "Is tattoo removal painful?",
+                "answer" => "Most patients describe the sensation as a quick, 'sharp' snap similar to a rubber band. We use a topical numbing cream to significantly minimize discomfort.",
+            ],
+            [
+                "sub_service_id" =>23,
+                "question" => "Is facial balancing customizable?",
+                "answer" => "Yes—each treatment plan is designed around your unique facial structure and goals.",
+            ],
+            [
+                "sub_service_id" =>24,
+                "question" => "Is tattoo removal painful?",
+                "answer" => "Most patients describe the sensation as a quick, 'sharp' snap similar to a rubber band. We use a topical numbing cream to significantly minimize discomfort.",
+            ],
+            [
+                "sub_service_id" =>24,
+                "question" => "Is facial balancing customizable?",
+                "answer" => "Yes—each treatment plan is designed around your unique facial structure and goals.",
+            ],
+            [
+                "sub_service_id" =>24,
+                "question" => "Is tattoo removal painful?",
+                "answer" => "Most patients describe the sensation as a quick, 'sharp' snap similar to a rubber band. We use a topical numbing cream to significantly minimize discomfort.",
+            ],
+            [
+                "sub_service_id" =>24,
                 "question" => "Is facial balancing customizable?",
                 "answer" => "Yes—each treatment plan is designed around your unique facial structure and goals.",
             ],
@@ -4474,6 +4835,50 @@ class ServiceSeeder extends Seeder
             ],
             [
                 'sub_service_id' => 22,
+                'candidate_name' => 'Are looking for ongoing skin maintenance and nourishment',
+            ],
+
+
+            [
+                'sub_service_id' => 23,
+                'candidate_name' => 'Wish to enhance the effects of other aesthetic treatments like peels or laser therapy',
+            ],
+            [
+                'sub_service_id' => 23,
+                'candidate_name' => "Want a tailored, non-invasive solution to improve your skin's appearance",
+            ],
+            [
+                'sub_service_id' => 23,
+                'candidate_name' => 'Are experiencing skin concerns such as dryness, acne, congestion, dullness, or sensitivity',
+            ],
+            [
+                'sub_service_id' => 23,
+                'candidate_name' => 'Need a skin-safe treatment for pregnancy, post-surgery, or reactive skin',
+            ],
+            [
+                'sub_service_id' => 23,
+                'candidate_name' => 'Are looking for ongoing skin maintenance and nourishment',
+            ],
+
+
+            [
+                'sub_service_id' => 24,
+                'candidate_name' => 'Wish to enhance the effects of other aesthetic treatments like peels or laser therapy',
+            ],
+            [
+                'sub_service_id' => 24,
+                'candidate_name' => "Want a tailored, non-invasive solution to improve your skin's appearance",
+            ],
+            [
+                'sub_service_id' => 24,
+                'candidate_name' => 'Are experiencing skin concerns such as dryness, acne, congestion, dullness, or sensitivity',
+            ],
+            [
+                'sub_service_id' => 24,
+                'candidate_name' => 'Need a skin-safe treatment for pregnancy, post-surgery, or reactive skin',
+            ],
+            [
+                'sub_service_id' => 24,
                 'candidate_name' => 'Are looking for ongoing skin maintenance and nourishment',
             ],
         ]);
@@ -4885,6 +5290,59 @@ class ServiceSeeder extends Seeder
                 ],
                 [
                     'sub_service_id'=> 22,
+                    'type_title' => 'Thread Lifts',
+                    'type_description' => "Thread lifts are a minimally invasive alternative to surgical facelifts. Using medical-grade threads inserted beneath the skin, this treatment provides a gentle lift to sagging areas like the cheeks, jawline, or neck. It also stimulates collagen production over time, improving skin firmness and structure naturally.",
+                ],
+
+
+
+                [
+                    'sub_service_id'=> 23,
+                    'type_title' => 'Thread Lifts',
+                    'type_description' => "Thread lifts are a minimally invasive alternative to surgical facelifts. Using medical-grade threads inserted beneath the skin, this treatment provides a gentle lift to sagging areas like the cheeks, jawline, or neck. It also stimulates collagen production over time, improving skin firmness and structure naturally.",
+                ],
+                [
+                    'sub_service_id'=> 23,
+                    'type_title' => 'Laser Skin Resurfacing',
+                    'type_description' => "Skin texture and tone play a key role in overall facial harmony. Laser skin resurfacing helps improve skin quality by targeting fine lines, pigmentation, acne scars, and uneven texture. It not only enhances the skin’s appearance but also ensures that any facial contouring looks even more refined and radiant.",
+                ],
+                [
+                    'sub_service_id'=> 23,
+                    'type_title' => 'Lip Filler',
+                    'type_description' => "A well-balanced face includes proportionate, defined lips. Whether you're looking to restore volume lost with age or create a more symmetrical shape, lip fillers can be tailored to enhance your natural contours without overfilling. Subtle lip enhancement brings harmony to the lower third of the face and contributes to an overall youthful look.",
+                ],
+                [
+                    'sub_service_id'=> 23,
+                    'type_title' => 'Neurotoxins',
+                    'type_description' => "Neurotoxins relax the muscles that cause expression lines—like forehead wrinkles, frown lines, and crow’s feet. In facial balancing, they can also be used strategically to lift brows, soften the jawline, or refine asymmetries. The result is smoother skin and a more relaxed, refreshed appearance.",
+                ],
+                [
+                    'sub_service_id'=> 23,
+                    'type_title' => 'Thread Lifts',
+                    'type_description' => "Thread lifts are a minimally invasive alternative to surgical facelifts. Using medical-grade threads inserted beneath the skin, this treatment provides a gentle lift to sagging areas like the cheeks, jawline, or neck. It also stimulates collagen production over time, improving skin firmness and structure naturally.",
+                ],
+                [
+                    'sub_service_id'=> 24,
+                    'type_title' => 'Thread Lifts',
+                    'type_description' => "Thread lifts are a minimally invasive alternative to surgical facelifts. Using medical-grade threads inserted beneath the skin, this treatment provides a gentle lift to sagging areas like the cheeks, jawline, or neck. It also stimulates collagen production over time, improving skin firmness and structure naturally.",
+                ],
+                [
+                    'sub_service_id'=> 24,
+                    'type_title' => 'Laser Skin Resurfacing',
+                    'type_description' => "Skin texture and tone play a key role in overall facial harmony. Laser skin resurfacing helps improve skin quality by targeting fine lines, pigmentation, acne scars, and uneven texture. It not only enhances the skin’s appearance but also ensures that any facial contouring looks even more refined and radiant.",
+                ],
+                [
+                    'sub_service_id'=> 24,
+                    'type_title' => 'Lip Filler',
+                    'type_description' => "A well-balanced face includes proportionate, defined lips. Whether you're looking to restore volume lost with age or create a more symmetrical shape, lip fillers can be tailored to enhance your natural contours without overfilling. Subtle lip enhancement brings harmony to the lower third of the face and contributes to an overall youthful look.",
+                ],
+                [
+                    'sub_service_id'=> 24,
+                    'type_title' => 'Neurotoxins',
+                    'type_description' => "Neurotoxins relax the muscles that cause expression lines—like forehead wrinkles, frown lines, and crow’s feet. In facial balancing, they can also be used strategically to lift brows, soften the jawline, or refine asymmetries. The result is smoother skin and a more relaxed, refreshed appearance.",
+                ],
+                [
+                    'sub_service_id'=> 24,
                     'type_title' => 'Thread Lifts',
                     'type_description' => "Thread lifts are a minimally invasive alternative to surgical facelifts. Using medical-grade threads inserted beneath the skin, this treatment provides a gentle lift to sagging areas like the cheeks, jawline, or neck. It also stimulates collagen production over time, improving skin firmness and structure naturally.",
                 ],
